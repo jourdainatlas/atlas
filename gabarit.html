@@ -2175,6 +2175,117 @@ table.grille button.pli-ann:hover { border-color: var(--encre); }
 .activites-carte .fleche { margin-top: auto; align-self: flex-end; color: var(--encre-3); }
 .activites-pied { display: flex; justify-content: flex-end; margin-top: 18px; }
 @media (max-width: 600px) { .activites-sous a { font-size: 13px; padding: 5px 10px; } }
+
+/* ---------- Apparence : commandes en feuilles (28 nov. 2026, conversation Design ATLAS, proposition 3 retenue) ----------
+   Toutes les commandes sont des aplats sans contour, en forme de feuille d'amande (deux coins opposés arrondis, deux
+   presque vifs), comme les feuilles des arbres du jardin. Bloc placé en toute fin de la feuille de style principale :
+   ses sélecteurs, préfixés par :root, l'emportent sur les règles d'origine qu'il remplace. Le bouton du thème garde son dessin
+   d'origine (tuile sombre du logo, rayons blancs, point rouge) ; seule sa tuile prend les coins de la feuille, dans le
+   balisage du bouton (voir le dossier), et il est agrandi à 30 px. */
+:root { --feuille: 16px 2px 16px 2px; --feuille-p: 12px 2px 12px 2px; }
+
+/* Icônes de la barre en aplats de trois gris (mêmes jetons que les symboles des rubriques) */
+.ic-aplat { width: 22px; height: 22px; display: block; }
+.ic-aplat .g1 { fill: var(--sy-gd); } .ic-aplat .g2 { fill: var(--sy-gm); } .ic-aplat .g3 { fill: var(--sy-gl); }
+:root .entete .ic-aplat { width: 20px; height: 20px; }
+
+/* Rubriques de la barre : feuille teintée au survol (et toujours teintée quand elles sont repliées en pastilles) ;
+   la rubrique courante est une feuille pleine de sa couleur, son symbole posé sur une pastille claire. */
+:root .nav-rub a, :root .nav-rub-cur { border-color: transparent !important; border-radius: var(--feuille) !important; }
+:root .nav-rub > a { background: none; }
+:root .nav-rub > a:hover { background: color-mix(in srgb, var(--r) 14%, var(--surface)); color: var(--encre); }
+:root .nav-rub.replie > a { background: color-mix(in srgb, var(--r) 10%, var(--surface)); }
+@media (max-width: 1099px) { :root .nav-rub > a { background: color-mix(in srgb, var(--r) 10%, var(--surface)); } }
+:root .nav-rub a[aria-current="page"], :root .nav-rub-cur, :root .nav-rub-cur:has(.nav-rub-suite) > a { background: var(--r) !important; color: var(--surface) !important; }
+:root .nav-rub-cur > a[aria-current="page"] { background: none !important; }
+:root :is(.nav-rub a[aria-current="page"], .nav-rub-cur > a, .nav-rub-cur:has(.nav-rub-suite) > a) svg.sym { background: var(--surface); border-radius: 50%; padding: 2px; box-sizing: content-box; }
+:root .nav-rub-cur .nav-rub-suite button, :root .nav-rub-cur .nav-rub-suite button::before { color: color-mix(in srgb, var(--surface) 90%, var(--r)) !important; }
+:root .nav-rub-cur .nav-rub-suite button:last-child { color: var(--surface) !important; }
+:root .nav-rub a.nav-rub-ext { background: color-mix(in srgb, var(--rouge) 10%, var(--surface)); }
+/* Téléphone (≤ 860 px, §72 du mémo À propos) : quand un fil existe, .nav-rub-cur devient « display: contents » et le fil
+   passe sur la ligne suivante, hors de la feuille. La feuille pleine est alors portée par le lien, et le fil reprend
+   les couleurs d'origine (il est posé sur le fond de la barre, plus sur la couleur de la rubrique). */
+@media (max-width: 860px) {
+  :root .nav-rub-cur:has(.nav-rub-suite) > a[aria-current="page"] { background: var(--r) !important; color: var(--surface) !important; }
+  :root .nav-rub-cur:has(.nav-rub-suite) .nav-rub-suite button { color: var(--encre-2) !important; }
+  :root .nav-rub-cur:has(.nav-rub-suite) .nav-rub-suite button::before { color: var(--encre-3) !important; }
+  :root .nav-rub-cur:has(.nav-rub-suite) .nav-rub-suite button:last-child { color: var(--encre) !important; }
+}
+
+/* Contraste : en clair, l'orange des annales sous un texte blanc est assombri (#d26d00 → ≈ #ac5900 : 3,5 → 5,0:1).
+   En sombre, le texte est foncé sur des teintes claires (5,8:1 au moins). */
+:root:not([data-theme="dark"]) .nav-rub [data-onglet="annales"],
+:root:not([data-theme="dark"]) .nav-rub-cur:has([data-onglet="annales"]) { --r: color-mix(in srgb, var(--c-alg) 82%, #000); }
+
+/* Boutons de la barre */
+:root :is(.chercher-tout, .signaler) { border-radius: var(--feuille); background: var(--trame); }
+:root :is(.chercher-tout, .signaler):hover { background: color-mix(in srgb, var(--encre) 12%, var(--trame)); }
+/* Tailles : sur ordinateur (barre en ligne, ≥ 1 280 px), tuiles de 34 px serrées comme aujourd'hui ; en dessous, la
+   grille de l'en-tête garde les boîtes d'origine (36 px, 32 px sous 350 px), sans quoi le logo est serré et le
+   chevron de son menu passe sous l'anneau du Parcours du jour. */
+@media (min-width: 1280px) {
+  :root :is(.chercher-tout, .signaler, .bouton-theme) { width: 34px; height: 34px; }
+  :root .chercher-tout, :root .bouton-theme { margin-right: -12px; }
+}
+:root .bouton-theme svg { width: 30px; height: 30px; }
+@media (max-width: 1279px) { :root .bouton-theme svg { width: 28px; height: 28px; } }
+:root :is(.partager, .legende > summary) { border: 0; border-radius: var(--feuille); background: var(--trame); color: var(--encre); padding: 7px 14px 7px 11px; font-weight: 500; }
+:root .legende > summary { padding: 7px 14px; }
+:root .partager { display: inline-flex; align-items: center; gap: 6px; }
+:root .partager .ic-aplat { width: 18px; height: 18px; }
+@media (max-width: 1279px) { :root .partager .ic-aplat { display: none; } }   /* téléphone et tablette : le texte seul, largeur d'origine */
+:root .partager.copie .ic-aplat .g1 { fill: var(--c-ana); }
+/* Parcours du jour : feuille pleine rouge pâle quand il porte son nom (≥ 1 280 px) ; en dessous, l'anneau seul reste
+   un rond sans fond (décision du §78 du mémo À propos ; un fond y recouvrirait en outre le chevron du menu du logo,
+   qui déborde de sa boîte sur téléphone). */
+@media (min-width: 1280px) { :root .tete-parcours { border-color: transparent !important; border-radius: var(--feuille); background: color-mix(in srgb, var(--rouge) 12%, var(--surface)); } }
+:root :is(.chercher-tout, .signaler, .bouton-theme, .partager, .legende > summary, .marque-bouton):focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
+
+/* Boutons du site */
+:root :is(.chip, .puce, .bouton, .exo-suivi button, .ar-lien, .ouvrir) { border-color: transparent; border-radius: var(--feuille-p); background: var(--trame); color: var(--encre); }
+:root :is(.chip, .puce) { padding: 5px 13px; }
+:root :is(.chip, .puce, .bouton, .exo-suivi button, .ar-lien):hover { border-color: transparent; background: color-mix(in srgb, var(--encre) 12%, var(--trame)); }
+:root .puce { background: color-mix(in srgb, var(--c) 14%, var(--surface)); }
+:root .bouton { padding: 8px 14px; border-radius: var(--feuille); }
+:root :is(.bouton.plein, .ouvrir, .chip[aria-pressed="true"]) { background: var(--encre); color: var(--surface); border-color: transparent; }
+:root .ouvrir { border-radius: var(--feuille); }
+:root .segments { border: 0; background: var(--trame); border-radius: var(--feuille); }
+:root .segments button { border-radius: var(--feuille-p); }
+:root .segments button[aria-pressed="true"] { background: var(--surface); }
+:root .statut { border: 0; background: var(--trame); border-radius: 8px 2px 8px 2px; }
+:root .statut.depose { background: color-mix(in srgb, var(--c-ana) 14%, var(--surface)); }
+:root .mot-cle { border-color: transparent; background: var(--trame); border-radius: 7px 2px 7px 2px; }
+/* Exercices : « Fait » et « À revoir » marqués gardent leur couleur, en aplat ; bouton « Corrigé » */
+:root .exo-suivi [aria-pressed="true"] { border-color: transparent !important; }
+:root .exo-suivi [data-suivi="fait"][aria-pressed="true"] { background: color-mix(in srgb, var(--corrige-filet) 20%, var(--surface)) !important; color: var(--corrige-filet); }
+:root .exo-suivi [data-suivi="revoir"][aria-pressed="true"] { background: color-mix(in srgb, var(--revoir) 20%, var(--surface)) !important; color: var(--revoir); }
+:root .exo .corrige summary { border-color: transparent; background: var(--corrige-fond); border-radius: var(--feuille-p); }
+/* Cours : pastilles de niveau par cycle (§88 du mémo À propos) */
+:root .niv-cycle .chip { border-color: transparent; background: color-mix(in srgb, var(--cy) 12%, var(--surface)); border-radius: var(--feuille-p); }
+:root .niv-mono { border-radius: 9px 2px 9px 2px; }
+:root .niv-cycle .chip[aria-pressed="true"] { background: var(--cy); color: var(--surface); }
+/* Survol : une légère surbrillance sur toutes les commandes, en fondu court (0,15 s) ; sans fondu sous « réduire les
+   animations ». Ces règles viennent après les fonds ci-dessus, qui l'emportaient sinon sur les survols d'origine. */
+:root :is(.nav-rub a, .nav-rub-cur, .chercher-tout, .signaler, .partager, .legende > summary, .tete-parcours, .chip, .puce, .bouton, .exo-suivi button, .ar-lien, .ouvrir, .segments button, .mot-cle, .exo .corrige summary) { transition: background-color .15s ease, color .15s ease; }
+@media (prefers-reduced-motion: reduce) { :root :is(.nav-rub a, .nav-rub-cur, .chercher-tout, .signaler, .partager, .legende > summary, .tete-parcours, .chip, .puce, .bouton, .exo-suivi button, .ar-lien, .ouvrir, .segments button, .mot-cle, .exo .corrige summary) { transition: none; } }
+@media (hover: hover) {
+  :root :is(.partager, .legende > summary):hover, :root .legende[open] > summary { background: color-mix(in srgb, var(--encre) 12%, var(--trame)); }
+  :root .nav-rub a.nav-rub-ext:hover { background: color-mix(in srgb, var(--rouge) 18%, var(--surface)); }
+  :root .nav-rub a[aria-current="page"]:hover, :root .nav-rub-cur:has(> a[aria-current="page"]:hover) { background: color-mix(in srgb, var(--r) 85%, var(--surface)) !important; }
+  :root .nav-rub-cur:has(.nav-rub-suite) > a[aria-current="page"]:hover { background: none !important; }
+  :root .puce:hover { background: color-mix(in srgb, var(--c) 26%, var(--surface)); }
+  :root .niv-cycle .chip:not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--cy) 24%, var(--surface)); }
+  :root :is(.bouton.plein, .ouvrir, .chip[aria-pressed="true"]):hover { background: var(--encre-2); }
+  :root .niv-cycle .chip[aria-pressed="true"]:hover { background: color-mix(in srgb, var(--cy) 85%, var(--surface)); }
+  :root .mot-cle:hover { background: color-mix(in srgb, var(--encre) 12%, var(--trame)); color: var(--encre); }
+  :root .exo .corrige summary:hover { background: color-mix(in srgb, var(--corrige-filet) 22%, var(--surface)); }
+  :root .segments button:not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--encre) 8%, var(--trame)); }
+  :root .exo-suivi [data-suivi="fait"][aria-pressed="true"]:hover { background: color-mix(in srgb, var(--corrige-filet) 28%, var(--surface)) !important; }
+  :root .exo-suivi [data-suivi="revoir"][aria-pressed="true"]:hover { background: color-mix(in srgb, var(--revoir) 28%, var(--surface)) !important; }
+  @media (min-width: 1280px) { :root .tete-parcours:hover { background: color-mix(in srgb, var(--rouge) 20%, var(--surface)); } }
+}
+@media (max-width: 860px) { :root .nav-rub-cur:has(.nav-rub-suite) > a[aria-current="page"]:hover { background: color-mix(in srgb, var(--r) 85%, var(--surface)) !important; } }
+
 </style>
 
 <div class="app">
@@ -2223,10 +2334,10 @@ table.grille button.pli-ann:hover { border-color: var(--encre); }
     </nav>
     <ol class="fil" id="fil" aria-label="Position dans l'atlas"></ol>
     <a class="tete-parcours" id="tete-parcours" href="#activites/parcours" hidden></a>
-    <button type="button" class="chercher-tout" id="chercher-tout" aria-haspopup="dialog" aria-expanded="false" title="Rechercher dans tout le site (Ctrl K)" aria-label="Rechercher dans tout le site"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.2 15.2 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
-    <button type="button" class="bouton-theme" id="theme" aria-pressed="false" title="Passer en mode clair" aria-label="Passer en mode clair"><svg class="icone-soleil" viewBox="0 0 200 200" width="26" height="26" aria-hidden="true" focusable="false"><rect x="4" y="4" width="192" height="192" rx="42" fill="#1d2027" stroke="#3a3f4a" stroke-width="8"/><g stroke="#e7e9ed" stroke-width="13" stroke-linecap="round"><line x1="100" y1="40" x2="100" y2="58" transform="rotate(0 100 100)"/><line x1="100" y1="40" x2="100" y2="58" transform="rotate(45 100 100)"/><line x1="100" y1="40" x2="100" y2="58" transform="rotate(90 100 100)"/><line x1="100" y1="40" x2="100" y2="58" transform="rotate(135 100 100)"/><line x1="100" y1="40" x2="100" y2="58" transform="rotate(180 100 100)"/><line x1="100" y1="40" x2="100" y2="58" transform="rotate(225 100 100)"/><line x1="100" y1="40" x2="100" y2="58" transform="rotate(270 100 100)"/><line x1="100" y1="40" x2="100" y2="58" transform="rotate(315 100 100)"/></g><circle cx="100" cy="100" r="28" fill="#ff6d7d"/></svg><svg class="icone-lune" viewBox="0 0 200 200" width="26" height="26" aria-hidden="true" focusable="false"><rect x="4" y="4" width="192" height="192" rx="42" fill="#1d2027" stroke="#3a3f4a" stroke-width="8"/><path d="M118 48a56 56 0 1 0 38 92A46 46 0 0 1 118 48z" fill="#e7e9ed"/><circle cx="140" cy="62" r="9" fill="#ff6d7d"/></svg></button>
-    <button type="button" class="signaler" id="signaler" aria-haspopup="dialog" aria-expanded="false" title="Signaler une erreur sur cette page" aria-label="Signaler une erreur sur cette page"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M5 21V4M5 4.5c2.2-1.3 4.4-1.3 6.6 0s4.4 1.3 6.6 0v8.4c-2.2 1.3-4.4 1.3-6.6 0s-4.4-1.3-6.6 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button type="button" class="partager" id="partager" title="Copier une adresse à partager, avec aperçu dans les messageries">Partager</button>
+    <button type="button" class="chercher-tout" id="chercher-tout" aria-haspopup="dialog" aria-expanded="false" title="Rechercher dans tout le site (Ctrl K)" aria-label="Rechercher dans tout le site"><svg class="ic-aplat" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.9" class="g3"/><path class="g1" fill-rule="evenodd" d="M10 2.6a7.4 7.4 0 1 1 0 14.8a7.4 7.4 0 0 1 0-14.8Zm0 2.5a4.9 4.9 0 1 0 0 9.8a4.9 4.9 0 0 0 0-9.8Z"/><path class="g2" d="M14.6 16.4l1.8-1.8l4.6 4.6a1.27 1.27 0 0 1-1.8 1.8Z"/></svg></button>
+    <button type="button" class="bouton-theme" id="theme" aria-pressed="false" title="Passer en mode clair" aria-label="Passer en mode clair"><svg class="icone-soleil" viewBox="0 0 200 200" width="26" height="26" aria-hidden="true" focusable="false"><path d="M84 4H186A10 10 0 0 1 196 14V116A80 80 0 0 1 116 196H14A10 10 0 0 1 4 186V84A80 80 0 0 1 84 4Z" fill="#1d2027" stroke="#3a3f4a" stroke-width="8"/><g stroke="#e7e9ed" stroke-width="13" stroke-linecap="round"><line x1="100" y1="40" x2="100" y2="58" transform="rotate(0 100 100)"/><line x1="100" y1="40" x2="100" y2="58" transform="rotate(45 100 100)"/><line x1="100" y1="40" x2="100" y2="58" transform="rotate(90 100 100)"/><line x1="100" y1="40" x2="100" y2="58" transform="rotate(135 100 100)"/><line x1="100" y1="40" x2="100" y2="58" transform="rotate(180 100 100)"/><line x1="100" y1="40" x2="100" y2="58" transform="rotate(225 100 100)"/><line x1="100" y1="40" x2="100" y2="58" transform="rotate(270 100 100)"/><line x1="100" y1="40" x2="100" y2="58" transform="rotate(315 100 100)"/></g><circle cx="100" cy="100" r="28" fill="#ff6d7d"/></svg><svg class="icone-lune" viewBox="0 0 200 200" width="26" height="26" aria-hidden="true" focusable="false"><path d="M84 4H186A10 10 0 0 1 196 14V116A80 80 0 0 1 116 196H14A10 10 0 0 1 4 186V84A80 80 0 0 1 84 4Z" fill="#1d2027" stroke="#3a3f4a" stroke-width="8"/><path d="M118 48a56 56 0 1 0 38 92A46 46 0 0 1 118 48z" fill="#e7e9ed"/><circle cx="140" cy="62" r="9" fill="#ff6d7d"/></svg></button>
+    <button type="button" class="signaler" id="signaler" aria-haspopup="dialog" aria-expanded="false" title="Signaler une erreur sur cette page" aria-label="Signaler une erreur sur cette page"><svg class="ic-aplat" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="2.8" width="2.3" height="18.6" rx="1.15" class="g1"/><path class="g2" d="M6.3 4.4C8.7 3 10.7 3.3 12.7 4.4S16.7 5.8 19.4 4.4V13.4C16.7 14.8 14.7 14.6 12.7 13.4S8.7 12 6.3 13.4Z"/><path class="g3" d="M12.7 4.4C14.7 5.5 16.7 5.8 19.4 4.4V13.4C16.7 14.8 14.7 14.6 12.7 13.4Z"/></svg></button>
+    <button type="button" class="partager" id="partager" title="Copier une adresse à partager, avec aperçu dans les messageries"><svg class="ic-aplat" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="g3" d="M4 11.5h3.2v6.3h9.6v-6.3H20v8.2a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 19.7Z"/><path class="g1" d="M12 2.6l5.2 5.3h-3.6v7.6h-3.2V7.9H6.8Z"/></svg><span class="pt-txt">Partager</span></button>
     <details class="legende">
       <summary>Légende</summary>
       <div class="legende-corps">
@@ -7408,8 +7519,9 @@ $('#partager').addEventListener('click', async () => {
     champ.remove();
   }
   const pg = (url.match(/[?&]page=(\d+)/) || [])[1];
-  b.textContent = ok ? (pg && pg !== '1' ? `Lien de la page ${pg} copié` : 'Lien copié') : url; b.classList.toggle('copie', ok);
-  setTimeout(() => { b.textContent = 'Partager'; b.classList.remove('copie'); }, ok ? 1800 : 6000);
+  const lib = b.querySelector('.pt-txt');
+  lib.textContent = ok ? (pg && pg !== '1' ? `Lien de la page ${pg} copié` : 'Lien copié') : url; b.classList.toggle('copie', ok);
+  setTimeout(() => { lib.textContent = 'Partager'; b.classList.remove('copie'); }, ok ? 1800 : 6000);
 });
 
 /* ---- menu du logo */

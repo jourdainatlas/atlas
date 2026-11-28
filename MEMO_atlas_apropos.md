@@ -1132,3 +1132,20 @@ Ajout (`rendu.mjs`, `presentationStatique`, inséré juste avant `<div class="ap
 
 Vérifié en local : masqué avec scripts (ordinateur et téléphone, aucune hauteur occupée), lisible et mis en page sans scripts.
 
+## 95. Commandes « en feuilles » : barre du haut et boutons (28 nov. 2026)
+
+Premier dossier de la conversation « Design ATLAS » (qui propose des prototypes sans modifier le site ; son mémo : `MEMO_atlas_design.md`, dans le projet Claude). L'auteur a retenu la proposition 3, « Feuilles » : toutes les commandes deviennent des aplats sans contour, en forme de feuille d'amande (deux coins opposés arrondis, deux presque vifs), dans l'esprit du jardin de l'accueil. L'accueil lui-même ne change pas.
+
+**Réalisé tel que transmis** (gabarit, trois endroits) :
+- un bloc CSS « Apparence : commandes en feuilles », **en toute fin de la feuille de style principale**. Ses sélecteurs sont préfixés par `:root` pour l'emporter sur les règles d'origine, qui restent en place plus haut : **pour retoucher une commande, c'est ce bloc qu'il faut modifier**, ou y ajouter une règle, sinon la retouche est sans effet. Variables `--feuille` (16/2/16/2 px) et `--feuille-p` (12/2/12/2 px) ;
+- l'en-tête : loupe, drapeau et icône de Partager redessinés en aplats de trois gris (`.ic-aplat`, classes `g1`, `g2`, `g3`, jetons `--sy-gd`, `--sy-gm`, `--sy-gl`) ; le bouton du thème garde son dessin (demande de l'auteur), seule sa tuile prend les coins de la feuille ;
+- le script de Partager écrit son libellé temporaire dans `span.pt-txt`, sans quoi le premier clic effaçait l'icône.
+
+**Règles à retenir.** Rubrique courante : feuille pleine de la couleur de la rubrique, texte `--surface`, symbole sur une pastille claire ; l'orange des annales y est assombri en clair pour le contraste (5,0:1). Survols en fondu de 0,15 s, limités aux appareils qui survolent, sans fondu sous « réduire les animations ». Sous 1 280 px, les boîtes d'origine de l'en-tête sont gardées (sinon le chevron du menu passe sous l'anneau du Parcours) ; le Parcours du jour reste un anneau sans fond en dessous de 1 280 px (§78).
+
+**Vérifié ici** en plus du dossier : huit vues (accueil, fiche, Cours filtré, feuille, annales, parcours du jour, chapitre, activités) à 1 440, 1 150, 820, 390 et 360 px, en clair et en sombre, sans débordement ni erreur ; pastille de niveau choisie ; page du Parcours du jour ; recherche globale ouverte ; « Lien copié » qui garde son icône. Non vérifié : Safari et Firefox réels, lecteur d'écran, projection.
+
+**Non couverts, encore à l'ancien dessin** : petites icônes au trait des cartes (drapeau, imprimante, écran, partage d'exercice), boutons des lecteurs, pagination et boutons des Annales, boutons propres aux modules des Activités, repli « Présentation de la rubrique », en-tête des pages de lecture (`lecture.css`).
+
+**Autres domaines touchés par le style seulement** : pastilles de niveau (Cours), « Fait », « À revoir », « Corrigé » et mots-clés (Exercices), `.chip` et `.bouton` (Annales). Leur code n'est pas modifié.
+
