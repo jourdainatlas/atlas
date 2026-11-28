@@ -506,3 +506,11 @@ Listes posées par Cours relues : ma-01 `[logique-raisonnement, ly-recurrence]` 
 pastille ne règle que la requête : dans la famille par défaut, « Raisonnement par récurrence » retombe sur
 `logique-raisonnement`, doublon) ; m-galois → liste ci-dessus (ajouter `corps-finis`,
 `arithmetique-polynomes`, `anneaux`).
+
+**Palette « parchemin » (28 nov. 2026, `MEMO_atlas_apropos.md` §97).** Aucune couleur de l'ancienne palette en dur
+dans le code des Annales (gabarit, `lecture.mjs`, `rendu.mjs`). Contrôle en clair et sombre, ordinateur et
+téléphone : grille des trois familles, Liste, moteur, fiche, vue Programme (sujets dépliés), page de lecture.
+Trois retouches, validées par l'auteur : surlignage des mots cherchés plus marqué en sombre
+(`color-mix(var(--choix) 22%, var(--surface))`, #4c3f25 ; l'ancien `--choix-fond` se confondait avec le brun) ;
+`.f-ann` peut se couper sous 640 px (une formule longue faisait défiler la vue Liste jusqu'à 447 px) ; croix du
+champ `#ann-q` à l'encre du site au lieu du bleu du navigateur.
