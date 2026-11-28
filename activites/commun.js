@@ -35,9 +35,9 @@ export const css = `
 .activites-act a.rz-cours { font: 500 13.5px var(--f-ui); margin-left: 10px; white-space: nowrap; }
 @media (max-width: 520px) { .activites-act a.pc-suite { display: block; margin: 10px 0 4px; text-align: center; white-space: normal; } }
 :root { --sheet: var(--surface); --ink: var(--encre); --ink-soft: var(--encre-3); --rule: var(--trame); --rule-strong: var(--filet);
-  --sec: #ad5900; --tan: var(--c-ana); --mark: var(--c-nb); --free: #ad5900; --semi: var(--c-geo); --ok: var(--c-ana);
+  --sec: #a65500; --tan: var(--c-ana); --mark: #006ebc; --free: #a65500; --semi: var(--c-geo); --ok: var(--c-ana);
   --hl: #dbe9f8; --hl-ink: #0b3a63; --font-display: var(--f-ui); }
-:root[data-theme="dark"] { --sec: var(--c-alg); --free: var(--c-alg); --hl: #1e3550; --hl-ink: #cfe4fb; }
+:root[data-theme="dark"] { --sec: var(--c-alg); --free: var(--c-alg); --mark: var(--c-nb); --hl: #1e3550; --hl-ink: #cfe4fb; }
 .activites-act { font-family: var(--f-texte); font-size: 17.5px; line-height: 1.6; color: var(--encre); }
 .activites-act *, .activites-act *::before { box-sizing: border-box; }
 /* Le texte occupe toute la largeur de la page, comme les figures (demande de l'auteur, 11 nov. 2026 ; il était limité à 46rem). */

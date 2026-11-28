@@ -6,8 +6,8 @@ import { cssJeux, ecrire, entier } from './jeux.js';
 export const css = cssCommun + cssFigures + cssJeux + `
 .activites-act .cv2 { display: grid; grid-template-columns: repeat(var(--col), 1fr); width: min(100%, calc(var(--col) * 56px)); border: 2px solid var(--encre-2); border-radius: 4px; }
 /* Deux gris fixes, indépendants du thème, comme pour les dominos : « claire » et « foncée » gardent leur sens en mode sombre. */
-.activites-act .cv2 button { aspect-ratio: 1 / 1; padding: 0; border: 0; border-radius: 0; background: #dfe3e8; color: #1c2430; font: 600 clamp(11px, 3.4vw, 17px)/1 var(--f-mono); cursor: pointer; position: relative; }
-.activites-act .cv2 button.f { background: #9aa3b0; }
+.activites-act .cv2 button { aspect-ratio: 1 / 1; padding: 0; border: 0; border-radius: 0; background: #e8dfcc; color: #231911; font: 600 clamp(11px, 3.4vw, 17px)/1 var(--f-mono); cursor: pointer; position: relative; }
+.activites-act .cv2 button.f { background: #a89a80; }
 .activites-act .cv2 button.vue { box-shadow: inset 0 0 0 100px color-mix(in srgb, var(--activites-jeu) 42%, transparent); }
 .activites-act .cv2 button.ici { background: var(--activites-jeu); color: #fff; font-size: clamp(18px, 6vw, 30px); }
 .activites-act .cv2 button.possible::after { content: ""; position: absolute; inset: 30%; border-radius: 50%; border: 3px solid #0b7a4b; background: rgba(255,255,255,.55); }

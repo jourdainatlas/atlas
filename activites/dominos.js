@@ -6,12 +6,12 @@ import { cssJeux, ecrire, entier } from './jeux.js';
 export const css = cssCommun + cssFigures + cssJeux + `
 .activites-act .dm2 { display: grid; grid-template-columns: repeat(var(--col), 1fr); width: min(100%, calc(var(--col) * 52px)); border: 2px solid var(--encre-2); border-radius: 4px; }
 /* Deux gris fixes, indépendants du thème : « claire » et « foncée » doivent garder leur sens en mode sombre. */
-.activites-act .dm2 button { aspect-ratio: 1 / 1; padding: 0; border: 0; border-radius: 0; cursor: pointer; position: relative; background: #dfe3e8; }
-.activites-act .dm2 button.f { background: #8d96a3; }
+.activites-act .dm2 button { aspect-ratio: 1 / 1; padding: 0; border: 0; border-radius: 0; cursor: pointer; position: relative; background: #e8dfcc; }
+.activites-act .dm2 button.f { background: #a89a80; }
 .activites-act .dm2 button.ote { background: repeating-linear-gradient(45deg, transparent 0 5px, color-mix(in srgb, var(--encre) 30%, transparent) 5px 6px), var(--papier); cursor: default; }
 .activites-act .dm2 button.choisie { outline: 3px solid var(--sec); outline-offset: -3px; }
 .activites-act .dm2 button.conseil::before { content: ""; position: absolute; inset: 30%; border-radius: 50%; background: var(--tan); }
-.activites-act .dm2 button.d::after { content: ""; position: absolute; background: var(--activites-jeu); border: 2px solid #f4f6f8; }
+.activites-act .dm2 button.d::after { content: ""; position: absolute; background: var(--activites-jeu); border: 2px solid #fbf7ee; }
 .activites-act .dm2 button.d.g::after { inset: 12% 0 12% 12%; border-right: 0; border-radius: 9px 0 0 9px; }
 .activites-act .dm2 button.d.dr::after { inset: 12% 12% 12% 0; border-left: 0; border-radius: 0 9px 9px 0; }
 .activites-act .dm2 button.d.h::after { inset: 12% 12% 0 12%; border-bottom: 0; border-radius: 9px 9px 0 0; }

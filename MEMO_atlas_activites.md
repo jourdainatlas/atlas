@@ -1634,3 +1634,13 @@ Laissé : angles π ± x en Première (hors de la lettre du programme, lus sur l
 ### 168. Prototype NON PUBLIÉ : « Compléter la démonstration » (18 nov. 2026)
 
 Demande de l'auteur (proposition 12). Source : `outils/activites_prototypes/completer.js` ; page autonome fabriquée par `page_autonome.py` après installation provisoire dans `activites/` et dans le catalogue, puis retrait. Une démonstration écrite en entier, avec des trous (justification, calcul, conclusion) ; à chaque trou, quatre propositions mélangées, une seule bonne ; une mauvaise est écartée avec son explication (fausse, vraie mais hors de propos, ou circulaire) et l'on choisit encore. Trois pièces d'essai, **non relues par un second agent** : carré d'un entier impair (Seconde), suite majorée par récurrence (Terminale), suite convergente bornée (Maths Sup). Pour publier : relecture indépendante, registre `activites_relectures.json`, filtres de niveau et mémoire de `raisonner.js`, parcours du jour, liens de cours par pièce.
+
+### 169. Palette « parchemin » : vérification de la rubrique et retouches de couleur (28 nov. 2026)
+
+Demande de l'auteur après la palette publiée par « À propos – apparence » (MEMO_atlas_apropos.md §97). Vérifié en clair et en sombre, à 1280 et 375 px : page de la rubrique, quatre groupes, Parcours du jour et dix activités témoins ; tout passe par les variables et a suivi. Aucun gris bleuté de l'ancienne palette dans `activites/`, dans les styles de la rubrique ni dans les vignettes.
+
+**Retouches validées par l'auteur.** Échiquiers du cavalier et des dominos : les deux gris froids fixes deviennent deux tons chauds, toujours fixes pour que « claire » et « foncée » gardent leur sens en sombre (case claire #e8dfcc, case foncée #a89a80, chiffres #231911, liseré des dominos #fbf7ee). Contraste du texte coloré sur le papier clair (#f2ecdd), ramené à 4,5:1 au moins : or de Raisonner `--activites-raison` #8f6b00 → #886600 (gabarit) ; orange des figures `--sec` et `--free` #ad5900 → #a65500 ; bleu des mesures `--mark`, qui ne suit plus `--c-nb` en clair : #006ebc (`commun.js` ; en sombre il reste `--c-nb`).
+
+**Laissé.** Surlignage bleu des nombres à faire glisser (`--hl`, 9,5:1) ; plateau de go, palettes du coloriage et des polyominos (couleurs d'objets) ; blancs sur aplats. L'olive de la rubrique (`--c-ord` #6a7d00 : 3,92 sur le papier, 4,32 sur la surface) appartient à la palette commune : signalée à « À propos », non modifiée ; aucun texte olive dans les styles de la rubrique. Aucune image d'aperçu refaite.
+
+RÈGLE : toute teinte employée pour du texte dans une activité se contrôle sur `--papier` et sur `--surface`, en clair (4,5:1) ; une couleur fixe se choisit dans les tons chauds.
