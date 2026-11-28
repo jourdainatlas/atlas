@@ -1149,3 +1149,4 @@ Premier dossier de la conversation « Design ATLAS » (qui propose des prototype
 
 **Autres domaines touchés par le style seulement** : pastilles de niveau (Cours), « Fait », « À revoir », « Corrigé » et mots-clés (Exercices), `.chip` et `.bouton` (Annales). Leur code n'est pas modifié.
 
+Retouche du 28 nov. (demande de l'auteur) : l'Atelier n'a plus de fond rouge pâle permanent dans la barre. Les deux règles propres à `.nav-rub-ext` du bloc sont retirées ; il suit les règles communes des rubriques avec `--r: var(--rouge)` : sans fond au repos sur grand écran, teinté au survol, et teinté comme les autres quand les rubriques sont repliées en pastilles.
