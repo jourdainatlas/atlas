@@ -1178,3 +1178,5 @@ Demande de l'auteur : rendre le site plus chaleureux en ne changeant **que les c
 **Restent à leurs conversations** : les couleurs écrites en dur dans les films et le moteur de `videos/` (Vidéos), dans les activités et leurs vignettes (Activités), dans les figures et les pages de cours (Cours), et dans l'Atelier, qui a sa propre feuille de style (Atelier ATLAS).
 
 Vérifié : douze vues sur ordinateur et six sur téléphone, en clair et en sombre, puis projection, lecteur vidéo et pages de lecture ; construction sans erreur. Branche d'essai `prototype-couleurs-parchemin` (non supprimable d'ici, sans objet désormais).
+
+Retouche du 28 nov. au soir (signalée par l'auteur) : dans l'édifice, la pastille « Parcours du jour » restait collée aux rubriques au lieu d'être à droite près de la loupe, car sa règle de placement (`margin-left: auto`, au-dessus de 860 px) était encore limitée à `body.en-rubrique`. La condition est retirée : mêmes abscisses dans l'édifice, une théorie et Cours, à 1 440, 1 150, 900 et 390 px (à rattacher au §96).
