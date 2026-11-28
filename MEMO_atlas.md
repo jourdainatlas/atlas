@@ -454,6 +454,6 @@ exercices/<id>/. Feuille en ligne : Terminale chapitre 1 (33 exercices).
 - Mode clair par défaut (13 nov. 2026, demande de l'auteur ; déjà le cas du 27 oct. au 12 nov., sombre entre le 12
   et le 13) : sans choix enregistré, `data-theme="light"` est posé au chargement, quel que soit le réglage du
   système ; le sombre ne s'applique que s'il a été choisi au bouton. Même règle sur les pages de lecture (`THEME`
-  de lecture.mjs). `meta theme-color` suit le thème (#f4f5f7 / #121418) ; le manifeste de l'application installée
+  de lecture.mjs). `meta theme-color` suit le thème (#f2ecdd / #181411, parchemin, MEMO_atlas_apropos.md §97) ; le manifeste de l'application installée
   est clair lui aussi. Le bloc CSS `prefers-color-scheme` est conservé mais inactif. Pour vérifier un rendu sombre,
   cliquer le bouton (ou poser le cookie `atlas-theme=dark`).

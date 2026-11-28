@@ -1157,3 +1157,24 @@ Demande de l'auteur : dans l'édifice, la barre du haut n'était pas disposée c
 
 En-tête : les règles propres à l'édifice sont retirées (`body:not(.en-rubrique) …` : seconde ligne partagée avec la Légende sur téléphone, pastille réduite à son symbole sous 420 px), et la loupe est poussée à droite partout (`.chercher-tout { margin-left: auto }`, jusque-là réservé aux rubriques). Mesuré : loupe, thème, drapeau et Partager sont aux mêmes abscisses dans l'édifice et dans Cours, à 1 440, 1 100, 820, 390 et 360 px. Sur téléphone, la pastille « L'édifice » garde désormais son nom, et le fil passe dessous comme ailleurs (§72).
 
+
+## 97. Couleurs « parchemin » : fonds et encres chauds (28 nov. 2026)
+
+Demande de l'auteur : rendre le site plus chaleureux en ne changeant **que les couleurs** de fond et d'encre (aucune disposition, aucun bouton). Les gris bleutés ont laissé la place à des teintes de parchemin ; la version retenue est celle dont l'ocre est réduit de 30 % par rapport au premier essai.
+
+**Valeurs de référence** (gabarit, les trois blocs de variables).
+- Clair : `--papier #f2ecdd`, `--surface #fbf7ee`, `--trame #e8dfcc`, `--filet #dacfb5`, `--noeud #fcf8f0`, `--encre #231911`, `--encre-2 #5c4733`, `--encre-3 #6f5b45`, `--arete #ad9c7c` ; fonds teintés `--rouge-fond #f7e3d6`, `--choix-fond #f8ecc6`, `--corrige-fond #e6eed5`, `--revoir-fond #f6e4c4` ; gris des symboles `--sy-gd #4a4034`, `--sy-gm #85775f`, `--sy-gl #d9cbac`.
+- Sombre : `--papier #181411`, `--surface #201a16`, `--trame #28211b`, `--filet #382f24`, `--noeud #251e19`, `--encre #efe2c6`, `--encre-2 #c2b193`, `--encre-3 #a08d6f`, `--arete #6e5d47` ; `--sy-gd #e0d5bd`, `--sy-gm #b0a288`, `--sy-gl #54483a`.
+- Rouge : inchangé en clair (`#b0001a`) ; en sombre il devient un corail `#f2594b` (l'ancien rose `#ff6d7d` jurait sur le brun), de même que `--c-axiome`.
+- Couleurs de rubrique en clair, foncées pour le contraste sur le parchemin : vert des cours `--c-ana #00866b → #007a61` (4,5:1), orange des annales `--c-alg #d26d00 → #b55b00`. En sombre, elles n'ont pas bougé.
+- Logo et bouton du thème : tuile `#231911`, bord `#4a3a24`, arêtes `#b39d7e` et `#efe2c6`, sommet rouge par la classe `.logo-rouge`.
+
+**Règle à retenir : ne plus écrire de gris bleuté en dur** (`#121418`, `#191c22`, `#1b1e24`, `#e7e9ed`, `#f4f5f7`…) ; passer par les variables. Les blocs qui redéfinissent la palette pour eux-mêmes ont été alignés : projection (`.pj`, `.pj.sombre`), lecteur vidéo (`.vlecteur`, toujours sombre). **L'impression (`#impression`) reste volontairement en noir sur blanc** : c'est du papier.
+
+**Figures et pages PDF.** Ce sont des images à fond blanc : `figure.fig img` reçoit un cadre fin (`--filet`), une marge intérieure et une ombre légère, pour se lire comme une feuille posée sur le parchemin.
+
+**Hors gabarit, alignés aussi** : `theme-color` (`#f2ecdd` / `#181411`) dans `rendu.mjs`, `lecture.mjs` et le script du thème ; `identite/site.webmanifest` ; les trois scripts d'images (`fabriquer-icones.mjs`, `fabriquer-apercus.mjs`, `fabriquer-apercus-pages.mjs`) et `favicon.svg`. Icônes, `favicon.ico`, images d'aperçu de rubrique et les 2 307 images d'aperçu par page ont été refaites (`--tout`) : les autres conversations n'ont rien à refabriquer, elles continuent seulement à fabriquer les images de leurs nouvelles pages. Les messageries gardent un temps les anciennes images en mémoire.
+
+**Restent à leurs conversations** : les couleurs écrites en dur dans les films et le moteur de `videos/` (Vidéos), dans les activités et leurs vignettes (Activités), dans les figures et les pages de cours (Cours), et dans l'Atelier, qui a sa propre feuille de style (Atelier ATLAS).
+
+Vérifié : douze vues sur ordinateur et six sur téléphone, en clair et en sombre, puis projection, lecteur vidéo et pages de lecture ; construction sans erreur. Branche d'essai `prototype-couleurs-parchemin` (non supprimable d'ici, sans objet désormais).

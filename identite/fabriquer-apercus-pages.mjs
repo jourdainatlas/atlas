@@ -29,25 +29,25 @@ const sy = G.match(/:root\[data-theme="dark"\] \{\s*(--sy-bd[\s\S]*?)\}/)[1];
 const classes = [...G.matchAll(/\.(sy-[a-z0-9]+) \{ fill: var\(--\1\); \}/g)].map(m => m[0]).join(' ')
   + ' .activites-sy1{fill:var(--sa,#b6ca4c)}.activites-sy2{fill:var(--sa,#b6ca4c);opacity:.55}.activites-sy3{fill:var(--sa,#b6ca4c);opacity:.25}';   // --sa : teinte du groupe d'activités, sinon l'olive de la rubrique
 const COUL = { edifice: '#55aaff', cours: '#35caa4', exercices: '#c793e6', annales: '#ffa24a', activites: '#b6ca4c' };
-const logo = `<svg viewBox="0 0 200 200" width="44" height="44"><rect x="4" y="4" width="192" height="192" rx="42" fill="#1d2027" stroke="#3a3f4a" stroke-width="8"/><g transform="translate(20 20) scale(0.8)"><path d="M150 150 L50 150 L100 50" fill="none" stroke="#a1a6af" stroke-width="13" stroke-linejoin="round"/><path d="M150 150 L100 50" fill="none" stroke="#e7e9ed" stroke-width="13" stroke-linecap="round"/><circle cx="50" cy="150" r="22" fill="#e7e9ed"/><circle cx="150" cy="150" r="16" fill="#e7e9ed"/><circle cx="100" cy="50" r="30" fill="#ff6d7d"/></g></svg>`;
+const logo = `<svg viewBox="0 0 200 200" width="44" height="44"><rect x="4" y="4" width="192" height="192" rx="42" fill="#231911" stroke="#4a3a24" stroke-width="8"/><g transform="translate(20 20) scale(0.8)"><path d="M150 150 L50 150 L100 50" fill="none" stroke="#b39d7e" stroke-width="13" stroke-linejoin="round"/><path d="M150 150 L100 50" fill="none" stroke="#efe2c6" stroke-width="13" stroke-linecap="round"/><circle cx="50" cy="150" r="22" fill="#efe2c6"/><circle cx="150" cy="150" r="16" fill="#efe2c6"/><circle cx="100" cy="50" r="30" fill="#f2594b"/></g></svg>`;
 const cadre = `<!doctype html><meta charset="utf-8"><style>${polices}
 :root{${sy}} ${classes}
-html,body{margin:0;width:1200px;height:630px;background:#121418;overflow:hidden}
+html,body{margin:0;width:1200px;height:630px;background:#181411;overflow:hidden}
 body{--c:#55aaff}
 .bande{position:absolute;left:0;right:0;top:0;height:12px;background:var(--c)}
 .c{position:absolute;inset:12px 0 0 0;display:flex;align-items:center;gap:60px;padding:0 80px}
-.tuile{flex:none;width:300px;height:300px;border-radius:64px;background:#1d2027;border:2px solid #2b2f38;display:grid;place-items:center;overflow:hidden}
+.tuile{flex:none;width:300px;height:300px;border-radius:64px;background:#231911;border:2px solid #382f24;display:grid;place-items:center;overflow:hidden}
 .tuile svg.sym{width:210px;height:210px}
 .tuile.vig{width:400px;border-radius:40px}
 /* vignette d'une activité : mêmes règles que .activites-vig du gabarit, aux couleurs du thème sombre */
-.tuile svg.vg{width:340px;height:204px;fill:none;stroke:#8f95a0;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;background:#121418;border:1px solid #2b2f38;border-radius:16px}
-.vg .a{stroke:var(--c);stroke-width:2.2}.vg .f{fill:var(--c);fill-opacity:.22;stroke:none}.vg .p{fill:var(--c);stroke:none}.vg .t{stroke-dasharray:3 3}.vg .e{stroke:#e7e9ed;stroke-width:2}
+.tuile svg.vg{width:340px;height:204px;fill:none;stroke:#a08d6f;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;background:#181411;border:1px solid #382f24;border-radius:16px}
+.vg .a{stroke:var(--c);stroke-width:2.2}.vg .f{fill:var(--c);fill-opacity:.22;stroke:none}.vg .p{fill:var(--c);stroke:none}.vg .t{stroke-dasharray:3 3}.vg .e{stroke:#efe2c6;stroke-width:2}
 .d{min-width:0;flex:1}
-.marque{display:flex;align-items:center;gap:16px;font-family:Spectral;font-weight:600;font-size:30px;letter-spacing:.2em;color:#a1a6af}
+.marque{display:flex;align-items:center;gap:16px;font-family:Spectral;font-weight:600;font-size:30px;letter-spacing:.2em;color:#b39d7e}
 .sur{margin-top:26px;font-family:Plex,sans-serif;font-weight:600;font-size:22px;line-height:1.3;letter-spacing:.09em;color:var(--c)}
-h1{margin:12px 0 16px;font-family:Spectral,'STIX Two Text','STIX Two Math','DejaVu Serif',serif;font-weight:600;line-height:1.1;color:#e7e9ed;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}
-p{margin:0;font-family:Spectral,serif;font-size:28px;line-height:1.35;color:#aeb4be;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.adr{margin-top:26px;font-family:Plex,sans-serif;font-weight:500;font-size:22px;letter-spacing:.04em;color:#8a909b}
+h1{margin:12px 0 16px;font-family:Spectral,'STIX Two Text','STIX Two Math','DejaVu Serif',serif;font-weight:600;line-height:1.1;color:#efe2c6;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}
+p{margin:0;font-family:Spectral,serif;font-size:28px;line-height:1.35;color:#c2b193;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.adr{margin-top:26px;font-family:Plex,sans-serif;font-weight:500;font-size:22px;letter-spacing:.04em;color:#a08d6f}
 </style>${planche}<div class="bande"></div><div class="c"><div class="tuile"></div>
 <div class="d"><div class="marque">${logo}ATLAS</div><div class="sur"></div><h1></h1><p></p><div class="adr">atlasjourdain.fr</div></div></div>`;
 
@@ -75,7 +75,7 @@ if (aFaire.length) {
       const h = q('h1'); h.textContent = x.titre;                       // la taille du titre suit sa longueur
       h.style.fontSize = (nb < 16 ? 92 : nb < 28 ? 76 : nb < 44 ? 62 : nb < 70 ? 52 : nb < 110 ? 44 : 37) + 'px';
       h.style.webkitLineClamp = nb < 110 ? 3 : 4;
-    }, { x, c: (x.couleur && couleurSombre(x.couleur)) || COUL[x.rub] || '#a3a8b1' });
+    }, { x, c: (x.couleur && couleurSombre(x.couleur)) || COUL[x.rub] || '#b0a288' });
     fs.mkdirSync(path.dirname(fichier(x.cle)), { recursive: true });
     await p.screenshot({ path: fichier(x.cle) });
     faites[x.cle] = x.empreinte; nouvelles.push(fichier(x.cle));
