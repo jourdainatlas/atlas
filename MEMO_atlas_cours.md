@@ -1541,3 +1541,15 @@ seul cet énoncé change.
 changé depuis leur liaison aux programmes des annales (liens « chapitre:rang ») : à vérifier par la conversation Annales.
 Points laissés à l'auteur par la conversation des .tex : voir les deux LISEZMOI (épigraphe de Laplace en p-03, Maths
 expertes non homogènes, renvois de numérotation de ap-08, dates à confirmer, Galois).
+
+### 89. Palette « parchemin » : vérification du domaine Cours (28 nov. 2026)
+
+Après le §97 de `MEMO_atlas_apropos.md`. 64 vues regardées (page Cours, chapitre et lecteur, UE, banque et feuille avec
+corrigés, « Fait », « À revoir », figures, tableaux, atelier, pages de lecture ; clair et sombre, ordinateur et téléphone),
+sans débordement ni erreur. `lecture-cours.mjs`, `SYM_DESSINS` et `python/atelier.js` n'avaient aucune couleur en dur
+(le fond blanc des figures matplotlib est voulu). Retouches validées par l'auteur, dans `gabarit.html` : tableaux des
+exercices (`table.tab-exo`) avec en-tête `var(--trame)` au lieu d'un bleu à 12 % et filets `var(--arete)` au lieu d'un
+gris neutre ; barres du lecteur vidéo immersif `rgba(24, 20, 17, .93)` au lieu de l'ancien noir bleuté ; fausse page A4
+(chapitre sans PDF) en teintes chaudes (`#e8dfcc`, `#6f5b45`, encre `#231911`, sur fond blanc) ; repli de `.puce-cours` en
+`var(--c-ana)`. Gardés volontairement : pages PDF, figures et graphiques sur fond blanc, boutons « ▶ Essayer » bleus posés
+sur le PDF, surlignage jaune et orange de la recherche dans le PDF, impression en noir sur blanc.
