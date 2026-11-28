@@ -1150,3 +1150,10 @@ Premier dossier de la conversation « Design ATLAS » (qui propose des prototype
 **Autres domaines touchés par le style seulement** : pastilles de niveau (Cours), « Fait », « À revoir », « Corrigé » et mots-clés (Exercices), `.chip` et `.bouton` (Annales). Leur code n'est pas modifié.
 
 Retouche du 28 nov. (demande de l'auteur) : l'Atelier n'a plus de fond rouge pâle permanent dans la barre. Les deux règles propres à `.nav-rub-ext` du bloc sont retirées ; il suit les règles communes des rubriques avec `--r: var(--rouge)` : sans fond au repos sur grand écran, teinté au survol, et teinté comme les autres quand les rubriques sont repliées en pastilles.
+
+## 96. Édifice : la Légende dans la barre du graphe, en-tête comme les rubriques (28 nov. 2026)
+
+Demande de l'auteur : dans l'édifice, la barre du haut n'était pas disposée comme dans les autres rubriques (la Légende à droite repoussait la loupe au milieu de la barre). Le `<details class="legende">` quitte l'en-tête et entre dans la barre d'outils du graphe (`.commandes`, en bas à droite : Remonter, **Légende**, −, +, Ajuster). Son panneau s'ouvre vers le haut ; `placerLegende` borne alors sa hauteur par le haut de la zone du graphe. Dans cette barre, la Légende prend le style des boutons voisins (règles `:root .commandes .legende > summary`, qui l'emportent sur la forme en feuille du §95).
+
+En-tête : les règles propres à l'édifice sont retirées (`body:not(.en-rubrique) …` : seconde ligne partagée avec la Légende sur téléphone, pastille réduite à son symbole sous 420 px), et la loupe est poussée à droite partout (`.chercher-tout { margin-left: auto }`, jusque-là réservé aux rubriques). Mesuré : loupe, thème, drapeau et Partager sont aux mêmes abscisses dans l'édifice et dans Cours, à 1 440, 1 100, 820, 390 et 360 px. Sur téléphone, la pastille « L'édifice » garde désormais son nom, et le fil passe dessous comme ailleurs (§72).
+
