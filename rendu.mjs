@@ -459,7 +459,38 @@ const vCss = empreinte(cssSite);
 const jsonSite = JSON.stringify(Dsite).replace(/</g, '\\u003c');
 const pageSite = fs.readFileSync('gabarit.html', 'utf8').replace('/*KATEX*/', '').replace('"__DONNEES__"', () => jsonSite);
 const coupureSite = pageSite.indexOf('<div class="app">');
-const teteSite = pageSite.slice(0, coupureSite), corpsSite = pageSite.slice(coupureSite);
+// Présentation lisible sans script (28 nov. 2026, MEMO_atlas_apropos.md §94). Tout le texte de l'accueil est fabriqué par
+// le script de la page : un lecteur qui ne l'exécute pas (assistants, certains moteurs, navigateur en mode texte) ne
+// trouvait que le menu et la légende. Ce bloc dit en clair ce qu'est le site, qu'il est gratuit, qui l'a écrit et ce
+// qu'il contient, chiffres calculés à chaque construction. Le script de tête pose data-theme sur <html> : dès qu'un
+// navigateur exécute les scripts, le bloc est masqué, et le visiteur ne le voit jamais.
+const presentationStatique = (() => {
+  const R = D.rubriques || {}, x = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const nb = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '), liste = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1] : l.join('');
+  const noeuds = Object.values(D.noeuds), fiches = noeuds.filter(n => !['théorie', 'chapitre'].includes(n.nature)).length;
+  const theories = (D.graphes[D.racine]?.noeuds || []).length;
+  const cours = (R.cours?.cours || []).filter(c => c.statut === 'depose'), niveaux = (R.cours?.niveaux || []).filter(n => cours.some(c => c.niveau === n.id)).map(n => n.titre);
+  const feuilles = (R.exercices?.feuilles || []).filter(f => f.statut === 'depose'), exos = feuilles.reduce((t, f) => t + (f.nombre || 0), 0);
+  const sujets = R.annales?.sujets || [], idFam = {};
+  for (const f of R.annales?.familles || []) for (const c of f.concours || []) idFam[c.id] = f;
+  const fam = (R.annales?.familles || []).map(f => { const l = sujets.filter(s => idFam[s.concours] === f), a = l.map(s => s.annee);
+    return l.length ? `${x(f.titre.toLowerCase())}${f.id === 'bac' ? '' : ' (' + (f.concours || []).filter(c => l.some(s => s.concours === c.id)).map(c => x(c.titre)).join(', ') + ')'}, ${nb(l.length)} sujets de ${Math.min(...a)} à ${Math.max(...a)}` : ''; }).filter(Boolean);
+  const act = (R.activites?.activites || []).length, ap = R.apropos || {};
+  return `<section class="sans-script" id="sans-script"><style>html[data-theme] .sans-script { display: none; } .sans-script { max-width: 46rem; margin: 2rem auto; padding: 0 1.2rem; font: 17px/1.6 Spectral, Georgia, serif; } .sans-script li { margin: .5em 0; }</style>
+<h1>ATLAS – Architecture des mathématiques</h1>
+<p>ATLAS est un site de mathématiques <strong>gratuit, sans inscription ni publicité</strong>, qui va du lycée au Master. Il présente les mathématiques comme un édifice de théories qui reposent les unes sur les autres, et réunit des cours, des exercices corrigés, des annales de concours et des activités interactives.${ap.auteur ? ` Il est écrit par ${x(ap.auteur)}${ap.fonction ? ', ' + x(ap.fonction.charAt(0).toLowerCase() + ap.fonction.slice(1)) : ''}, et publié sous licence CC&nbsp;BY-NC-SA&nbsp;4.0.` : ''}</p>
+<ul>
+<li><a href="/edifice/">L'édifice</a>&nbsp;: ${theories} théories, de la logique du premier ordre et des axiomes de ZFC jusqu'aux grandes théories, et ${nb(fiches)} définitions, axiomes et théorèmes, chacun démontré ou explicitement admis, dans l'ordre logique.</li>
+<li><a href="/cours/">Cours</a>&nbsp;: ${cours.length} chapitres à lire en ligne ou à télécharger en PDF (${x(liste(niveaux))}).</li>
+<li><a href="/exercices/">Exercices</a>&nbsp;: ${nb(exos)} exercices corrigés, en ${feuilles.length} feuilles, à chercher par niveau, par thème, par difficulté ou par notion.</li>
+<li><a href="/annales/">Annales</a>&nbsp;: ${nb(sujets.length)} sujets d'écrit de mathématiques, accompagnés des rapports de jury ou des corrigés quand ils sont publiés&nbsp;: ${fam.join('&nbsp;; ')}. Un moteur de recherche par thème retrouve les parties de sujets qui portent sur une notion donnée.</li>
+<li><a href="/activites/">Activités</a>&nbsp;: ${act} activités interactives (explorations, casse-têtes, calcul mental, démonstrations à reconstruire, atelier de géométrie, atelier Python).</li>
+</ul>
+<p>Le site est interactif et demande que les scripts soient activés&nbsp;; les liens ci-dessus mènent à des pages qui se lisent sans script. <a href="/a-propos/">À propos et contact</a> · <a href="/llms.txt">Présentation pour les assistants</a> · <a href="/sitemap.xml">Plan du site</a>.</p>
+</section>
+`;
+})();
+const teteSite = pageSite.slice(0, coupureSite), corpsSite = presentationStatique + pageSite.slice(coupureSite);
 // Adresse publique du site : les messageries exigent une adresse complète pour l'image d'aperçu.
 const ADRESSE = 'https://www.atlasjourdain.fr/';
 const index = `<!doctype html>
