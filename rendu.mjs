@@ -696,16 +696,18 @@ fs.copyFileSync('identite/compteur.js', 'site/compteur.js');
   // site, ses rubriques et ses pages d'entrée, les chapitres de cours. Tiré des données, rien à tenir à la main.
   {
     const ok = new Set(urls), L = [];
+    const coursLlms = (Rb.cours?.cours || []).filter(c => c.statut === 'depose'), nivLlms = (Rb.cours?.niveaux || []).filter(n => coursLlms.some(c => c.niveau === n.id)).map(n => texteBrut(n.titre));
+    const feLlms = (Rb.exercices?.feuilles || []).filter(f => f.statut === 'depose'), nbFeLlms = feLlms.length, nbExLlms = feLlms.reduce((t, f) => t + (f.nombre || 0), 0);
     const lien = (t, chemin, d) => ok.has(ADRESSE + chemin) ? `- [${t}](${ADRESSE}${chemin})${d ? ' : ' + d : ''}` : null;
     L.push('# ATLAS', '', "> Architecture logique des théories mathématiques : un graphe qui part des axiomes de la logique du premier ordre et de la théorie des ensembles (ZFC), où chaque définition et chaque théorème est démontré dans l'ordre ; autour de lui, des cours du lycée au master, des exercices corrigés, des sujets de concours rattachés aux théories qui les fondent, et des activités interactives.", '',
       "Site rédigé en français par Armand Jourdain, professeur agrégé de mathématiques. Contenu sous licence CC BY-NC-SA 4.0 (reprise avec citation, sans usage commercial). Chaque page de lecture donne l'énoncé, la démonstration ou le corrigé en texte et en MathML ; les théorèmes admis sont signalés « Admis ici », et l'usage de l'axiome du choix par ⋆.", '',
       '## Rubriques', '', ...[
         lien("L'édifice", 'edifice/', 'les théories, leurs définitions, axiomes et théorèmes démontrés, dans l\'ordre logique'),
-        lien('Cours', 'cours/', 'cours du lycée (Seconde à Terminale, options) et de classe préparatoire (Maths Sup – MPSI), chapitre par chapitre, en PDF'),
-        lien('Exercices', 'exercices/', 'feuilles d\'exercices corrigés, par niveau et par chapitre'),
-        lien('Annales', 'annales/', 'sujets de concours d\'ingénieurs et de l\'enseignement, décrits partie par partie et rattachés aux théories'),
+        lien('Cours', 'cours/', `cours chapitre par chapitre, en PDF : ${nivLlms.join(', ')}`),
+        lien('Exercices', 'exercices/', `${nbExLlms.toLocaleString('fr-FR')} exercices corrigés, en ${nbFeLlms} feuilles rattachées aux chapitres de cours ; recherche par niveau, par thème et par notion de l'édifice`),
+        lien('Annales', 'annales/', 'sujets des concours d\'ingénieurs, de l\'enseignement et du baccalauréat, décrits partie par partie et rattachés aux théories ; moteur de recherche par thème'),
         lien('Activités', 'activites/', 'activités interactives : manipuler, conjecturer, puis lire l\'énoncé et la démonstration'),
-      ].filter(Boolean), '', `- [À propos – Contact](${ADRESSE}#a-propos) : l'auteur, le projet, les principes de rédaction`, `- [Plan du site](${ADRESSE}sitemap.xml)`);
+      ].filter(Boolean), '', `- [Nouveautés](${ADRESSE}#nouveautes) : les ajouts au site, par date (fil RSS : ${ADRESSE}nouveautes.xml)`, `- [Index](${ADRESSE}#index) : les termes définis sur le site, de A à Z, avec un renvoi à leur définition`, `- [À propos – Contact](${ADRESSE}#a-propos) : l'auteur, le projet, les principes de rédaction`, `- [Plan du site](${ADRESSE}sitemap.xml)`);
     const C = (Rb.cours?.cours || []).map(c => lien(texteBrut(c.titre), `cours/${c.id}/`, niveaux[c.niveau] ? `${niveaux[c.niveau]}${c.chapitre ? ', chapitre ' + c.chapitre : ''}` : '')).filter(Boolean);
     if (C.length) L.push('', '## Chapitres de cours', '', ...C);
     const A = (Rb.activites?.activites || []).map(a => lien(texteBrut(a.titre), `activites/${a.id}/`, texteBrut(a.niveau || ''))).filter(Boolean);

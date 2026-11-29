@@ -1212,3 +1212,13 @@ Vérifié : édifice, un chapitre, les axiomes de ZF, miniature et roue, en clai
 ## 101. Parcours du jour : pastille verte une fois terminé (29 nov. 2026)
 
 Demande de l'auteur. Quand les six étapes du jour sont faites, la pastille de la barre du haut (§78) passe du rouge au vert de « Fait » (`--corrige-filet`, le même que dans les exercices et sur la page du parcours) : règle `.tete-parcours.fini { --o: var(--corrige-filet); }`, la classe `fini` étant déjà posée par `majParcours`. Anneau, coche, fond de la feuille et « terminé » (en gras) suivent ; sur téléphone, l'anneau seul. Dans le bloc des feuilles (§95), le fond de la pastille se calcule désormais sur `--o` et non plus sur `--rouge`. En cours de parcours, rien ne change ; le lendemain, la pastille redevient rouge.
+
+## 102. Page Cours : onglet ouvert en surbrillance (29 nov. 2026)
+
+Demande de l'auteur : dans la page Cours, l'onglet déplié (niveau, ou UE de Licence 3) reçoit un fond teinté de sa couleur (`--accent` à 10 % sur `--surface`) et un contour plus soutenu : règle `details.ue[open] > .ue-tete`, posée après les règles `.ue-tete` du domaine Cours (style seul).
+
+## 103. Audit du 29 nov. 2026, premier lot : l'À propos remis à jour
+
+La conversation Audit a relevé que la page décrivait le site du 27 octobre. Textes repris sur ses propositions, validées par l'auteur (`rubriques/apropos.yaml`) : « Enseignements » (les classes de l'auteur, puis les autres niveaux du site, sans compte qui vieillit), « Le projet ATLAS » (l'édifice part de la logique ; un paragraphe sur les rubriques, un sur la gratuité et les usages), « Principes de rédaction » (« Admis ici » et ⋆), « Contact » (le drapeau « Signaler une erreur » au lieu de « Partager »). Mentions légales : **le site dépose un cookie**, celui du thème (l'ancienne phrase « aucun cookie » était fausse ; la ligne de pied de page, qui vise la mesure d'audience, reste juste) ; liste de ce qui reste dans le navigateur complétée ; Pyodide et Python ajoutés aux crédits et à `LICENCE.md`.
+Carte de profil (`pageAPropos`) : nombres avec l'espace des milliers, « chapitres de cours » au lieu de « cours déposés », et deux compteurs de plus (sujets d'annales, activités). `llms.txt` (`rendu.mjs`) : les lignes Cours et Exercices sont calculées (niveaux en ligne, nombre d'exercices et de feuilles), Nouveautés et Index ajoutés. L'espace avant la virgule signalé dans la présentation sans script n'existe pas dans la page (artefact de l'extraction du texte).
+Restent à faire, deuxième et troisième lots : Nouveautés (règle des révisions d'ensemble, seize entrées, pastille « nouveau » par identifiant, contrôles) et Index (renvois de cours limités aux définitions, exclusions, homonymes, UE nommée, contrôle par tirage).
