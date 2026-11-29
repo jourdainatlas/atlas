@@ -23,11 +23,12 @@ const TEX = { pi: 'π', infty: '∞', leqslant: '≤', geqslant: '≥', leq: '�
 const TEX_NON = { subset: '⊄', subseteq: '⊈', equiv: '≢', models: '⊭', sim: '≁', simeq: '≄', to: '↛', leqslant: '≰', geqslant: '≱', leq: '≰', geq: '≱', Rightarrow: '⇏', in: '∉', mid: '∤', '=': '≠', '<': '≮', '>': '≯' };
 function texSimple(t) {
   t = t.replace(/\\not\s*(?:\\([a-zA-Z]+)|([=<>]))/g, (m, a, b) => TEX_NON[a || b] ? ` ${TEX_NON[a || b]} ` : m)
-    .replace(/\\mathrel\s*\{([^{}]*)\}/g, ' $1 ').replace(/\\mathrel(?![a-zA-Z])/g, ' ');
+    .replace(/\\mathrel\s*\{([^{}]*)\}/g, ' $1 ').replace(/\\mathrel(?![a-zA-Z])/g, ' ')
+    .replace(/\\[lr]?Vert(?![a-zA-Z])/g, '‖').replace(/\\[lr]vert(?![a-zA-Z])/g, '|');   // normes et valeurs absolues
   const simple = x => /^[\p{L}\p{N}.,′'∞π]+$/u.test(x.trim());
   const groupe = x => simple(x) ? x.trim() : `(${x.trim()})`;
   t = t.replace(/\\mathbb\{([A-Z])\}/g, (m, l) => ({ R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ', U: '𝕌' })[l] || l)
-    .replace(/\\(left|right|big|Big|bigg|Bigg|displaystyle|textstyle|limits|mathrm|mathbf|mathcal|operatorname|text|boxed|quad|qquad)(?![A-Za-z])/g, ' ')
+    .replace(/\\(left|right|big|Big|bigg|Bigg|displaystyle|textstyle|limits|mathrm|mathbf|mathcal|operatorname|text|boxed|fbox|mathop|quad|qquad)(?![A-Za-z])/g, ' ')
     .replace(/\\(?!d?frac(?![A-Za-z])|tfrac(?![A-Za-z])|sqrt(?![A-Za-z]))([A-Za-z]+)/g, (m, c) => TEX[c] ?? c + ' ');
   // des groupes les plus intérieurs vers l'extérieur : exposants, indices, racines, fractions
   for (let k = 0; k < 6; k++) t = t

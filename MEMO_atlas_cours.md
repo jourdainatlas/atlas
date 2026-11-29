@@ -1607,3 +1607,5 @@ les formules en ligne insécables plus larges que la carte (`.katex-large`, qui 
 `rendu390.js`) : 4 908 exercices, aucune erreur KaTeX ni de console, aucune étape de corrigé cachée, aucun corrigé vide ;
 27 pages débordaient avant les deux dernières retouches (formules en ligne insécables et formules pas encore composées),
 aucune après. 14 155 des 21 083 formules centrées défilent (elles portent désormais l'ombre).
+Après publication : `texSimple` (`lecture-cours.mjs`) traite aussi `\fbox`, `\mathop` et `\lVert`, `\rVert`, `\Vert`, `\lvert`,
+`\rvert` (‖, |) ; les descriptions des pages de lecture affichaient « fbox A », « lVert · rVert ».
