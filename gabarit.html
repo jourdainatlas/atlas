@@ -1206,9 +1206,9 @@ svg.sym-anime { overflow: visible; }
 .acc-carte-edifice:hover { border-color: var(--encre-3); box-shadow: var(--ombre); }
 .acc-mini { display: block; width: 100%; height: auto; max-height: 440px; }
 .acc-mini .ar { fill: none; stroke: var(--arete); stroke-width: 4.5; opacity: .8; }
-.acc-mini .nd rect { fill: color-mix(in srgb, var(--c) 16%, var(--surface)); stroke: var(--c); stroke-width: 7; transition: fill .15s; }
+.acc-mini .nd .bu { fill: color-mix(in srgb, var(--c) 16%, var(--surface)); stroke: var(--c); stroke-width: 7; transition: fill .15s; }
 .acc-mini .nd .pastille { fill: var(--c); stroke: none; }
-.acc-mini a:hover rect, .acc-mini a:focus-visible rect { fill: color-mix(in srgb, var(--c) 55%, var(--surface)); }
+.acc-mini a:hover .bu, .acc-mini a:focus-visible .bu { fill: color-mix(in srgb, var(--c) 55%, var(--surface)); }
 .acc-mini a:focus-visible { outline: none; }
 /* Accueil : « de l'axiome au théorème », un chemin tracé dans la miniature (domaine À propos – apparence,
    MEMO_atlas_apropos.md §69). Les bulles hors du chemin s'estompent ; un trait lumineux monte d'arête en arête, à la
@@ -1229,8 +1229,8 @@ svg.sym-anime { overflow: visible; }
 .acc-mini .acc-traits.s-efface .lueur-nd { opacity: 0; }
 .acc-mini .acc-trait.fixe { stroke-dashoffset: 0; }
 .acc-mini .acc-traits.s-efface .acc-trait, .acc-mini .acc-traits.s-efface .halo { opacity: 0; }
-.acc-mini .nd.sur-fil rect { fill: color-mix(in srgb, var(--c) 50%, var(--surface)); }
-.acc-mini .nd.sur-fil.arrivee rect { fill: color-mix(in srgb, var(--c) 78%, var(--surface)); }
+.acc-mini .nd.sur-fil .bu { fill: color-mix(in srgb, var(--c) 50%, var(--surface)); }
+.acc-mini .nd.sur-fil.arrivee .bu { fill: color-mix(in srgb, var(--c) 78%, var(--surface)); }
 .acc-mini .halo { fill: none; stroke: var(--c); stroke-width: 6; transform-box: fill-box; transform-origin: center; transition: opacity .5s; }
 .acc-chemin { padding: 8px 4px 2px; min-height: 58px; font-family: var(--f-ui); }
 .acc-chemin p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity .35s; }
@@ -2313,6 +2313,13 @@ table.grille button.pli-ann:hover { border-color: var(--encre); }
 }
 @media (max-width: 860px) { :root .nav-rub-cur:has(.nav-rub-suite) > a[aria-current="page"]:hover { background: color-mix(in srgb, var(--r) 85%, var(--surface)) !important; } }
 
+/* Bulles de l'édifice en feuille (§100) : même forme que les commandes, contour gardé (il porte la nature). Les
+   ensembles de nombres restent des cercles. Le coin haut droit, vif, porte le carré « contient un graphe ». */
+:root .noeud:not(.nombre) { border-radius: 16px 2px 16px 2px; padding-left: 14px; padding-right: 14px; }
+:root .pastille:not(.rond) { border-radius: 5px 1px 5px 1px; }
+/* Roue des rubriques de l'accueil : chaque symbole dans une feuille, et non plus dans un rond. */
+:root .ro-sym { border-radius: 12px 2px 12px 2px; }
+@media (max-width: 640px) { :root .ro-sym { border-radius: 10px 2px 10px 2px; } }
 </style>
 
 <div class="app">
@@ -4349,6 +4356,11 @@ const libelleChapitre = c => niveauDe(c.niveau).titre + (c.chapitre ? ` · chapi
 
 /* ---- Accueil */
 // Miniature fidèle du graphe des théories : mêmes positions, mêmes arêtes, mêmes couleurs que l'édifice.
+// Contour « en feuille » (§100) : coins haut gauche et bas droit arrondis (R), les deux autres presque vifs (r).
+function feuilleD(x, y, w, h, R = 20, r = 3) {
+  R = Math.min(R, h / 2, w / 2);
+  return `M${x + R} ${y}H${x + w - r}a${r} ${r} 0 0 1 ${r} ${r}V${y + h - R}a${R} ${R} 0 0 1 ${-R} ${R}H${x + r}a${r} ${r} 0 0 1 ${-r} ${-r}V${y + R}a${R} ${R} 0 0 1 ${R} ${-R}Z`;
+}
 function miniEdifice() {
   const g = D.graphes[D.racine];
   let h = `<svg class="acc-mini" viewBox="-20 -20 ${g.largeur + 40} ${g.hauteur + 40}" role="group" aria-label="Miniature de l'édifice : ${g.noeuds.length} théories reliées de la logique aux grandes théories">`;
@@ -4357,7 +4369,7 @@ function miniEdifice() {
   for (const p of g.noeuds) {
     const n = D.noeuds[p.id]; if (!n) continue;
     const x = p.x - p.w / 2, y = p.y - p.h / 2;
-    h += `<a href="#${D.racine}.${p.id}" class="nd" data-t="${p.id}" style="--c: ${couleurNoeud(n)}"><title>${esc(n.titre)}</title><rect x="${x}" y="${y}" width="${p.w}" height="${p.h}" rx="16"/><circle class="pastille" cx="${x + 26}" cy="${p.y}" r="11"/></a>`;
+    h += `<a href="#${D.racine}.${p.id}" class="nd" data-t="${p.id}" style="--c: ${couleurNoeud(n)}"><title>${esc(n.titre)}</title><path class="bu" d="${feuilleD(x, y, p.w, p.h)}"/><circle class="pastille" cx="${x + 26}" cy="${p.y}" r="11"/></a>`;
   }
   return h + '</svg>';
 }
@@ -6448,7 +6460,7 @@ function accueilFil(premiereFois) {
   const legende = (n, nom, but) => { elN.textContent = n; elNom.textContent = nom; if (but != null) elBut.innerHTML = but; };
   const allumer = (id, arrivee) => { const b = bulle[id]; if (!b) return; b.classList.add('sur-fil'); if (arrivee) { b.classList.add('arrivee');
       const p = pos[id], c = b.style.getPropertyValue('--c');      // lueur de la bulle d'arrivée : deux rectangles arrondis translucides, sans filtre
-      for (const [m, cl] of [[17, ''], [9, ' l2']]) { const r = svgEl('rect', { class: 'lueur-nd' + cl, x: p.x - p.w / 2 - m, y: p.y - p.h / 2 - m, width: p.w + 2 * m, height: p.h + 2 * m, rx: 16 + m }); r.style.setProperty('--c', c); fils.appendChild(r); } }
+      for (const [m, cl] of [[17, ''], [9, ' l2']]) { const r = svgEl('path', { class: 'lueur-nd' + cl, d: feuilleD(p.x - p.w / 2 - m, p.y - p.h / 2 - m, p.w + 2 * m, p.h + 2 * m, 20 + m, 3 + m) }); r.style.setProperty('--c', c); fils.appendChild(r); } }
     if (!calme) b.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.16)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'ease-out' }); };
   const trait = (a, duree) => { const c = bulle[a.vers]?.style.getPropertyValue('--c') || 'var(--encre)';
     if (!fils.querySelector('.acc-coeur')) for (const cl of ['acc-lueur', 'acc-lueur l2', 'acc-lueur l3', 'acc-coeur']) fils.appendChild(svgEl('g', { class: cl }));

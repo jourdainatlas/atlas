@@ -1199,3 +1199,12 @@ Retouche demandée par l'auteur au lendemain du §97, sur une teinte de fond qu'
 - Projection (`.pj`, `.pj.sombre`), lecteur vidéo, `theme-color` (`#f2eae0`), manifeste : alignés.
 - **Le logo n'est pas touché** (décision de l'auteur) : ses arêtes gardent l'ivoire `#efe2c6` et `#b39d7e`, de même que les icônes et les images d'aperçu, qui n'ont pas été refaites.
 Vérifié sur les douze vues d'ordinateur et les six de téléphone, en clair et en sombre. Branche d'essai : `prototype-fond-rose`.
+
+## 100. Bulles de l'édifice et roue de l'accueil « en feuille » (29 nov. 2026)
+
+Demande de l'auteur, dans la suite du §95 : donner aux bulles de l'édifice la forme des commandes (coins haut gauche et bas droit arrondis, les deux autres presque vifs).
+- **Graphes** (principal et intérieurs) : règle `:root .noeud:not(.nombre) { border-radius: 16px 2px 16px 2px }`, à la fin du bloc « commandes en feuilles ». Le **contour est gardé**, car il porte la nature (double filet du théorème, rouge de la définition, pointillés du niveau supérieur, dégradé des théories mixtes) ; les ensembles de nombres restent des cercles ; le carré « contient un graphe » tombe sur le coin vif, en haut à droite. Aucune position ni aucune arête ne change.
+- **Légende** : les repères `.pastille` prennent la même forme (`5px 1px 5px 1px`), sauf celui des nombres, rond.
+- **Miniature de l'accueil** : les bulles sont des `path.bu` tracés par `feuilleD(x, y, w, h, R, r)` (R = 20, r = 3 ; à la place des `rect rx="16"`), ainsi que la lueur de la bulle d'arrivée du fil (§82). Les règles `.acc-mini … rect` visent désormais `.bu`.
+- **Roue de l'accueil** (§69) : chaque symbole `.ro-sym` est dans une feuille (`12px 2px 12px 2px`, 10 px sur téléphone) et non plus dans un rond ; le halo du symbole courant suit. Le cadran et son tour restent ronds.
+Vérifié : édifice, un chapitre, les axiomes de ZF, miniature et roue, en clair et en sombre, ordinateur et téléphone.
