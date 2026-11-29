@@ -101,6 +101,8 @@ export const css = `
 .activites-act .cap { font: 12px var(--f-ui); color: var(--encre-3); padding: 6px 16px 0; display: flex; justify-content: space-between; gap: 12px; }
 .activites-act .feedback { padding: 12px 16px; border-top: 1px solid var(--filet); font: 15px/1.45 var(--f-ui); min-height: 48px; }
 .activites-act .feedback strong { color: var(--tan); } .activites-act .feedback strong.c-sec { color: var(--sec); }
+.activites-act .plus-loin { font: 15.5px/1.5 var(--f-ui); color: var(--encre-2); margin: 12px 0; padding: 8px 14px; background: var(--trame); border-left: 3px solid var(--encre-3); border-radius: 0 6px 6px 0; }
+.activites-act .plus-loin b { color: var(--encre); }
 .activites-act .def { font-size: 19px; line-height: 1.5; padding: 14px 18px; background: var(--surface); border: 1px solid var(--filet); border-left: 4px solid var(--rouge); border-radius: 0 8px 8px 0; }
 .activites-act .def span, .activites-act .col p > span[class^="c-"] { font-weight: 600; }
 /* Formules composées par le site (span.kx, span.kx.kxd) dans un encadré : graisse normale, défilement si trop larges. */

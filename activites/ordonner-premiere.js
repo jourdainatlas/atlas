@@ -51,7 +51,7 @@ demo('derivee-inverse', 'premiere', '', 'p-04', 'Dérivée de la fonction invers
 demo('derivee-produit', 'premiere', '', 'p-04', 'Dérivée d\'un produit', T`Si $u$ et $v$ sont deux fonctions dérivables en $a$, alors $uv$ est dérivable en $a$, et $(uv)'(a) = u'(a)v(a) + u(a)v'(a)$.`, [
   [T`Pour $h \neq 0$, le taux de variation de $uv$ est $\dfrac{u(a+h)v(a+h) - u(a)v(a)}{h}$.`, '', T`le taux de variation de $uv$`],
   [T`En retranchant puis en ajoutant $u(a)v(a+h)$ au numérateur, ce taux s'écrit $\dfrac{u(a+h) - u(a)}{h}\,v(a+h) + u(a)\,\dfrac{v(a+h) - v(a)}{h}$.`, 'a', T`la décomposition du taux en deux termes`],
-  [T`Quand $h$ tend vers 0, les taux de variation de $u$ et de $v$ tendent vers $u'(a)$ et $v'(a)$ ; et $v(a + h)$ tend vers $v(a)$, car une fonction dérivable en $a$ est continue en $a$.`, '', T`les trois limites nécessaires`],
+  [T`Quand $h$ tend vers 0, les taux de variation de $u$ et de $v$ tendent vers $u'(a)$ et $v'(a)$ ; et l'on admet que $v(a + h)$ tend vers $v(a)$ : une fonction dérivable en $a$ est continue en $a$, ce qui sera établi en Terminale.`, '', T`les trois limites nécessaires`],
   [T`Par somme et produit de limites, le taux de variation de $uv$ tend vers $u'(a)v(a) + u(a)v'(a)$.`, 'bc', T`la limite du taux de variation de $uv$`],
   [T`Donc $uv$ est dérivable en $a$, et $(uv)'(a) = u'(a)v(a) + u(a)v'(a)$.`, 'd'] ], [
   [T`La dérivée d'un produit est le produit des dérivées : le taux de variation de $uv$ tend vers $u'(a)v'(a)$.`, T`C'est l'erreur la plus répandue sur les dérivées. Avec $u(x) = v(x) = x$, le produit est $x^2$, de dérivée $2x$, alors que $u'(x)v'(x) = 1$.`],
@@ -103,7 +103,7 @@ demo('cercle-diametre', 'premiere', '', 'p-07', 'Cercle de diamètre [AB]', T`So
   [T`L'ensemble cherché est donc le cercle de centre $I$ et de rayon $IA = \dfrac{AB}{2}$ : c'est le cercle de diamètre $[AB]$.`, 'd'] ], [
   [T`En développant : $\overrightarrow{MA} \cdot \overrightarrow{MB} = MI^2 + IA^2$.`, T`Le produit $(\vec u + \vec v) \cdot (\vec u - \vec v)$ vaut $\vec u^{\,2} - \vec v^{\,2}$ : les doubles produits s'éliminent et le second carré est précédé d'un signe moins. Avec un signe plus, le produit scalaire ne s'annulerait jamais.`],
   [T`Un produit scalaire est nul si et seulement si l'un des vecteurs est nul : $M = A$ ou $M = B$.`, T`Un produit scalaire est nul quand les vecteurs sont <em>orthogonaux</em>, ce qui ne demande pas que l'un d'eux soit nul. Les points $A$ et $B$ conviennent, mais ils sont loin d'être les seuls.`] ]),
-demo('somme-produit-racines', 'premiere', '', 'p-01', 'Somme et produit des racines', T`Soit $a \neq 0$. Si le trinôme $ax^2 + bx + c$ a deux racines $x_1$ et $x_2$, éventuellement égales, alors $x_1 + x_2 = -\dfrac ba$ et $x_1 x_2 = \dfrac ca$.`, [
+demo('somme-produit-racines', 'premiere', '', 'p-01', 'Somme et produit des racines', T`Soit $a \neq 0$. Si le discriminant du trinôme $ax^2 + bx + c$ est positif ou nul, on note $x_1$ et $x_2$ ses racines, avec $x_1 = x_2$ quand le discriminant est nul ; alors $x_1 + x_2 = -\dfrac ba$ et $x_1 x_2 = \dfrac ca$.`, [
   [T`Le trinôme s'écrit sous forme factorisée : pour tout réel $x$, $ax^2 + bx + c = a(x - x_1)(x - x_2)$.`, '', T`la forme factorisée du trinôme`],
   [T`En développant : $a(x - x_1)(x - x_2) = ax^2 - a(x_1 + x_2)\,x + a\,x_1 x_2$.`, 'a', T`le développement de la forme factorisée`],
   [T`Deux polynômes égaux pour tout réel $x$ ont les mêmes coefficients : $b = -a(x_1 + x_2)$ et $c = a\,x_1 x_2$.`, 'b', T`les égalités $b = -a(x_1 + x_2)$ et $c = a\,x_1 x_2$`],

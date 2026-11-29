@@ -10,7 +10,7 @@ demo('bernoulli', 'terminale', '', 't-01', 'Inégalité de Bernoulli', T`Pour to
   [T`Or $(1 + a)(1 + na) = 1 + (n+1)a + na^2 \geqslant 1 + (n+1)a$, car $na^2 \geqslant 0$. Donc $P(n+1)$ est vraie.`, 'd', T`l'hérédité`],
   [rec, 'be'] ], [
   [T`On peut multiplier l'inégalité $P(n)$ par $1 + a$, quel que soit le signe de ce nombre : $(1 + a)^{n+1} \geqslant (1 + a)(1 + na)$.`, T`Multiplier une inégalité par un nombre négatif en renverse le sens. C'est parce que $1 + a > 0$ que le sens est conservé, et cette justification fait partie de la démonstration.`],
-  [T`Or $(1 + a)(1 + na) = 1 + (n+1)a$. Donc $P(n+1)$ est vraie.`, T`Le développement donne $1 + na + a + na^2$ : le terme $na^2$ a été oublié. L'égalité écrite est fausse dès que $n \geqslant 1$ ; c'est une inégalité que l'on obtient, en minorant $na^2$ par 0.`] ]),
+  [T`Or $(1 + a)(1 + na) = 1 + (n+1)a$. Donc $P(n+1)$ est vraie.`, T`Le développement donne $1 + na + a + na^2$ : le terme $na^2$ a été oublié. L'égalité écrite est fausse dès que $n \geqslant 1$ ; c'est une inégalité que l'on obtient, en minorant $na^2$ par 0.`] ], 'b|cde'),
 demo('qn-infini', 'terminale', '', 't-01', 'Limite de qⁿ quand q > 1', T`Si $q > 1$, alors la suite $(q^n)$ tend vers $+\infty$.`, [
   [T`Posons $a = q - 1$ : alors $a > 0$ et $q = 1 + a$.`, '', T`le réel $a = q - 1$`],
   [T`D'après l'inégalité de Bernoulli, $q^n = (1 + a)^n \geqslant 1 + na$ pour tout entier $n$.`, 'a', T`la minoration $q^n \geqslant 1 + na$`],

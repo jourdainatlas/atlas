@@ -9,7 +9,7 @@ export const html = `
 <header class="col">
   <p class="eyebrow">Terminale · Géométrie dans l'espace</p>
   <h3>Droites et plans de l'espace</h3>
-  <p class="lede">Dans l'espace, un plan se décrit par un seul vecteur : celui qui lui est perpendiculaire. Avec ce vecteur normal et un produit scalaire, on sait dire si une droite coupe le plan, où, et à quelle distance du plan se trouve un point.</p>
+  <p class="lede">Dans l'espace, la direction d'un plan se décrit par un seul vecteur, pris perpendiculaire au plan ; il reste à dire par quel point le plan passe. Avec ce vecteur normal et un produit scalaire, on sait dire si une droite coupe le plan, où, et à quelle distance du plan se trouve un point.</p>
 </header>
 
 <section>
@@ -49,7 +49,7 @@ export const html = `
 
 <section>
   <div class="col">
-    <h4><span class="n">2</span>Le vecteur normal dit tout du plan</h4>
+    <h4><span class="n">2</span>Le vecteur normal donne la direction du plan</h4>
     <div class="def"><p>Soit ${K('M_0')} un point et ${K('\\vec n')} un vecteur non nul. L'ensemble des points ${K('M')} tels que ${K('\\overrightarrow{M_0M} \\cdot \\vec n = 0')} est un plan, le plan passant par ${K('M_0')} et de vecteur normal ${K('\\vec n')}. Si ${K('\\vec n(a\\,;b\\,;c)')}, ce plan a une équation de la forme</p>${KD('ax + by + cz + d = 0,')}<p>et réciproquement toute équation de cette forme, avec ${K('(a\\,;b\\,;c) \\neq (0\\,;0\\,;0)')}, est celle d'un plan de vecteur normal ${K('\\vec n(a\\,;b\\,;c)')}.</p></div>
     <p>En effet, si ${K('M_0(x_0\\,;y_0\\,;z_0)')}, la condition s'écrit ${K('a(x - x_0) + b(y - y_0) + c(z - z_0) = 0')}, et il suffit de poser ${K('d = -(ax_0 + by_0 + cz_0)')}. Faites varier ${K('d')} seul : le plan glisse parallèlement à lui-même. Faites varier ${K('a')}, ${K('b')} ou ${K('c')} : il bascule.</p>
   </div>

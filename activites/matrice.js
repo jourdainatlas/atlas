@@ -52,8 +52,9 @@ export const html = `
 <section>
   <div class="col">
     <h4><span class="n">3</span>Les directions qui ne tournent pas</h4>
+    <p class="plus-loin"><b>Pour aller plus loin.</b> Les valeurs propres et les directions propres dépassent le programme de Maths expertes, et celui de Maths Sup, où la réduction des matrices n'est pas étudiée : c'est un chapitre de deuxième année. Cette section en donne seulement l'image.</p>
     <p>Cochez « montrer les directions propres ». Pour la plupart des vecteurs, l'image n'a pas la même direction que le vecteur de départ. Mais il peut exister des droites passant par l'origine que <i>M</i> envoie sur elles-mêmes : sur une telle droite, <i>M</i> se contente de multiplier par un nombre λ, une <b>valeur propre</b>. Ces nombres sont les racines du trinôme λ² − (<i>a</i> + <i>d</i>)λ + (<i>ad</i> − <i>bc</i>).</p>
-    <p>Essayez la rotation d'un quart de tour : aucune droite n'est conservée, et le trinôme n'a pas de racine réelle. Essayez le cisaillement : une seule direction est conservée.</p>
+    <p>Essayez la rotation d'un quart de tour : aucune droite n'est conservée, et le trinôme n'a pas de racine réelle. Essayez le cisaillement : une seule direction est conservée. Essayez enfin l'identité, ou toute matrice qui multiplie chaque vecteur par un même nombre : toutes les droites passant par l'origine sont conservées, et la figure en trace six.</p>
   </div>
 </section>
 ` + suite(
@@ -82,7 +83,9 @@ export function monter(racine) {
     const carre = [[0, 0], [1, 0], [1, 1], [0, 1]];
     ctx.setLineDash([4, 4]); poly(carre, C.doux, 0.06, 1.2); poly(F, C.doux, 0.12, 1); ctx.setLineDash([]);
     poly(carre.map(img), det400 < 0 ? C.violet : C.vert, 0.16, 2); poly(F.map(img), C.encre, 0.5, 1.2);
-    if (E.dir && disc400 >= 0) { const s = Math.sqrt(disc400) / 20;
+    const homothetie = b === 0 && c === 0 && a === d;   // λI : toute droite passant par l'origine est conservée
+    if (E.dir && homothetie) { ctx.strokeStyle = C.orange; ctx.lineWidth = 1.6; ctx.setLineDash([7, 5]); for (let k = 0; k < 6; k++) { const t = k * Math.PI / 6; trait(ctx, v.X(-9 * Math.cos(t)), v.Y(-9 * Math.sin(t)), v.X(9 * Math.cos(t)), v.Y(9 * Math.sin(t))); } ctx.setLineDash([]); }
+    else if (E.dir && disc400 >= 0) { const s = Math.sqrt(disc400) / 20;
       for (const l of disc400 === 0 ? [tr / 2] : [(tr - s) / 2, (tr + s) / 2]) { let ux = b, uy = l - a; if (Math.abs(ux) + Math.abs(uy) < 1e-9) { ux = l - d; uy = c; } if (Math.abs(ux) + Math.abs(uy) < 1e-9) continue;
         const n = Math.hypot(ux, uy); ctx.strokeStyle = C.orange; ctx.lineWidth = 1.6; ctx.setLineDash([7, 5]); trait(ctx, v.X(-9 * ux / n), v.Y(-9 * uy / n), v.X(9 * ux / n), v.Y(9 * uy / n)); ctx.setLineDash([]); } }
     const O = [v.X(0), v.Y(0)];
@@ -93,7 +96,7 @@ export function monter(racine) {
     ecrire(q('#mx-m'), `(${col(a)} ${col(b)} )\n(${col(c)} ${col(d)} )`);
     ecrire(q('#mx-det'), frc(det, 4)); ecrire(q('#mx-aire'), frc(Math.abs(det), 4));
     const s = disc400 >= 0 ? Math.sqrt(disc400) / 20 : 0;
-    ecrire(q('#mx-vp'), disc400 < 0 ? 'aucune valeur propre réelle' : disc400 === 0 ? `λ = ${fr(tr / 2, 3)} (double)` : `λ₁ ≈ ${fr((tr - s) / 2, 3)} ; λ₂ ≈ ${fr((tr + s) / 2, 3)}`);
+    ecrire(q('#mx-vp'), disc400 < 0 ? 'aucune valeur propre réelle' : homothetie ? `λ = ${fr(tr / 2, 3)} (double) : toute droite passant par l'origine est ${a === 0 ? 'envoyée sur l\'origine' : 'conservée'}` : disc400 === 0 ? `λ = ${fr(tr / 2, 3)} (double)` : `λ₁ ≈ ${fr((tr - s) / 2, 3)} ; λ₂ ≈ ${fr((tr + s) / 2, 3)}`);
     ecrire(q('#mx-verdict'), det400 === 0 ? (a || b || c || d ? "Le déterminant est exactement 0 : les deux colonnes sont colinéaires, le carré est écrasé sur un segment et M n'est pas inversible." : "C'est la matrice nulle : tout le plan est envoyé sur l'origine.")
       : det400 > 0 ? `Le déterminant est positif : les aires sont multipliées par ${frc(det, 4)} et le F garde son sens.` : `Le déterminant est négatif : les aires sont multipliées par ${frc(-det, 4)} et le F est retourné, comme dans un miroir.`);
   }

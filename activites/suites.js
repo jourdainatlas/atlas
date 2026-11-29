@@ -59,10 +59,10 @@ export const html = `
 ` + suite(
   "Se tromper d'une unité sur le nombre de termes. De <i>u</i><sub>0</sub> à <i>u<sub>n</sub></i>, il y a <i>n</i> + 1 termes, et non <i>n</i> : 1 + 2 + 4 + … + 2<sup>10</sup> compte onze termes et vaut 2<sup>11</sup> − 1 = 2 047, non 2<sup>10</sup> − 1. Même vigilance quand la suite commence au rang 1 : le terme général devient <i>u<sub>n</sub></i> = <i>u</i><sub>1</sub> + (<i>n</i> − 1)<i>r</i>, ou <i>v<sub>n</sub></i> = <i>v</i><sub>1</sub><i>q</i><sup><i>n</i>−1</sup>.",
   "Le chapitre de Première <a href=\"#cours/p-02\">Notion de suite</a> définit ces deux familles ; celui de Terminale <a href=\"#cours/t-01\">Suites numériques</a> étudie la limite de <i>q<sup>n</sup></i>, et celui de Maths Sup <a href=\"#cours/ma-07\">Nombres réels et suites numériques</a> reprend le tout avec les définitions exactes. Dans l'édifice : <a href=\"#ar-suites.su-convergence\">Suite convergente, limite</a>.",
-  "Les quatre réglages sont des décimaux exacts (pas de 0,05, de 0,01 pour <i>q</i>). Les termes de la suite arithmétique et sa somme sont calculés en entiers, donc exactement ; ceux de la suite géométrique le sont en valeur approchée, affichée avec quatre chiffres significatifs au moins. Le rang à partir duquel la suite géométrique dépasse l'autre pour toujours est le premier rang où <i>v<sub>n</sub></i> &gt; <i>u<sub>n</sub></i> et où l'écart <i>v</i><sub><i>n</i>+1</sub> − <i>v<sub>n</sub></i> est au moins égal à <i>r</i> : à partir de là, cet écart ne fait que croître. Rien n'est enregistré ni envoyé.");
+  "Les quatre réglages sont des décimaux exacts (pas de 0,05, de 0,01 pour <i>q</i>). Les termes de la suite arithmétique et sa somme sont calculés en entiers, donc exactement ; ceux de la suite géométrique le sont en valeur approchée, affichée avec quatre décimales, ou en écriture scientifique à quatre chiffres pour les très grands et les très petits nombres. Le rang à partir duquel la suite géométrique dépasse l'autre pour toujours se cherche en deux temps : on trouve un rang où <i>v<sub>n</sub></i> &gt; <i>u<sub>n</sub></i> et où l'écart <i>v</i><sub><i>n</i>+1</sub> − <i>v<sub>n</sub></i> est au moins égal à <i>r</i>, car à partir de là cet écart ne fait que croître ; puis on redescend tant que le terme précédent de la suite géométrique est encore au-dessus, par une comparaison exacte en nombres entiers jusqu'au rang 60, en valeurs approchées au-delà. Rien n'est enregistré ni envoyé.");
 
 const EX = [['lièvre et tortue', 5, 3, 0.5, 1.2, 20], ['moitiés', 0, 0.5, 1, 0.5, 12], ['alternée', 2, -0.25, 3, -0.8, 16], ['doublement', 1, 2, 1, 2, 10], ['intérêts', 10, 0.5, 10, 1.05, 30]];
-const gd = x => { const a = Math.abs(x); return a >= 1e6 ? (x < 0 ? '−' : '') + (a / Math.pow(10, Math.floor(Math.log10(a)))).toFixed(3).replace('.', ',') + ' × 10^' + Math.floor(Math.log10(a)) : frc(x, a >= 100 ? 2 : 4); };
+const gd = x => { const a = Math.abs(x); return a >= 1e6 || (a > 0 && a < 1e-3) ? (x < 0 ? '−' : '') + (([m, e]) => m.replace('.', ',') + ' × 10^' + String(+e).replace('-', '−'))(a.toExponential(3).split('e')) : frc(x, a >= 100 ? 2 : 4); };
 
 export function monter(racine) {
   const q = s => racine.querySelector(s);
@@ -93,6 +93,12 @@ export function monter(racine) {
     else if (qq < -1) txt = 'Comme q < −1, les termes vₙ changent de signe à chaque rang et leur valeur absolue tend vers l\'infini : la suite n\'a pas de limite.';
     else if (v0 < 0) txt = 'Comme q > 1 et v₀ < 0, vₙ tend vers −∞, de plus en plus vite.';
     else { let k = 0, vk = v0; while (k < 100000 && !(vk > (Math.round(u0 * 100) + k * Math.round(r * 100)) / 100 && vk * (qq - 1) >= r)) { k++; vk *= qq; }
+      // k est un rang à partir duquel l'écart ne fait plus que croître ; on redescend jusqu'au premier rang à partir duquel
+      // vₙ > uₙ pour toujours. Comparaison exacte en entiers pour les petits rangs : V0·Qʲ > Uⱼ·100ʲ, avec v₀ = V0/100, q = Q/100.
+      const V0 = BigInt(Math.round(v0 * 100)), Q = BigInt(Math.round(qq * 100)), U0 = Math.round(u0 * 100), R = Math.round(r * 100);
+      const dessus = j => j <= 60 ? V0 * Q ** BigInt(j) > BigInt(U0 + j * R) * 100n ** BigInt(j) : v0 * Math.pow(qq, j) > (U0 + j * R) / 100;
+      while (k < 100000 && !dessus(k)) k++;   /* la boucle en flottants peut s'arrêter sur une égalité exacte vₖ = uₖ */
+      while (k > 0 && k < 100000 && dessus(k - 1)) k--;
       txt = k === 0 ? 'La suite géométrique est au-dessus de la suite arithmétique dès le rang 0, et le reste pour toujours.' : k < 100000 ? `La suite géométrique dépasse la suite arithmétique pour toujours à partir du rang ${k}${k > n ? ', au-delà des rangs affichés' : ''}.` : 'La suite géométrique finira par dépasser la suite arithmétique, à un rang très lointain.'; }
     ecrire(q('#sg-verdict'), txt);
   }

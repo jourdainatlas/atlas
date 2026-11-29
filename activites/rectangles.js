@@ -47,8 +47,8 @@ export const html = `
 <section>
   <div class="col">
     <h4><span class="n">3</span>La vitesse dépend de la méthode</h4>
-    <p>Le tableau donne l'erreur pour <i>n</i> = 10, 20, 40, 80, 160, et le rapport d'une ligne à la suivante. Avec les rectangles à gauche ou à droite, doubler <i>n</i> divise l'erreur par 2 environ : elle est de l'ordre de 1/<i>n</i>. Avec le point milieu ou les trapèzes, elle est divisée par 4 : elle est de l'ordre de 1/<i>n</i>². Prendre la hauteur au milieu ne coûte rien de plus, et fait gagner un ordre de grandeur.</p>
-    <p>Essayez enfin la racine carrée : sa pente est infinie en 0, les majorations d'erreur, qui supposent la dérivée bornée, ne s'appliquent plus, et les rapports du tableau ne sont plus 2 ni 4.</p>
+    <p>Le tableau donne l'erreur pour <i>n</i> = 10, 20, 40, 80, 160, et le rapport d'une ligne à la suivante. Avec les rectangles à gauche ou à droite, doubler <i>n</i> divise l'erreur par 2 environ : elle est de l'ordre de 1/<i>n</i>. Le sinus sur [0 ; π] fait exception : comme <i>f</i>(<i>a</i>) = <i>f</i>(<i>b</i>), les sommes à gauche et à droite coïncident avec celle des trapèzes, et le rapport vaut 4. Avec le point milieu ou les trapèzes, l'erreur est divisée par 4 : elle est de l'ordre de 1/<i>n</i>². Prendre la hauteur au milieu ne coûte rien de plus, et fait gagner un ordre de grandeur.</p>
+    <p>Essayez enfin la racine carrée : sa pente est infinie en 0. Les rapports des rectangles à gauche et à droite restent voisins de 2, parce que leur majoration, pour une fonction monotone, ne suppose rien sur la dérivée. Ceux du point milieu et des trapèzes tombent à 2,8 environ : leurs majorations en 1/<i>n</i>² supposent la dérivée seconde bornée, ce qui n'est plus le cas ici.</p>
   </div>
 </section>
 ` + suite(

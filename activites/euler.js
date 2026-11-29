@@ -52,7 +52,7 @@ export const html = `
     <h4><span class="n">3</span>Quand le pas est trop grand</h4>
     <p>Prenez <span class=kx>k = -3</span>. La vraie solution, <span class=kx>\\mathrm e^{-3x}</span>, décroît vers 0 en restant positive. Réglez maintenant <span class=kx>N</span> sur 2, puis 3, puis 5.</p>
     <p id="eu-verdict" aria-live="polite"></p>
-    <p>Tout se lit sur le facteur <span class=kx>1 + kh</span> par lequel chaque pas multiplie l'ordonnée. S'il est entre 0 et 1, la ligne brisée décroît sagement. S'il est négatif, elle change de signe à chaque pas, ce que la vraie solution ne fait jamais. S'il est inférieur à −1, c'est-à-dire si <span class=kx>h > 2/|k|</span>, elle s'amplifie au lieu de s'éteindre.</p>
+    <p>Tout se lit sur le facteur <span class=kx>1 + kh</span> par lequel chaque pas multiplie l'ordonnée. S'il est entre 0 et 1, la ligne brisée décroît sagement. S'il est négatif, elle change de signe à chaque pas, ce que la vraie solution ne fait jamais. S'il est inférieur à −1, c'est-à-dire si <span class=kx>h > 2/|k|</span>, elle s'amplifie au lieu de s'éteindre ; s'il vaut exactement −1, elle oscille indéfiniment entre 1 et −1.</p>
   </div>
 </section>
 ` + suite(
@@ -82,6 +82,7 @@ export function monter(racine) {
     for (const m of [10, 20, 40, 80, 160]) { const d = Math.abs(euler(k, m) - ex); lignes += `<tr><td>${m}</td><td>${fr(d, 4)}</td><td>${avant === null || d === 0 ? '' : fr(avant / d, 2)}</td></tr>`; avant = d; }
     ecrire(q('#eu-tab').tBodies[0], lignes, true);
     ecrire(q('#eu-verdict'), `Ici h = ${fr(h, 4)} et 1 + kh = ${fr(r, 4)}. ` + (k === 0 ? "Avec k = 0, la solution est constante et la méthode est exacte."
+      : Math.abs(r + 1) < 1e-12 ? "Ce facteur vaut exactement −1 : la ligne brisée prend alternativement les valeurs 1 et −1, sans s'amplifier ni s'éteindre, alors que la solution exacte décroît vers 0."
       : r < -1 ? "Ce facteur est inférieur à −1 : la ligne brisée change de signe à chaque pas et s'amplifie. Le calcul est instable, il ne ressemble en rien à la solution."
       : r < 0 ? "Ce facteur est négatif : la ligne brisée change de signe à chaque pas, ce que la solution exacte ne fait pas, même si elle finit par s'éteindre."
       : r === 0 ? "Ce facteur est nul : la méthode tombe sur 0 dès le premier pas et n'en bouge plus."

@@ -56,7 +56,7 @@ export const html = `
 ` + suite(
   "Prendre <i>c</i> pour le milieu de [<i>a</i> ; <i>b</i>], ou croire qu'il est unique. Pour <i>x</i>³ − 3<i>x</i> sur [−2 ; 2], la corde a pour pente 1 et l'équation 3<i>c</i>² − 3 = 1 a deux solutions, <i>c</i> = ±2/√3 ≈ ±1,155 ; aucune n'est le milieu 0, où la dérivée vaut −3. L'autre erreur est d'oublier l'hypothèse de dérivabilité en tout point intérieur.",
   "Le chapitre de Maths Sup <a href=\"#cours/ma-09\">Dérivabilité et convexité</a> démontre le théorème de Rolle, l'égalité et l'inégalité des accroissements finis. Dans l'édifice : <a href=\"#ar-deriv.de-rolle\">Théorème de Rolle</a>, <a href=\"#ar-deriv.de-taf\">Égalité des accroissements finis</a> et <a href=\"#ar-deriv.de-iaf\">Inégalité des accroissements finis</a>.",
-  "Les bornes <i>a</i> et <i>b</i> avancent par pas de 0,05. La dérivée est donnée par sa formule ; les points <i>c</i> sont les solutions de l'équation <i>f</i>′(<i>c</i>) = pente, résolue par sa formule (racine carrée, quotient ou arc cosinus) puis restreinte à l'intervalle ouvert ]<i>a</i> ; <i>b</i>[, et sont arrondis à 10⁻³. Rien n'est enregistré ni envoyé.");
+  "Les bornes <i>a</i> et <i>b</i> avancent par pas de 0,05. La dérivée est donnée par sa formule ; les points <i>c</i> sont les solutions de l'équation <i>f</i>′(<i>c</i>) = pente, résolue par sa formule (racine carrée, quotient ou arc cosinus ; pour la valeur absolue, la dérivée ne vaut que −1 ou 1, et il y a soit aucun point, soit tous) puis restreinte à l'intervalle ouvert ]<i>a</i> ; <i>b</i>[, et sont arrondis à 10⁻³. Rien n'est enregistré ni envoyé.");
 
 const FN = [
   { nom: 'x³ − 3x', f: x => x * x * x - 3 * x, d: x => 3 * x * x - 3, vx: [-2.6, 2.6], vy: [-4.5, 4.5], a: -2, b: 2 },
@@ -102,7 +102,7 @@ export function monter(racine) {
     ecrire(q('#af-c'), tous ? 'tous' : R.length ? R.map(c => fr(c, 3)).join(' ; ') : 'aucun');
     ecrire(q('#af-verdict'), tous ? 'Entre A et B, la courbe est un segment : la tangente est parallèle à la corde en tout point.'
       : !R.length ? 'Aucune tangente n\'est parallèle à la corde. Le théorème ne s\'applique pas : la fonction n\'est pas dérivable en 0, qui est entre a et b.'
-      : R.length === 1 ? (Math.abs(R[0] - (a + b) / 2) < 5e-4 ? (E.fn === 1 ? 'Un seul point c, et c\'est le milieu : c\'est toujours le cas pour un trinôme du second degré.' : 'Un seul point c, qui se trouve ici être le milieu.') : 'Un seul point c convient ici, et ce n\'est pas le milieu de [a ; b].')
+      : R.length === 1 ? (Math.abs(R[0] - (a + b) / 2) < 5e-4 ? (E.fn === 1 ? 'Un seul point c, et c\'est le milieu : c\'est toujours le cas pour un trinôme du second degré.' : 'Un seul point c convient ici ; il est à moins d\'un millième du milieu de [a ; b], sans lui être égal.') : 'Un seul point c convient ici, et ce n\'est pas le milieu de [a ; b].')
       : `${R.length} points conviennent : le théorème garantit qu'il en existe au moins un, pas qu'il est unique.`);
   }
   const S = scene(racine, rendre);

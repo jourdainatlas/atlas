@@ -71,14 +71,14 @@ export const html = `
   </div>
 </section>
 ` + suite(
-  "Prendre la réciproque d'un théorème pour le théorème. « La dérivée s'annule en un extremum » devient, à la relecture, « si la dérivée s'annule, il y a un extremum » : c'est l'erreur la plus répandue, du lycée au supérieur. L'autre piège est d'oublier le cadre : sur un espace de dimension finie, « injectif » et « surjectif » sont équivalents pour un endomorphisme, et ne le sont plus en dimension infinie.",
+  "Prendre la réciproque d'un théorème pour le théorème. « La dérivée s'annule en un extremum intérieur » devient, à la relecture, « si la dérivée s'annule, il y a un extremum » : c'est l'erreur la plus répandue, du lycée au supérieur. L'autre piège est d'oublier le cadre : sur un espace de dimension finie, « injectif » et « surjectif » sont équivalents pour un endomorphisme, et ne le sont plus en dimension infinie.",
   "Sous chaque question, un lien mène au chapitre du cours concerné. Le vocabulaire des conditions nécessaires et suffisantes est fixé au chapitre <a href=\"#cours/ma-01\">Logique et ensembles</a> ; les connecteurs « implique » et « équivaut » sont définis par leur table de vérité à la fiche <a href=\"#log.l-connecteurs\">Connecteurs et tables de vérité</a> de l'édifice.",
   "Rien n'est calculé : chaque question porte, rédigées à l'avance, la justification ou le contre-exemple de chacun des deux sens. Votre navigateur retient seulement les questions réussies ; rien n'est envoyé.");
 
 const TEXTE = { d: 'A ⇒ B seulement', g: 'B ⇒ A seulement', e: 'A ⇔ B', n: 'aucune des deux implications' };
 export function monter(racine) {
-  const q = s => racine.querySelector(s); let P = PIECES[0], choisi = '', niveau = 'tous', theme = 'tous', vivant = true, duParcours = false;
-  const D = demande('implication'); if (D) { P = pieceDuJour(PIECES, D.niveau, 'implication') || P; niveau = P.niveau; duParcours = true; }
+  const q = s => racine.querySelector(s); let P = PIECES[0], choisi = '', niveau = 'tous', theme = 'tous', vivant = true, duParcours = false, validee = false;
+  const D = demande('implication'); if (D) { P = pieceDuJour(PIECES, D.niveau, 'implication') || P; niveau = (P.aussi || []).includes(D.niveau) ? D.niveau : P.niveau; duParcours = true; }
   const visibles = () => filtrer(PIECES, niveau, theme);
   function listes() { const M = lireMemoire('implication'), V = visibles();
     ecrire(q('#im-niveaux'), pucesNiveaux(PIECES, niveau), true); const th = q('#im-themes'); th.hidden = niveau !== 'sup'; if (niveau === 'sup') ecrire(th, pucesThemes(PIECES, theme), true);
@@ -88,11 +88,11 @@ export function monter(racine) {
     ecrire(q('#im-cadre'), '<b>Le cadre</b>' + P.cadre + (fait ? ' <span class="rz-fait">Fait</span>' : '') + (P.cours ? ` <a class="rz-cours" href="#cours/${P.cours}">Le chapitre du cours</a>` : ''), true);
     ecrire(q('#im-props'), `<div><b>A</b>${P.A}</div><div><b>B</b>${P.B}</div>`, true);
     racine.querySelectorAll('#im-reponses button').forEach(b => { const r = b.dataset.r; b.disabled = !!choisi; b.className = choisi && r === P.rep ? 'bon' : choisi && r === choisi ? 'mauvais' : ''; });
-    const m = q('#im-message'), juste = choisi === P.rep; m.className = 'jeu-message' + (choisi ? (juste ? ' gagne' : ' mieux') : '');
-    ecrire(m, !choisi ? 'A entraîne-t-elle B ? B entraîne-t-elle A ? Choisissez l\'une des quatre réponses.' : (juste ? `<b>C'est exact : ${TEXTE[P.rep]}.</b>` : `<b>Ce n'est pas cela : la bonne réponse est « ${TEXTE[P.rep]} ».</b>`) + (duParcours && juste ? suiteParcours('implication') : ''), true);
+    const m = q('#im-message'), juste = choisi === P.rep; m.className = 'jeu-message' + (choisi ? (juste ? ' gagne' : ' faux') : '');
+    ecrire(m, !choisi ? 'A entraîne-t-elle B ? B entraîne-t-elle A ? Choisissez l\'une des quatre réponses.' : (juste ? `<b>C'est exact : ${TEXTE[P.rep]}.</b>` : `<b>Ce n'est pas cela : la bonne réponse est « ${TEXTE[P.rep]} ».</b>`) + (duParcours && juste && validee ? suiteParcours('implication') : ''), true);
     const d = q('#im-detail'); d.hidden = !choisi; if (choisi) ecrire(d, `<p><b>A ⇒ B :</b> <span class="${P.d.vrai ? 'vrai' : 'faux'}">${P.d.vrai ? 'vrai' : 'faux'}</span>. ${P.d.t}</p><p><b>B ⇒ A :</b> <span class="${P.r.vrai ? 'vrai' : 'faux'}">${P.r.vrai ? 'vrai' : 'faux'}</span>. ${P.r.t}</p>`, true); }
   q('#im-reponses').addEventListener('click', e => { const b = e.target.closest('button[data-r]'); if (!b || choisi) return; choisi = b.dataset.r;
-    if (choisi === P.rep) { noterMemoire('implication', P.id, 1, false); validerPiece('implication', PIECES, P); listes(); } rendre(); });
+    if (choisi === P.rep) { noterMemoire('implication', P.id, 1, false); validee = validerPiece('implication', PIECES, P); listes(); } rendre(); });
   q('#im-depart').addEventListener('click', charger); q('#im-piece').addEventListener('change', e => { P = PIECES.find(p => p.id === e.target.value); charger(); });
   q('#im-hasard').addEventListener('click', () => { P = auHasard(visibles(), P, lireMemoire('implication')); listes(); charger(); });
   q('#im-niveaux').addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (!b) return; niveau = b.dataset.n; theme = 'tous'; listes(); charger(); });

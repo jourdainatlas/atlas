@@ -17,5 +17,7 @@ export const cssJeux = `
 .activites-act .bar select { font: 14px var(--f-ui); color: var(--encre); background: var(--surface); border: 1px solid var(--encre-3); border-radius: 6px; padding: 4px 6px; }
 `;
 // Sept teintes fixes, lisibles sur fond clair comme sur fond sombre, pour les jeux qui colorient (cartes, carrés latins). Le rouge reste réservé.
-export const TEINTES = ['#3d7fc4', '#e08a2e', '#3f9b62', '#8b62c9', '#22a3a8', '#cf5c9c', '#a58a2c'];
+export const TEINTES = ['#3a79ba', '#e08a2e', '#3f9b62', '#8a61c7', '#22a3a8', '#cf5c9c', '#a58a2c'];
+// Couleur du chiffre ou de la lettre posés sur chaque teinte : blanc sur le bleu et le violet, encre sombre sur les teintes claires (4,5:1 au moins).
+export const ENCRES_TEINTES = ['#fff', '#231911', '#231911', '#fff', '#231911', '#231911', '#231911'];
 export const NOMS_TEINTES = ['bleu', 'orange', 'vert', 'violet', 'turquoise', 'rose', 'ocre'];

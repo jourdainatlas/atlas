@@ -106,6 +106,7 @@ export function monter(racine) {
       : F.R === Infinity ? 'Pour cette fonction, l\'écart en un point fixé tend vers 0 quand l\'ordre augmente, quel que soit ce point.'
       : Math.abs(E.x) < 1 ? 'Le point est dans la bande verte, −1 < x < 1 : l\'écart tend vers 0 quand l\'ordre augmente.'
       : (E.x === 1 && E.fn === 3) || (Math.abs(E.x) === 1 && E.fn === 5) ? 'Au bord de la bande, l\'écart tend encore vers 0 pour cette fonction, mais lentement.'
+      : E.x === -1 && E.fn === 4 ? 'Au bord de la bande, en x = −1, le polynôme vaut alternativement 1 et 0 alors que la fonction vaut 1/2 : l\'écart vaut tour à tour 1/2 et −1/2. Il ne tend pas vers 0, sans grandir pour autant.'
       : 'Le point est hors de la bande verte : quand l\'ordre augmente, l\'écart ne tend pas vers 0 ; il grandit sans limite.');
   }
   const S = scene(racine, rendre);

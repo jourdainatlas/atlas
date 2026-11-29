@@ -65,15 +65,15 @@ export const html = `
 <section>
   <div class="col">
     <h4><span class="n">3</span>Ce que l'invariant dit, et ce qu'il ne dit pas</h4>
-    <p>Sur le plateau anglais, en partant du trou central vide, l'invariant ne laisse que cinq arrivées possibles : le centre et les milieux des quatre bords. Ces cinq arrivées sont effectivement atteintes : une solution qui finit au centre s'achève par un saut venu d'un bord, et il suffit de faire ce dernier saut dans l'autre sens pour finir au milieu du bord. L'existence d'une solution finissant au centre est un fait classique, que la page constate en la trouvant (bouton « Un coup », répété).</p>
+    <p>Sur le plateau anglais, en partant du trou central vide, l'invariant ne laisse que cinq arrivées possibles : le centre et les milieux des quatre bords. Ces cinq arrivées sont effectivement atteintes. Avant le dernier saut, il reste deux pions voisins, alignés avec le centre et le milieu d'un bord : selon celui des deux qui saute par-dessus l'autre, on finit au centre ou au milieu de ce bord, et les trois autres milieux s'obtiennent par les symétries du plateau. L'existence d'une solution est un fait classique ; la page en trouve une (bouton « Un coup », répété), qui finit au milieu d'un bord, et il suffit de faire son dernier saut dans l'autre sens pour finir au centre.</p>
     <p>Sur le plateau français, avec le trou central vide, les trois nombres de pions valent 12 au départ : ils ont la même parité, et l'auront toujours. Il est donc impossible de finir avec un seul pion. C'est une impossibilité démontrée, non un constat d'échec.</p>
     <p>Dans l'autre sens, l'invariant est seulement une condition nécessaire : qu'une arrivée soit permise ne prouve pas qu'on puisse l'atteindre.</p>
   </div>
 </section>
 ` + suite(
-  "Conclure de nombreux échecs qu'une position est impossible, ou d'un seul invariant satisfait qu'elle est possible. Seul un argument qui vaut pour <em>toutes</em> les suites de coups démontre une impossibilité : ici, la parité des trois couleurs. Et cet argument ne marche que dans un sens : sur le plateau français, en retirant au départ un pion voisin du centre plutôt que le pion central, l'invariant ne s'oppose plus à rien, mais il ne fournit pas la solution pour autant.",
+  "Conclure de nombreux échecs qu'une position est impossible, ou d'un seul invariant satisfait qu'elle est possible. Seul un argument qui vaut pour <em>toutes</em> les suites de coups démontre une impossibilité : ici, la parité des trois couleurs. Et cet argument ne marche que dans un sens : sur le plateau français, en retirant au départ un pion voisin du centre plutôt que le pion central, l'invariant n'interdit plus de finir avec un seul pion (il laisse quatre arrivées possibles), mais il ne fournit pas la solution pour autant.",
   "L'argument est un invariant de parité, comme celui du <a href=\"#activites/taquin\">taquin</a> ou des <a href=\"#activites/dominos\">dominos sur l'échiquier</a>. Dans l'édifice : <a href=\"#n.n-recurrence\">Principe de récurrence</a>, qui est ce qui permet d'affirmer qu'une propriété conservée par chaque coup est vraie après un nombre quelconque de coups. Le chapitre de Terminale <a href=\"#cours/t-07\">Dénombrement</a> fournit les décomptes.",
-  "Les arrivées permises sont calculées pour le plateau et le trou de départ choisis, avec les deux coloriages en diagonale. « Un coup » lance une recherche en profondeur d'une suite de sauts menant à un seul pion, en mémorisant les positions sans issue ; elle est limitée à 400 000 positions examinées et dit si elle n'a pas abouti. Depuis la position de départ anglaise, elle trouve une solution après un millier de positions. Rien n'est enregistré ni envoyé.");
+  "Les arrivées permises sont calculées pour le plateau et le trou de départ choisis, avec les deux coloriages en diagonale. « Un coup » lance une recherche en profondeur d'une suite de sauts menant à un seul pion, en mémorisant les positions sans issue ; elle est limitée à deux secondes de calcul environ, pour ne pas figer la page, et dit si elle n'a pas abouti. Depuis la position de départ anglaise, elle trouve une solution après un millier de positions. Rien n'est enregistré ni envoyé.");
 
 export function monter(racine) {
   const q = s => racine.querySelector(s);
@@ -90,9 +90,9 @@ export function monter(racine) {
   function arrivees() { const dep = new Set(H.map((_, k) => k)); dep.delete(vide0); const ok = [];
     H.forEach((_, f) => { if ([c1, c2].every(c => { const n = [0, 0, 0]; dep.forEach(k => n[c(k)]++); const e = [0, 0, 0]; e[c(f)] = 1; return (n[0] + n[1]) % 2 === (e[0] + e[1]) % 2 && (n[1] + n[2]) % 2 === (e[1] + e[2]) % 2; })) ok.push(f); }); return ok; }
   // recherche en profondeur d'une suite de sauts menant à un seul pion ; rend le premier saut, null (aucune), ou undefined (budget épuisé)
-  function chercher() { let s = 0; pions.forEach(k => { s += P(k); }); const a = Math.floor, mauvais = new Set(); let n = 0, premier = null, depasse = false;
+  function chercher() { let s = 0; pions.forEach(k => { s += P(k); }); const a = Math.floor, mauvais = new Set(), t0 = Date.now(); let n = 0, premier = null, depasse = false;
     const a1 = (st, k) => a(st / P(k)) % 2 === 1;
-    const dfs = (st, cnt, prof) => { if (cnt === 1) return true; if (mauvais.has(st)) return false; if (++n > 400000) { depasse = true; return false; }
+    const dfs = (st, cnt, prof) => { if (cnt === 1) return true; if (mauvais.has(st)) return false; if (++n > 400000 || ((n & 2047) === 0 && Date.now() - t0 > 2000)) { depasse = true; return false; }   // deux secondes au plus : la recherche est synchrone
       for (const m of M) { if (a1(st, m[0]) && a1(st, m[1]) && !a1(st, m[2])) { if (prof === 0) premier = m; if (dfs(st - P(m[0]) - P(m[1]) + P(m[2]), cnt - 1, prof + 1)) return true; if (depasse) return false; } }
       mauvais.add(st); return false; };
     const ok = dfs(s, pions.size, 0); return ok ? premier : depasse ? undefined : null; }
@@ -127,7 +127,7 @@ export function monter(racine) {
     const r = chercher();
     if (r) { conseil = [r[0], r[2]]; msg = 'Le pion entouré de vert peut sauter, vers le trou entouré de vert, ' + (r[2] - r[0] === 2 * (r[1] - r[0]) && H[r[2]][0] === H[r[0]][0] ? (H[r[2]][1] > H[r[0]][1] ? 'vers la droite' : 'vers la gauche') : (H[r[2]][0] > H[r[0]][0] ? 'vers le bas' : 'vers le haut')) + ' : une suite de sauts menant à un seul pion commence ainsi.'; }
     else if (r === null) { conseil = []; msg = 'Vous avez demandé de l\'aide : la recherche a examiné toutes les suites de sauts possibles depuis cette position, et aucune ne mène à un seul pion.'; }
-    else { conseil = []; msg = 'Vous avez demandé de l\'aide : la recherche n\'a pas abouti dans la limite de 400 000 positions examinées. Elle ne permet de conclure ni dans un sens ni dans l\'autre.'; } rendre(); });
+    else { conseil = []; msg = 'Vous avez demandé de l\'aide : la recherche n\'a pas abouti dans le temps imparti (deux secondes environ). Elle ne permet de conclure ni dans un sens ni dans l\'autre.'; } rendre(); });
   q('#so-teintes').addEventListener('change', rendre); q('#so-arrivees').addEventListener('change', rendre);
   q('#so-plateau').addEventListener('change', e => { type = +e.target.value; plateau(); rendre(); });
   plateau(); rendre();

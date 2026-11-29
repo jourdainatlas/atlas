@@ -66,19 +66,19 @@ export const html = `
   "Rien n'est calculé : chaque objet porte, rédigée à l'avance, la raison pour laquelle il réfute l'énoncé ou ne le réfute pas ; les valeurs numériques citées ont été vérifiées. Votre navigateur retient seulement les énoncés résolus et le nombre d'essais ; rien n'est envoyé.");
 
 export function monter(racine) {
-  const q = s => racine.querySelector(s); let P = PIECES[0], ordre = [], vus = new Set(), trouve = false, essais = 0, msg = '', niveau = 'tous', theme = 'tous', vivant = true, duParcours = false;
-  const D = demande('contre-exemple'); if (D) { P = pieceDuJour(PIECES, D.niveau, 'contre-exemple') || P; niveau = P.niveau; duParcours = true; }
+  const q = s => racine.querySelector(s); let P = PIECES[0], ordre = [], vus = new Set(), trouve = false, rate = false, essais = 0, msg = '', niveau = 'tous', theme = 'tous', vivant = true, duParcours = false;
+  const D = demande('contre-exemple'); if (D) { P = pieceDuJour(PIECES, D.niveau, 'contre-exemple') || P; niveau = (P.aussi || []).includes(D.niveau) ? D.niveau : P.niveau; duParcours = true; }
   const visibles = () => filtrer(PIECES, niveau, theme);
   function listes() { const M = lireMemoire('contre'), V = visibles();
     ecrire(q('#cx-niveaux'), pucesNiveaux(PIECES, niveau), true); const th = q('#cx-themes'); th.hidden = niveau !== 'sup'; if (niveau === 'sup') ecrire(th, pucesThemes(PIECES, theme), true);
     if (!V.includes(P)) P = V[0]; const sel = q('#cx-piece'); sel.innerHTML = options(V, niveau, theme, M); sel.value = P.id; }
-  function charger() { vus = new Set(); trouve = false; essais = 0; msg = ''; ordre = P.choix.map((_, i) => i); for (let i = ordre.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ordre[i], ordre[j]] = [ordre[j], ordre[i]]; } rendre(); }
+  function charger() { vus = new Set(); trouve = false; rate = false; essais = 0; msg = ''; ordre = P.choix.map((_, i) => i); for (let i = ordre.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ordre[i], ordre[j]] = [ordre[j], ordre[i]]; } rendre(); }
   function rendre() { if (!vivant) return; const fait = lireMemoire('contre')[P.id];
     ecrire(q('#cx-enonce'), '<b>Énoncé faux</b>' + P.enonce + (fait ? ` <span class="rz-fait">Fait, en ${fait} essai${fait > 1 ? 's' : ''}</span>` : '') + (P.cours ? ` <a class="rz-cours" href="#cours/${P.cours}">Le théorème dans le cours</a>` : ''), true);
     ecrire(q('#cx-choix'), ordre.map(i => { const c = P.choix[i], o = trouve && c.bon, n = vus.has(i) && !c.bon; return `<li><button type="button" data-i="${i}" class="${o ? 'oui' : n ? 'non' : ''}" ${trouve || n ? 'disabled' : ''}><span>${c.t}</span><span class="etat">${o ? 'le contre-exemple' : n ? 'ne réfute pas l\'énoncé' : ''}</span></button></li>`; }).join(''), true);
-    const m = q('#cx-message'); m.className = 'jeu-message' + (trouve ? ' gagne' : ''); ecrire(m, msg || 'Cliquez sur l\'objet qui prouve que l\'énoncé est faux.', true);
+    const m = q('#cx-message'); m.className = 'jeu-message' + (trouve ? ' gagne' : rate ? ' faux' : ''); ecrire(m, msg || 'Cliquez sur l\'objet qui prouve que l\'énoncé est faux.', true);
     const r = q('#cx-retenir'); r.hidden = !trouve; if (trouve) ecrire(r, '<b>À retenir.</b> ' + P.retenir, true); }
-  q('#cx-choix').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b || trouve) return; const i = +b.dataset.i, c = P.choix[i]; essais++; vus.add(i);
+  q('#cx-choix').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b || trouve) return; const i = +b.dataset.i, c = P.choix[i]; essais++; vus.add(i); rate = !c.bon;
     if (c.bon) { trouve = true; noterMemoire('contre', P.id, essais, false); const p = validerPiece('contre-exemple', PIECES, P); listes(); msg = `<b>C'est le contre-exemple${essais === 1 ? ', trouvé du premier coup' : `, trouvé en ${essais} essais`}.</b> ` + c.pourquoi + (duParcours && p ? suiteParcours('contre-exemple') : ''); }
     else msg = `<b>Cet objet ne réfute pas l'énoncé.</b> ` + c.pourquoi; rendre(); });
   q('#cx-depart').addEventListener('click', charger); q('#cx-piece').addEventListener('change', e => { P = PIECES.find(p => p.id === e.target.value); charger(); });

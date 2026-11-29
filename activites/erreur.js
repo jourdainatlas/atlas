@@ -66,8 +66,8 @@ export const html = `
   </div>
 </section>
 ` + suite(
-  "Désigner la dernière ligne, parce que c'est elle qui est absurde. La dernière ligne est fausse, mais elle découle correctement de la précédente : l'erreur est en amont, à l'endroit où une règle a été appliquée hors de ses conditions. L'autre réflexe trompeur est de soupçonner l'étape la plus compliquée ; l'erreur se cache presque toujours dans l'étape qui paraît aller de soi.",
-  "Sous chaque raisonnement, un lien mène au chapitre du cours qui établit la règle en cause : par exemple <a href=\"#cours/t-05\">Fonctions exponentielle et logarithme</a> pour le signe d'un logarithme, ou <a href=\"#cours/ma-20\">Séries et familles sommables</a> pour la somme d'une série ; le principe de récurrence, avec le rôle de l'initialisation et de l'hérédité, est à la fiche <a href=\"#n.n-recurrence\">Principe de récurrence</a> de l'édifice.",
+  "Désigner la dernière ligne sans l'examiner, parce que c'est elle qui est absurde. La dernière ligne est fausse, mais le plus souvent elle découle correctement de la précédente : l'erreur est alors en amont, à l'endroit où une règle a été appliquée hors de ses conditions. Il arrive aussi que la faute soit dans le dernier passage lui-même : vérifiez chaque passage, le dernier compris. L'autre réflexe trompeur est de soupçonner l'étape la plus compliquée ; l'erreur se cache presque toujours dans l'étape qui paraît aller de soi.",
+  "Sous chaque raisonnement, un lien mène au chapitre du cours qui établit la règle en cause : par exemple <a href=\"#cours/t-05\">Fonctions exponentielle et logarithme</a> pour le signe d'un logarithme, ou <a href=\"#cours/ma-20\">Séries numériques et familles sommables</a> pour la somme d'une série ; le principe de récurrence, avec le rôle de l'initialisation et de l'hérédité, est à la fiche <a href=\"#n.n-recurrence\">Principe de récurrence</a> de l'édifice.",
   "Rien n'est calculé : chaque ligne porte l'explication de sa justesse, ou de sa faute, rédigée à l'avance. Votre navigateur retient seulement quels raisonnements ont été résolus, et en combien d'essais ; rien n'est envoyé.");
 
 // Une pièce : annonce, lignes { t, ok (pourquoi la ligne est juste) } ; faute : rang de la ligne fautive ; pourquoi, retenir, indice.
@@ -143,22 +143,22 @@ const PIECES = seconde.concat(ANCIENNES, premiere, terminale, expertes, sup);
 export { PIECES };
 
 export function monter(racine) {
-  const q = s => racine.querySelector(s); let P = PIECES[0], vus = new Set(), trouve = false, essais = 0, msg = '', niveau = 'tous', theme = 'tous', vivant = true, duParcours = false;
-  const D = demande('erreur'); if (D) { P = pieceDuJour(PIECES, D.niveau, 'erreur') || P; niveau = P.niveau; duParcours = true; }
+  const q = s => racine.querySelector(s); let P = PIECES[0], vus = new Set(), trouve = false, rate = false, essais = 0, msg = '', niveau = 'tous', theme = 'tous', vivant = true, duParcours = false;
+  const D = demande('erreur'); if (D) { P = pieceDuJour(PIECES, D.niveau, 'erreur') || P; niveau = (P.aussi || []).includes(D.niveau) ? D.niveau : P.niveau; duParcours = true; }
   const visibles = () => filtrer(PIECES, niveau, theme);
   function listes() { const M = lireMemoire('erreur'), V = visibles();
     ecrire(q('#er-niveaux'), pucesNiveaux(PIECES, niveau), true); const th = q('#er-themes'); th.hidden = niveau !== 'sup'; if (niveau === 'sup') ecrire(th, pucesThemes(PIECES, theme), true);
     if (!V.includes(P)) P = V[0]; const sel = q('#er-piece'); sel.innerHTML = options(V, niveau, theme, M); sel.value = P.id; }
-  function charger() { vus = new Set(); trouve = false; essais = 0; msg = ''; rendre(); }
+  function charger() { vus = new Set(); trouve = false; rate = false; essais = 0; msg = ''; rendre(); }
   function rendre() { if (!vivant) return; const fait = lireMemoire('erreur')[P.id];
     ecrire(q('#er-enonce'), '<b>Le raisonnement</b>' + P.annonce + (fait ? ` <span class="rz-fait">Fait, en ${fait} essai${fait > 1 ? 's' : ''}</span>` : '') + (P.cours ? ` <a class="rz-cours" href="#cours/${P.cours}">La règle dans le cours</a>` : ''), true);
-    ecrire(q('#er-lignes'), P.lignes.map((l, i) => { const f = trouve && i === P.faute, j = vus.has(i) && i !== P.faute; return `<li><button type="button" data-i="${i}" class="${f ? 'faute' : j ? 'juste' : ''}" ${trouve || j ? 'disabled' : ''}><span>${l.t}</span><span class="etat">${f ? 'l\'erreur' : j ? 'ligne correcte' : ''}</span></button></li>`; }).join(''), true);
-    const m = q('#er-message'); m.className = 'jeu-message' + (trouve ? ' gagne' : ''); ecrire(m, msg || 'Cliquez sur la ligne où le raisonnement cesse d\'être correct.', true);
+    ecrire(q('#er-lignes'), P.lignes.map((l, i) => { const f = trouve && i === P.faute, j = vus.has(i) && i !== P.faute; return `<li><button type="button" data-i="${i}" class="${f ? 'faute' : j ? 'juste' : ''}" ${trouve || j ? 'disabled' : ''}><span>${l.t}</span><span class="etat">${f ? 'l\'erreur, trouvée' : j ? 'ligne correcte' : ''}</span></button></li>`; }).join(''), true);
+    const m = q('#er-message'); m.className = 'jeu-message' + (trouve ? ' gagne' : rate ? ' faux' : ''); ecrire(m, msg || 'Cliquez sur la ligne où le raisonnement cesse d\'être correct.', true);
     const r = q('#er-retenir'); r.hidden = !trouve; if (trouve) ecrire(r, '<b>À retenir.</b> ' + P.retenir, true); q('#er-indice').disabled = trouve; }
-  q('#er-lignes').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b || trouve) return; const i = +b.dataset.i; essais++; vus.add(i);
+  q('#er-lignes').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b || trouve) return; const i = +b.dataset.i; essais++; vus.add(i); rate = i !== P.faute;
     if (i === P.faute) { trouve = true; noterMemoire('erreur', P.id, essais, false); listes(); msg = `<b>Ligne ${i + 1} : c'est bien l'erreur${essais === 1 ? ', trouvée du premier coup' : `, trouvée en ${essais} essais`}.</b> ` + P.pourquoi + (validerPiece('erreur', PIECES, P) && duParcours ? suiteParcours('erreur') : ''); }
     else msg = `<b>Ligne ${i + 1} : ce n'est pas l'erreur.</b> ` + P.lignes[i].ok; rendre(); });
-  q('#er-indice').addEventListener('click', () => { if (trouve) return; msg = 'Vous avez demandé un indice : ' + P.indice; rendre(); });
+  q('#er-indice').addEventListener('click', () => { if (trouve) return; rate = false; msg = 'Vous avez demandé un indice : ' + P.indice; rendre(); });
   q('#er-depart').addEventListener('click', charger); q('#er-piece').addEventListener('change', e => { P = PIECES.find(p => p.id === e.target.value); charger(); });
   q('#er-hasard').addEventListener('click', () => { P = auHasard(visibles(), P, lireMemoire('erreur')); listes(); charger(); });
   q('#er-niveaux').addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (!b) return; niveau = b.dataset.n; theme = 'tous'; listes(); charger(); });

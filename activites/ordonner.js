@@ -3,7 +3,7 @@ import { css as cssCommun } from './commun.js';
 import { cssRaison, lireMemoire, noterMemoire, filtrer, pucesNiveaux, pucesThemes, options, auHasard } from './raisonner.js';
 import { cssFigures, suite } from './figures.js';
 import { cssJeux, ecrire } from './jeux.js';
-import { demande, pieceDuJour, validerPiece, suiteParcours } from './jour.js';
+import { demande, pieceDuJour, validerPiece, suiteParcours, lireParcours } from './jour.js';
 import seconde from './ordonner-seconde.js';
 import premiere from './ordonner-premiere.js';
 import terminale from './ordonner-terminale.js';
@@ -89,7 +89,7 @@ export const html = `
 // cette dépendance manque }, bloc (facultatif) }, intrus [{ id, t, pourquoi }] (deux par pièce ; le réglage en retient zéro, un ou deux).
 // Les démonstrations de Maths Sup suivent celles des chapitres du cours du site.
 const ANCIENNES = [
-  { id: 'racine2', nom: 'Irrationalité de la racine carrée de 2', niveau: 'premiere', aussi: ['seconde'], cours: '', enonce: `Le nombre ${K('\\sqrt2')} est irrationnel.`, etapes: [
+  { id: 'racine2', nom: 'Irrationalité de la racine carrée de 2', niveau: 'seconde', aussi: ['premiere'], cours: 's-01', enonce: `Le nombre ${K('\\sqrt2')} est irrationnel.`, etapes: [
     { id: 'a', t: `Raisonnons par l'absurde : supposons qu'il existe deux entiers ${K('p > 0')} et ${K('q > 0')}, sans diviseur commun autre que 1, tels que ${K('\\sqrt2 = \\dfrac pq')}.`, dep: {} },
     { id: 'b', t: `En élevant au carré, on obtient ${K('p^2 = 2q^2')}.`, dep: { a: `Cette étape parle de ${K('p')} et de ${K('q')}, qui n'ont pas encore été introduits.` } },
     { id: 'c', t: `Donc ${K('p^2')} est pair. Or le carré d'un nombre impair est impair : ${K('p')} est donc pair, et il existe un entier ${K('k')} tel que ${K('p = 2k')}.`, dep: { b: `Pour dire que ${K('p^2')} est pair, il faut avoir établi ${K('p^2 = 2q^2')}.` } },
@@ -98,12 +98,12 @@ const ANCIENNES = [
     { id: 'f', t: `Ainsi 2 divise à la fois ${K('p')} et ${K('q')}, ce qui contredit le choix de ${K('p')} et ${K('q')}. Donc ${K('\\sqrt2')} est irrationnel.`, dep: { c: `Il faut avoir établi que ${K('p')} est pair.`, e: `Il faut avoir établi que ${K('q')} est pair.`, a: `La contradiction porte sur une hypothèse qui n'a pas été posée.` } }],
     intrus: [{ id: 'x', t: `Donc ${K('p^2')} est pair. Or le carré d'un nombre pair est pair : ${K('p')} est donc pair, et il existe un entier ${K('k')} tel que ${K('p = 2k')}.`, pourquoi: `« Le carré d'un nombre pair est pair » est vrai, mais ne permet pas de conclure : cela dit que si ${K('p')} est pair alors ${K('p^2')} l'est, alors qu'on sait ici que ${K('p^2')} est pair et qu'on veut en déduire que ${K('p')} l'est. Il faut la réciproque, que l'on obtient par contraposée : le carré d'un impair est impair.` },
       { id: 'y', t: `En reportant dans l'égalité, ${K('2k^2 = 2q^2')}, c'est-à-dire ${K('q = k')}.`, pourquoi: `Le calcul est faux : si ${K('p = 2k')}, alors ${K('p^2 = 4k^2')}, et non ${K('2k^2')}.` }] },
-  { id: 'impairs', nom: 'Somme des premiers nombres impairs', niveau: 'terminale', cours: 't-01', enonce: `Pour tout entier ${K('n \\geqslant 1')}, on a ${K('1 + 3 + 5 + \\dots + (2n - 1) = n^2')}.`, etapes: [
+  { id: 'impairs', nom: 'Somme des premiers nombres impairs', niveau: 'terminale', cours: 't-01', enonce: `Pour tout entier ${K('n \\geqslant 1')}, on a ${K('1 + 3 + 5 + \\dots + (2n - 1) = n^2')}.`, blocs: 'Vous mêlez l\'initialisation et l\'hérédité : terminez l\'une avant de commencer l\'autre.', etapes: [
     { id: 'a', t: `Pour tout entier ${K('n \\geqslant 1')}, notons ${K('P(n)')} l'égalité ${K('1 + 3 + \\dots + (2n - 1) = n^2')}.`, dep: {} },
-    { id: 'b', t: `Initialisation : pour ${K('n = 1')}, la somme se réduit à ${K('1')}, et ${K('1^2 = 1')}. Donc ${K('P(1)')} est vraie.`, dep: { a: `Cette étape parle de ${K('P(1)')}, alors que ${K('P(n)')} n'a pas encore été définie.` } },
-    { id: 'c', t: `Hérédité : soit ${K('n \\geqslant 1')} un entier tel que ${K('P(n)')} soit vraie.`, dep: { a: `Cette étape parle de ${K('P(n)')}, qui n'a pas encore été définie.` } },
-    { id: 'd', t: `Alors ${K('1 + 3 + \\dots + (2n - 1) + (2n + 1) = n^2 + (2n + 1)')}.`, dep: { c: `Cette égalité utilise ${K('P(n)')} : il faut avoir fixé un entier ${K('n')} pour lequel elle est supposée vraie.` } },
-    { id: 'e', t: `Or ${K('n^2 + 2n + 1 = (n + 1)^2')} : c'est exactement ${K('P(n + 1)')}.`, dep: { d: `Il faut avoir calculé la somme jusqu'à ${K('2n + 1')} avant de la reconnaître.` } },
+    { id: 'b', bloc: 1, t: `Initialisation : pour ${K('n = 1')}, la somme se réduit à ${K('1')}, et ${K('1^2 = 1')}. Donc ${K('P(1)')} est vraie.`, dep: { a: `Cette étape parle de ${K('P(1)')}, alors que ${K('P(n)')} n'a pas encore été définie.` } },
+    { id: 'c', bloc: 2, t: `Hérédité : soit ${K('n \\geqslant 1')} un entier tel que ${K('P(n)')} soit vraie.`, dep: { a: `Cette étape parle de ${K('P(n)')}, qui n'a pas encore été définie.` } },
+    { id: 'd', bloc: 2, t: `Alors ${K('1 + 3 + \\dots + (2n - 1) + (2n + 1) = n^2 + (2n + 1)')}.`, dep: { c: `Cette égalité utilise ${K('P(n)')} : il faut avoir fixé un entier ${K('n')} pour lequel elle est supposée vraie.` } },
+    { id: 'e', bloc: 2, t: `Or ${K('n^2 + 2n + 1 = (n + 1)^2')} : c'est exactement ${K('P(n + 1)')}.`, dep: { d: `Il faut avoir calculé la somme jusqu'à ${K('2n + 1')} avant de la reconnaître.` } },
     { id: 'f', t: `Par le principe de récurrence, ${K('P(n)')} est vraie pour tout entier ${K('n \\geqslant 1')}.`, dep: { b: `Le principe de récurrence exige l'initialisation, qui ne figure pas plus haut.`, e: `Le principe de récurrence exige l'hérédité, qui n'est pas encore achevée.` } }],
     intrus: [{ id: 'x', t: `Hérédité : supposons que ${K('P(n)')} soit vraie pour tout entier ${K('n \\geqslant 1')}.`, pourquoi: `Cette phrase suppose exactement ce qu'il faut démontrer. Dans l'hérédité, on fixe <em>un</em> entier ${K('n')} pour lequel ${K('P(n)')} est vraie, et l'on en déduit ${K('P(n + 1)')} ; on ne suppose pas ${K('P(n)')} pour tous les entiers.` },
       { id: 'y', t: `Alors ${K('1 + 3 + \\dots + (2n - 1) + (2n + 1) = (n + 1)^2')}, puisque ${K('P(n + 1)')} est vraie.`, pourquoi: `Cette phrase invoque ${K('P(n + 1)')}, qui est précisément ce que l'hérédité doit établir. On ne dispose que de ${K('P(n)')}.` }] },
@@ -211,8 +211,10 @@ const ANCIENNES = [
 export function verifier(piece, L) {
   for (let i = 0; i < L.length; i++) { const x = piece.intrus.find(e => e.id === L[i]); if (x) return { pos: i, intrus: true, texte: x.pourquoi };
     const e = piece.etapes.find(s => s.id === L[i]); for (const d in e.dep) if (!L.slice(0, i).includes(d)) return { pos: i, texte: e.dep[d] }; }
-  if (piece.blocs) { const B = L.map(id => piece.etapes.find(s => s.id === id).bloc), clos = new Set();
-    for (let i = 0; i < B.length; i++) { if (i && B[i] !== B[i - 1]) { clos.add(B[i - 1]); if (clos.has(B[i])) return { pos: i, texte: piece.blocs }; } } }
+  // Blocs : les étapes d'un même bloc doivent rester contiguës (les deux sens d'une équivalence, l'initialisation et l'hérédité d'une
+  // récurrence). Une étape sans bloc (définition de P(n), conclusion) ne compte pas : elle peut se placer où ses dépendances le permettent.
+  if (piece.blocs) { const B = L.map(id => piece.etapes.find(s => s.id === id).bloc), clos = new Set(); let dernier = null;
+    for (let i = 0; i < B.length; i++) { if (B[i] == null) continue; if (dernier !== null && B[i] !== dernier) { clos.add(dernier); if (clos.has(B[i])) return { pos: i, texte: piece.blocs }; } dernier = B[i]; } }
   const manque = piece.etapes.length - L.length; if (manque > 0) return { pos: -1, texte: `Tout ce qui est écrit s'enchaîne correctement, mais la démonstration n'est pas terminée : il manque ${manque} étape${manque > 1 ? 's' : ''}.` };
   return { ok: true };
 }
@@ -226,7 +228,7 @@ export { PIECES };
 
 export function monter(racine) {
   const q = s => racine.querySelector(s); let P = PIECES[0], L = [], ordre = [], msg = '', cl = '', marque = -1, conseil = '', niveau = 'tous', theme = 'tous', nbIntrus = 1, vivant = true, duParcours = false;
-  const D = demande('ordonner'); if (D) { P = pieceDuJour(PIECES, D.niveau, 'ordonner') || P; niveau = P.niveau; duParcours = true; }
+  const D = demande('ordonner'); if (D) { P = pieceDuJour(PIECES, D.niveau, 'ordonner') || P; niveau = (P.aussi || []).includes(D.niveau) ? D.niveau : P.niveau; duParcours = true; }
   const texte = id => (P.etapes.find(e => e.id === id) || P.intrus.find(e => e.id === id)).t, visibles = () => filtrer(PIECES, niveau, theme);
   function listes() { const M = lireMemoire('ordonner'), V = visibles();
     ecrire(q('#od-niveaux'), pucesNiveaux(PIECES, niveau), true); const th = q('#od-themes'); th.hidden = niveau !== 'sup'; if (niveau === 'sup') ecrire(th, pucesThemes(PIECES, theme), true);
@@ -248,8 +250,8 @@ export function monter(racine) {
   q('#od-preuve').addEventListener('click', e => { if (clicAnnule) return; const b = e.target.closest('button[data-a]'); if (!b) return; const i = +b.dataset.i, a = b.dataset.a;
     if (a === 'x') L.splice(i, 1); else { const j = a === 'h' ? i - 1 : i + 1; [L[i], L[j]] = [L[j], L[i]]; } raz(); });
   q('#od-verifier').addEventListener('click', () => { conseil = ''; if (!L.length) { msg = 'Votre démonstration est vide.'; cl = ''; rendre(); return; } const r = verifier(P, L);
-    if (r.ok) { msg = 'La démonstration est complète, et chaque étape s\'appuie sur ce qui la précède.' + (P.cours ? ' Le cours établit ce résultat, avec ses remarques.' : ''); cl = ' gagne'; marque = -1; noterMemoire('ordonner', P.id, nbIntrus + 1); if (validerPiece('ordonner', PIECES, P) && duParcours) msg += suiteParcours('ordonner'); listes(); }
-    else { marque = r.pos; cl = r.pos < 0 ? '' : ' bloque'; msg = (r.pos >= 0 ? `<b>Étape ${r.pos + 1}${r.intrus ? ' : c\'est un intrus' : ''}.</b> ` : '') + r.texte; } rendre(); });
+    if (r.ok) { msg = 'La démonstration est complète, et chaque étape s\'appuie sur ce qui la précède.' + (P.cours ? ' Le cours établit ce résultat, avec ses remarques.' : ''); cl = ' gagne'; marque = -1; noterMemoire('ordonner', P.id, nbIntrus + 1); if (nbIntrus >= 1) { if (validerPiece('ordonner', PIECES, P) && duParcours) msg += suiteParcours('ordonner'); } else if (duParcours && pieceDuJour(PIECES, lireParcours().niveau, 'ordonner') === P) msg += ' <b>Pour valider l\'étape du parcours du jour, refaites cette démonstration avec au moins un intrus.</b>'; listes(); }
+    else { marque = r.pos; cl = r.pos < 0 ? '' : ' faux'; msg = (r.pos >= 0 ? `<b>Étape ${r.pos + 1}${r.intrus ? ' : c\'est un intrus' : ''}.</b> ` : '') + r.texte; } rendre(); });
   q('#od-indice').addEventListener('click', () => { marque = -1; cl = ''; const r = verifier(P, L);
     if (r.pos >= 0) { marque = r.pos; msg = `Vous avez demandé un indice : commencez par revoir l'étape ${r.pos + 1}, marquée d'un filet rouge.`; }
     else { const s = P.etapes.find(e => !L.includes(e.id) && Object.keys(e.dep).every(d => L.includes(d)) && !verifier(P, L.concat([e.id])).texte?.startsWith?.('Vous mêlez')); conseil = s ? s.id : ''; msg = s ? 'Vous avez demandé un indice : la phrase entourée de vert, dans la réserve, peut être écrite maintenant.' : 'Vous avez demandé un indice : la démonstration est complète.'; } rendre(); });

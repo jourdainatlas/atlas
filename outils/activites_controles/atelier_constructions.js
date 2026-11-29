@@ -1,4 +1,5 @@
-const E = require(process.env.MOTEUR || '/tmp/eng.js')  // moteur extrait de activites/atelier.js, entre //<engine> et //</engine>; const CH = Object.fromEntries(E.CH.map(c => [c.id, c]));
+// Moteur : le texte de activites/atelier.js compris entre //<engine> et //</engine>, suivi de module.exports={evalAll,inter,runCheck,CH,perturbed,mulberry,agrandie,ampli}.
+const E = require(process.env.MOTEUR || '/tmp/eng.js'); const CH = Object.fromEntries(E.CH.map(c => [c.id, c]));
 function fig(objs0) { const o = JSON.parse(JSON.stringify(objs0)); let nid = o.reduce((m, x) => Math.max(m, x.id), 0) + 1;
   const add = x => { x.id = nid++; o.push(x); return x.id; };
   const B = { o, pt: (x, y) => add({ t: 'pt', k: 'free', x, y }), seg: (a, b) => add({ t: 'ln', k: 'seg', a, b }), line: (a, b) => add({ t: 'ln', k: 'line', a, b }),

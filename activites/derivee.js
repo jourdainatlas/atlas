@@ -82,7 +82,7 @@ export const html = `
   </div>
   <div class="col">
     <p>La fenêtre mesure <span class="live" data-live="zw"></span> de large. <span id="zoomtext"></span></p>
-    <p>Une fonction <b>dérivable</b> en <span class=kx>a</span> est une fonction dont la courbe, vue d'assez près, ressemble à une droite. Cette droite est la <b class="c-tan">tangente</b> et sa pente est le <b>nombre dérivé</b> <span class=kx>f '(a)</span>.</p>
+    <p>Si une fonction est <b>dérivable</b> en <span class=kx>a</span>, sa courbe, vue d'assez près, se confond avec une droite non verticale. Cette droite est la <b class="c-tan">tangente</b> et sa pente est le <b>nombre dérivé</b> <span class=kx>f '(a)</span>. La précision « non verticale » est indispensable : vue de près en 0, la courbe de la racine carrée ressemble à une droite verticale, et la fonction n'y est pas dérivable. La définition reste celle de la limite du taux d'accroissement.</p>
   </div>
 </section>
 
@@ -148,7 +148,7 @@ const FN=[
 const SK=[
   {f:x=>x*x/2-1,              d:x=>x},
   {f:x=>1.5*Math.sin(x),      d:x=>1.5*Math.cos(x)},
-  {f:x=>x*x*x/3-x,            d:x=>x*x-1},
+  {f:x=>x*x*x/9-x,            d:x=>x*x/3-1},   // dérivée entre −1 et 2 sur [−3 ; 3] : elle tient dans le cadre du dessin (audit du 29 nov. 2026)
   {f:x=>2.2*Math.exp(-x*x/2)-0.8, d:x=>-2.2*x*Math.exp(-x*x/2)}
 ];
 const XR=3.2, NB=241, SN=121, SKX=3, SKY=3;

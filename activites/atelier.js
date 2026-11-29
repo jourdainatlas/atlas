@@ -670,7 +670,7 @@ function check(){
     st.flash={ids:r.cand,ok:true};st.done[ch.id]=true;saveDone();renderList();
     const libres=st.objs.filter(o=>o.t==='pt'&&!o.lock&&(o.k==='free'||o.k==='on')).map(o=>o.name);
     const lies=st.objs.filter(o=>o.t==='pt'&&(o.k==='int'||o.k==='mid')).map(o=>o.name);
-    setVerdict('ok','La propriété a tenu à chacun des quarante déplacements au hasard des points libres où la figure existait encore. Avec '+names(r.cand)+', vous avez '+ch.shape+' par construction.'
+    setVerdict('ok','Sur quarante déplacements au hasard des points libres, la propriété a tenu chaque fois que la figure existait encore. Avec '+names(r.cand)+', vous avez '+ch.shape+' par construction.'
       +' Points que l\'on peut bouger : '+(libres.join(', ')||'aucun')+'. Points entièrement déterminés : '+(lies.join(', ')||'aucun')+'.','C\'est une figure.');
     refresh();return;
   }

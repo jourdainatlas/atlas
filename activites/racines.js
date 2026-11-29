@@ -42,6 +42,7 @@ export const html = `
 <section>
   <div class="col">
     <h4><span class="n">2</span>Les relations</h4>
+    <p class="plus-loin"><b>Pour aller plus loin.</b> Les relations du troisième degré dépassent le programme de Première, qui s'en tient à la somme et au produit des racines d'un trinôme ; elles relèvent de Maths Sup. En Première, réglez la page sur le degré 2.</p>
     <div class="def"><p>Si ${K('x^2 + bx + c = (x - r_1)(x - r_2)')}, alors</p>${KD('r_1 + r_2 = -b, \\qquad r_1 r_2 = c.')}<p>Si ${K('x^3 + bx^2 + cx + d = (x - r_1)(x - r_2)(x - r_3)')}, alors</p>${KD('r_1 + r_2 + r_3 = -b, \\qquad r_1 r_2 + r_1 r_3 + r_2 r_3 = c, \\qquad r_1 r_2 r_3 = -d.')}</div>
     <p>La démonstration est un développement : on multiplie les facteurs et l'on identifie les coefficients, deux polynômes égaux ayant les mêmes coefficients. Les signes alternent : le coefficient qui suit le terme dominant est l'<em>opposé</em> de la somme des racines. Quand le coefficient dominant n'est pas 1 mais ${K('a')}, on divise d'abord par ${K('a')} : pour ${K('ax^2 + bx + c')}, la somme vaut ${K('-b/a')} et le produit ${K('c/a')}.</p>
     <p>Faites glisser une racine sur une autre : la courbe devient tangente à l'axe, la racine est double, et les relations restent vraies à condition de la compter deux fois.</p>

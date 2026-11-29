@@ -82,7 +82,7 @@ export function monter(racine) {
     const C = compter(mot), n = mot.length, den = C.reduce((p, [, m]) => p * fact(m), 1), nb = n ? fact(n) / den : 0, rep = C.filter(([, m]) => m > 1);
     ecrire(q('#ag-lettres'), C.map(([l, m]) => `<span${m > 1 ? ' class="rep"' : ''}>${l}<small>× ${m}</small></span>`).join(''), true);
     ecrire(q('#ag-hasard'), hasard);
-    ecrire(q('#ag-calcul'), !n ? 'Écrivez un mot.' : rep.length ? `${n} lettres, dont ${rep.map(([l, m]) => `${m} ${l}`).join(', ')} : ${n}! / ${rep.length > 1 ? '(' : ''}${rep.map(([, m]) => m + '!').join(' × ')}${rep.length > 1 ? ')' : ''} = ${ent(fact(n))} / ${ent(den)} = ${ent(nb)} anagrammes.` : `${n} lettre${n > 1 ? 's' : ''} toutes différentes : ${n}! = ${ent(nb)} anagramme${nb > 1 ? 's' : ''}.`);
+    ecrire(q('#ag-calcul'), !n ? 'Écrivez un mot.' : rep.length ? `${n} lettres, dont ${rep.map(([l, m]) => `${m} ${l}`).join(', ')} : ${n}! / ${rep.length > 1 ? '(' : ''}${rep.map(([, m]) => m + '!').join(' × ')}${rep.length > 1 ? ')' : ''} = ${ent(fact(n))} / ${ent(den)} = ${ent(nb)} anagramme${nb > 1 ? 's' : ''}.` : `${n} lettre${n > 1 ? 's' : ''} toutes différentes : ${n}! = ${ent(nb)} anagramme${nb > 1 ? 's' : ''}.`);
     const L = n ? lister(mot, nb <= 360 ? 360 : 120) : [];
     ecrire(q('#ag-liste'), L.map(x => `<span>${x === mot ? '<b>' + x + '</b>' : x}</span>`).join('') + (nb > L.length ? `<span>… et ${ent(nb - L.length)} autres.</span>` : ''), true);
     // classes de rangements numérotés pour le mot court

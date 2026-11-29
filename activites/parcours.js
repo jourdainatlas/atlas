@@ -40,7 +40,7 @@ export const html = `
 <section>
   <div class="col">
     <h4><span class="n">1</span>Comment cela marche</h4>
-    <p>Choisissez votre classe une fois : votre navigateur s'en souvient. Chaque étape ouvre l'activité correspondante, déjà réglée sur votre classe et sur la pièce du jour ; quand l'étape est réussie, elle est marquée « fait », et un bouton « Étape suivante » ouvre directement la prochaine étape qui reste à faire ; un lien permet aussi de revenir ici. À minuit, heure de Paris, le parcours change et les marques repartent de zéro.</p>
+    <p>Choisissez votre classe une fois : votre navigateur s'en souvient. Chaque étape ouvre l'activité correspondante, déjà réglée sur votre classe et sur la pièce du jour ; quand l'étape est réussie, elle est marquée « fait », et un bouton « Étape suivante » ouvre directement la prochaine étape qui reste à faire ; un lien permet aussi de revenir ici. Deux étapes ont une condition : les dix calculs ne comptent qu'à partir de 7 réponses justes sur 10, pour une série « Mélange » lancée d'ici, et la démonstration doit être remise en ordre avec au moins un intrus. À minuit, heure de Paris, le parcours change et les marques repartent de zéro.</p>
     <p>Les étapes sont indépendantes : on peut les faire dans l'ordre que l'on veut, et s'arrêter en route. La difficulté suit la classe choisie. « Le compte est bon » est au niveau 1 en Seconde et en Première, et au niveau 2 à partir de la Terminale, Maths Sup comprise (le niveau 3, plus long, reste offert aux volontaires dans l'activité elle-même) ; les dix calculs portent sur le programme de la classe ; les quatre pièces de raisonnement sont tirées parmi celles de la classe. Deux classes sont proposées en Terminale : « Terminale », qui s'en tient à l'enseignement de spécialité, et « Terminale + Maths expertes », qui y ajoute l'arithmétique, les nombres complexes, les matrices et les graphes de l'option.</p>
   </div>
 </section>
@@ -60,8 +60,8 @@ export const html = `
 const NIV_COMPTE = { seconde: 0, premiere: 0, terminale: 1, expertes: 1, sup: 1 };
 const ETAPES = [
   ['compte-est-bon', 'calcul', 'Le compte est bon', n => `Le nombre du jour, niveau ${NIV_COMPTE[n] + 1} : six nombres, quatre opérations, une cible.`],
-  ['serie', 'calcul', 'Dix calculs', () => 'Dix calculs de tête sur le programme de votre classe, contre la montre.'],
-  ['ordonner', 'raison', 'La démonstration du jour', () => 'Une démonstration classique à remettre en ordre, en écartant la phrase fausse.'],
+  ['serie', 'calcul', 'Dix calculs', () => 'Dix calculs de tête sur le programme de votre classe, contre la montre : 7 réponses justes au moins.'],
+  ['ordonner', 'raison', 'La démonstration du jour', () => 'Une démonstration classique à remettre en ordre, en écartant au moins une phrase fausse.'],
   ['erreur', 'raison', 'L\'erreur du jour', () => 'Un raisonnement qui aboutit à une absurdité : trouver la ligne fautive.'],
   ['contre-exemple', 'raison', 'Le contre-exemple du jour', () => 'Un énoncé faux et quatre objets : lequel le réfute ?'],
   ['implication', 'raison', 'Nécessaire ou suffisant ?', () => 'Deux propriétés : laquelle entraîne l\'autre ?'],

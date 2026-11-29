@@ -59,7 +59,7 @@ faux('ordre-complexes', 'expertes', '', 'me-02', '−1 > 0', T`« Démontrons »
   [T`Dans les deux cas, $-1 > 0$.`, T`Si les deux cas envisagés sont les seuls, la conclusion vaut dans tous les cas : le passage est correct.` + H] ],
   T`Il n'existe pas de relation d'ordre <em>total</em> sur $\mathbb{C}$ qui soit compatible avec l'addition et avec la multiplication par les éléments positifs : écrire $i > 0$ ou $i < 0$ n'a pas de sens. Le raisonnement en est d'ailleurs la preuve : si un tel ordre existait, on aurait $-1 > 0$, donc $0 > 1$ en ajoutant 1, alors que $1 = 1^2$, carré d'un élément non nul, devrait être strictement positif.`,
   T`On ne compare pas deux nombres complexes. Seuls leurs modules, leurs parties réelles ou leurs parties imaginaires, qui sont des réels, peuvent figurer dans une inégalité.`, T`Quel sens donnez-vous à une inégalité entre nombres complexes ?`),
-faux('module-somme', 'expertes', '', 'me-02', '0 = 2 avec des modules', T`« Démontrons » que $0 = 2$.`, [
+faux('module-somme', 'expertes', '', 'me-05', '0 = 2 avec des modules', T`« Démontrons » que $0 = 2$.`, [
   [T`On a $|1| = 1$ et $|-1| = 1$.`, T`C'est exact : deux nombres opposés ont le même module.`],
   [T`Le module d'une somme est la somme des modules : $|1 + (-1)| = |1| + |-1|$.`],
   [T`Or $1 + (-1) = 0$, et $|0| = 0$.`, T`Les deux calculs sont exacts.`],
@@ -121,7 +121,7 @@ faux('connexe-eulerien', 'expertes', '', 'me-06', '3 est pair', T`On considère 
   [T`Un graphe connexe admet un cycle eulérien, c'est-à-dire un parcours fermé qui emprunte chaque arête une fois et une seule.`],
   [T`Le long d'un tel cycle, chaque passage par un sommet utilise une arête pour y entrer et une autre pour en sortir : le degré de chaque sommet est donc pair.`, T`C'est l'argument classique : dans un graphe qui admet un cycle eulérien, tous les degrés sont pairs. Le passage est correct.` + H],
   [T`Or chaque sommet est de degré 3 : donc 3 est pair.`, T`Chaque sommet est bien relié aux trois autres : le passage est correct.` + H] ],
-  T`La connexité est nécessaire, pas suffisante. Le théorème d'Euler dit qu'un graphe connexe admet un cycle eulérien si et seulement si <em>tous ses sommets sont de degré pair</em>. Ici les quatre sommets sont de degré impair : il n'y a ni cycle ni même chaîne eulérienne.`,
+  T`La connexité ne suffit pas. Le théorème d'Euler, admis ici car il ne figure pas parmi les contenus du programme de Maths expertes, dit qu'un graphe connexe admet un cycle eulérien si et seulement si <em>tous ses sommets sont de degré pair</em>. Ici les quatre sommets sont de degré impair : il n'y a ni cycle ni même chaîne eulérienne.`,
   T`Cycle eulérien : graphe connexe et tous les degrés pairs. Chaîne eulérienne : graphe connexe et zéro ou deux sommets de degré impair.`, T`Essayez de tracer la figure sans lever le crayon.`),
 faux('rectangle-isocele', 'expertes', '', 'me-08', 'Un triangle rectangle prétendu isocèle', T`Soit $A$, $B$, $C$ les points d'affixes $a = 0$, $b = 1$ et $c = 2i$. « Démontrons » que $1 = 2$.`, [
   [T`On a $\dfrac{c - a}{b - a} = 2i$, qui est un imaginaire pur.`, T`Le calcul est exact.`],

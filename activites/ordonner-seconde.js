@@ -9,7 +9,7 @@ demo('sec-tiers', 'seconde', '', 's-01', 'Un tiers n\'est pas décimal', T`Le no
   [T`C'est une contradiction : $\dfrac13$ n'est pas un nombre décimal.`, 'd'] ], [
   [T`Il existe alors un entier $a$ tel que $\dfrac13 = \dfrac{a}{10}$.`, T`Un nombre décimal s'écrit $\frac{a}{10^n}$ pour un certain entier naturel $n$, qui n'est pas forcément 1 : $0{,}25 = \frac{25}{100}$ ne s'écrit pas $\frac{a}{10}$ avec $a$ entier. Avec le seul dénominateur 10, on n'écarterait que les nombres à un chiffre après la virgule.`],
   [T`Or $10^n$ est un nombre pair, donc $10^n$ n'est pas un multiple de 3.`, T`Un nombre pair peut très bien être un multiple de 3, comme 6 ou 12 : la parité ne dit rien de la divisibilité par 3. C'est la somme des chiffres qui permet de conclure.`] ]),
-demo('sec-carre-impair', 'seconde', '', 's-01', 'Le carré d\'un entier impair', T`Le carré d'un entier impair est un entier impair.`, [
+demo('sec-carre-impair', 'seconde', '', '', 'Le carré d\'un entier impair', T`Le carré d'un entier impair est un entier impair.`, [
   [T`Soit $n$ un entier impair : il existe un entier $k$ tel que $n = 2k + 1$.`, '', T`l'écriture $n = 2k + 1$`],
   [T`On développe : $n^2 = (2k + 1)^2 = 4k^2 + 4k + 1$.`, 'a', T`le développement de $n^2$`],
   [T`En mettant 2 en facteur dans les deux premiers termes : $n^2 = 2(2k^2 + 2k) + 1$.`, 'b', T`l'écriture $n^2 = 2(2k^2 + 2k) + 1$`],
@@ -17,7 +17,7 @@ demo('sec-carre-impair', 'seconde', '', 's-01', 'Le carré d\'un entier impair',
   [T`Ainsi $n^2 = 2k' + 1$ avec $k'$ entier : $n^2$ est impair.`, 'd'] ], [
   [T`On développe : $n^2 = (2k + 1)^2 = 4k^2 + 1$.`, T`Le double produit a été oublié : $(2k + 1)^2 = 4k^2 + 2 \times 2k \times 1 + 1 = 4k^2 + 4k + 1$.`],
   [T`Prenons $n = 3$, qui est impair : $n^2 = 9$ est impair, ce qui démontre la propriété.`, T`Un exemple ne démontre pas une propriété annoncée pour <em>tous</em> les entiers impairs : il faut raisonner sur un entier impair quelconque, écrit $2k + 1$.`] ]),
-demo('sec-somme-multiples', 'seconde', '', 's-01', 'Somme de deux multiples', T`Soit $a$ un entier. La somme de deux multiples de $a$ est un multiple de $a$.`, [
+demo('sec-somme-multiples', 'seconde', '', '', 'Somme de deux multiples', T`Soit $a$ un entier. La somme de deux multiples de $a$ est un multiple de $a$.`, [
   [T`Soit $m$ et $n$ deux multiples de $a$.`, '', T`les deux multiples $m$ et $n$`],
   [T`Il existe un entier $k$ tel que $m = ka$, et un entier $k'$ tel que $n = k'a$.`, 'a', T`les entiers $k$ et $k'$`],
   [T`Alors $m + n = ka + k'a = (k + k')a$.`, 'b', T`l'égalité $m + n = (k + k')a$`],

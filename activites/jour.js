@@ -8,11 +8,11 @@ export function aujourdhui() { const s = new Intl.DateTimeFormat('en-CA', { time
 const CLE = 'atlas-parcours', PASSAGE = 'atlas-parcours-ouvrir';
 // Mémoire : { niveau, jour, faits: { étape: true } } ; les étapes faites sont oubliées le lendemain, le niveau est gardé.
 export function lireParcours() { let m = null; try { m = JSON.parse(localStorage.getItem(CLE) || 'null'); } catch (_) {} const j = aujourdhui().n;
-  if (!m || typeof m !== 'object') m = {}; if (m.jour !== j || !m.faits) { m.jour = j; m.faits = {}; } if (!NIVEAUX_PARCOURS.some(([id]) => id === m.niveau)) m.niveau = ''; return m; }
+  if (!m || typeof m !== 'object') m = {}; if (m.jour !== j || !m.faits || typeof m.faits !== 'object' || Array.isArray(m.faits)) { m.jour = j; m.faits = {}; } /* mémoire abîmée ou d'un autre jour : on repart de zéro */ if (!NIVEAUX_PARCOURS.some(([id]) => id === m.niveau)) m.niveau = ''; return m; }
 export function ecrireParcours(m) { try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (_) {} }
 // Pièce du jour d'une banque, pour un niveau : la même pour tous les visiteurs. Le décalage évite que toutes les activités avancent du même pas.
 const DECALAGE = { ordonner: 0, erreur: 7, 'contre-exemple': 13, implication: 19 };
-export function pieceDuJour(PIECES, niveau, activite) { const N = NIVEAUX_DE[niveau] || [niveau], L = PIECES.filter(p => N.includes(p.niveau)); if (!L.length) return null; const k = aujourdhui().n + (DECALAGE[activite] || 0); return L[((k % L.length) + L.length) % L.length]; }
+export function pieceDuJour(PIECES, niveau, activite) { const N = NIVEAUX_DE[niveau] || [niveau], L = PIECES.filter(p => N.includes(p.niveau) || (p.aussi || []).some(a => N.includes(a))); if (!L.length) return null; /* les pièces montrées « aussi » sous ce niveau sont tirées comme les autres */ const k = aujourdhui().n + (DECALAGE[activite] || 0); return L[((k % L.length) + L.length) % L.length]; }
 // Le parcours dépose une demande avant d'ouvrir une activité ; l'activité la lit une fois en se montant.
 export function demander(activite, niveau) { try { sessionStorage.setItem(PASSAGE, JSON.stringify({ activite, niveau, jour: aujourdhui().n })); } catch (_) {} }
 export function demande(activite) { try { const d = JSON.parse(sessionStorage.getItem(PASSAGE) || 'null'); if (d && d.activite === activite && d.jour === aujourdhui().n) { sessionStorage.removeItem(PASSAGE); return d; } } catch (_) {} return null; }

@@ -41,6 +41,7 @@ export const html = `
 <section>
   <div class="col">
     <h4><span class="n">2</span>Centrer et réduire</h4>
+    <p class="plus-loin"><b>Pour aller plus loin.</b> La loi normale et le théorème de De Moivre-Laplace, dont traitent cette section et la suivante, dépassent les programmes actuels de Terminale et de Maths Sup. Le théorème est énoncé ici sans démonstration ; il est démontré en Licence, dans le chapitre <a href=\"#cours/l3-pr-09\">Lois des grands nombres, théorème central limite</a>.</p>
     <p>Pour comparer des diagrammes qui n'ont ni le même centre ni la même largeur, on remplace <span class=kx>X</span> par <span class=kx>Z = (X - np)/\\sigma</span>, d'espérance 0 et d'écart-type 1. Cochez « centrer et réduire » : chaque barre est alors placée en <span class=kx>(k - np)/\\sigma</span>, avec la largeur 1/σ et la hauteur σ × P<span class=kx>(X = k)</span>, de sorte que son <em>aire</em> reste égale à P<span class=kx>(X = k)</span>.</p>
     <p>Faites maintenant grandir <span class=kx>n</span>. Le diagramme ne bouge presque plus : il se cale sur une courbe fixe, que vous pouvez afficher. C'est la courbe de la fonction <span class=kx>\\varphi (x) = \\mathrm e^{-x^{2}/2}/\\sqrt{2\\pi }</span>, densité de la <b>loi normale centrée réduite</b>.</p>
   </div>

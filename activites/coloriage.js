@@ -1,7 +1,7 @@
 // Casse-tête « Le coloriage de cartes », rubrique Activités, MEMO_atlas_activites.md §139 : colorier une carte avec le moins de couleurs possible.
 import { css as cssCommun } from './commun.js';
 import { cssFigures, suite } from './figures.js';
-import { cssJeux, ecrire, TEINTES, NOMS_TEINTES } from './jeux.js';
+import { cssJeux, ecrire, TEINTES, ENCRES_TEINTES, NOMS_TEINTES } from './jeux.js';
 
 export const css = cssCommun + cssFigures + cssJeux + `
 .activites-act .co-but { padding: 10px 16px; border-top: 1px solid var(--filet); font: 600 15px/1.4 var(--f-ui); }
@@ -79,7 +79,7 @@ export const html = `
     <h4><span class="n">4</span>Quatre couleurs suffisent toujours</h4>
     <div class="def"><p><b>Théorème des quatre couleurs (Appel et Haken, 1976).</b> Toute carte plane dont les régions sont d'un seul tenant peut être coloriée avec quatre couleurs au plus. <i>Admis ici.</i></p></div>
     <p>La conjecture date de 1852. Alfred Kempe en publia en 1879 une démonstration, tenue pour juste pendant onze ans ; Percy Heawood y trouva une faille en 1890, et en sauva la preuve que cinq couleurs suffisent. La démonstration de Kenneth Appel et Wolfgang Haken ramène le problème à l'examen de près de deux mille configurations, confié à un ordinateur : c'est la difficulté que l'on contourne ici, aucune démonstration vérifiable entièrement à la main n'étant connue.</p>
-    <p>On peut en revanche démontrer en quelques lignes que <b>six couleurs suffisent</b>, en admettant un seul fait : dans toute carte plane, il existe une région qui a au plus cinq voisines (<i>admis ici</i> : c'est une conséquence de la formule d'Euler reliant les nombres de sommets, d'arêtes et de faces). Raisonnons par récurrence sur le nombre de régions, en termes de graphe. Un graphe d'au plus six sommets se colorie avec six couleurs. Sinon, retirons un sommet qui a au plus cinq voisins : le graphe restant provient encore d'une carte plane, et se colorie avec six couleurs par hypothèse de récurrence. Remettons le sommet : ses voisins portent au plus cinq couleurs, et il en reste une pour lui.</p>
+    <p>On peut en revanche démontrer en quelques lignes que <b>six couleurs suffisent</b>, en admettant un seul fait : dans toute carte plane, il existe une région qui a au plus cinq voisines (<i>admis ici</i> : c'est une conséquence de la formule d'Euler reliant les nombres de sommets, d'arêtes et de faces). Raisonnons par récurrence sur le nombre de régions, en termes de graphe. Un graphe d'au plus six sommets se colorie avec six couleurs. Sinon, prenons une région qui a au plus cinq voisines, et donnons son territoire à l'une d'elles : on obtient une carte plane qui a une région de moins, et qui se colorie avec six couleurs par hypothèse de récurrence. Deux régions voisines dans la carte de départ, autres que la région absorbée, le sont encore dans la nouvelle : ce coloriage convient donc aux régions restantes. Rendons son territoire à la région absorbée : ses voisins portent au plus cinq couleurs, et il en reste une pour lui.</p>
   </div>
 </section>
 ` + suite(
@@ -136,7 +136,7 @@ export function chromatique(V) { for (let m = 1; m <= 7; m++) if (colorier(V, V.
 export function monter(racine) {
   const q = s => racine.querySelector(s), u = 30;
   let M = null, V = [], col = [], hist = [], pinceau = 0, chi = 0, conseil = null, msg = '', vivant = true;
-  const pal = q('#co-palette'); pal.innerHTML = '<span>Pinceau :</span>' + TEINTES.slice(0, 6).map((t, i) => `<button type="button" data-c="${i}" style="background:${t}" aria-label="Couleur ${i + 1} : ${NOMS_TEINTES[i]}">${i + 1}</button>`).join('') + '<button type="button" class="gomme" data-c="-1">effacer</button>';
+  const pal = q('#co-palette'); pal.innerHTML = '<span>Pinceau :</span>' + TEINTES.slice(0, 6).map((t, i) => `<button type="button" data-c="${i}" style="background:${t};color:${ENCRES_TEINTES[i]}" aria-label="Couleur ${i + 1} : ${NOMS_TEINTES[i]}">${i + 1}</button>`).join('') + '<button type="button" class="gomme" data-c="-1">effacer</button>';
   const heurts = () => { const h = []; V.forEach((vs, a) => vs.forEach(b => { if (a < b && col[a] >= 0 && col[a] === col[b]) h.push([a, b]); })); return h; };
   function nouvelle() { const type = q('#co-type').value, nb = +q('#co-nb').value; q('#co-nb-l').hidden = type === 'roue';
     if (type === 'roue') M = carteRoue(); else if (type === 'rect') M = carteRectangles(12, 16, nb <= 8 ? 2 : nb <= 12 ? 3 : nb <= 18 ? 4 : 5); else M = carteHasard(10, 14, nb);
@@ -148,7 +148,7 @@ export function monter(racine) {
     let s = '';
     parReg.forEach((cs, r) => { const c = col[r], f = c >= 0 ? `fill="${TEINTES[c]}" stroke="${TEINTES[c]}"` : '';
       let mx = 0, my = 0; cs.forEach(x => { mx += x % C; my += Math.floor(x / C); }); mx /= cs.length; my /= cs.length; let best = cs[0], bd = 1e9; cs.forEach(x => { const d = (x % C - mx) ** 2 + (Math.floor(x / C) - my) ** 2; if (d < bd) { bd = d; best = x; } });
-      s += `<g class="reg${c < 0 ? ' vide' : ''}" data-r="${r}" tabindex="0" role="button" aria-label="Région ${r + 1}, ${c < 0 ? 'non coloriée' : NOMS_TEINTES[c]}, ${V[r].length} voisine${V[r].length > 1 ? 's' : ''}">${cs.map(x => `<rect x="${(x % C) * u}" y="${Math.floor(x / C) * u}" width="${u}" height="${u}" ${f}/>`).join('')}${c >= 0 ? `<text x="${(best % C + .5) * u}" y="${(Math.floor(best / C) + .5) * u}">${c + 1}</text>` : ''}${conseil && conseil[0] === r ? `<circle class="conseil" cx="${(best % C + .5) * u}" cy="${(Math.floor(best / C) + .5) * u}" r="11"/>` : ''}</g>`; });
+      s += `<g class="reg${c < 0 ? ' vide' : ''}" data-r="${r}" tabindex="0" role="button" aria-label="Région ${r + 1}, ${c < 0 ? 'non coloriée' : NOMS_TEINTES[c]}, ${V[r].length} voisine${V[r].length > 1 ? 's' : ''}">${cs.map(x => `<rect x="${(x % C) * u}" y="${Math.floor(x / C) * u}" width="${u}" height="${u}" ${f}/>`).join('')}${c >= 0 ? `<text x="${(best % C + .5) * u}" y="${(Math.floor(best / C) + .5) * u}" style="fill:${ENCRES_TEINTES[c]}">${c + 1}</text>` : ''}${conseil && conseil[0] === r ? `<circle class="conseil" cx="${(best % C + .5) * u}" cy="${(Math.floor(best / C) + .5) * u}" r="11"/>` : ''}</g>`; });
     let b = '', h1 = '';
     for (let i = 0; i < L; i++) for (let j = 0; j < C; j++) { const a = cases[i * C + j];
       for (const [di, dj] of [[0, 1], [1, 0]]) { const i2 = i + di, j2 = j + dj; if (i2 >= L || j2 >= C) continue; const bb = cases[i2 * C + j2]; if (a === bb) continue;

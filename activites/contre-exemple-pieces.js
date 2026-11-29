@@ -217,7 +217,7 @@ contre('carres-congrus', 'expertes', '', 'me-04', 'Carrés congrus', T`« Si $a^
   [T`$a = 7$, $b = 2$, $n = 5$`, T`$49 \equiv 4 \pmod 5$, et $7 \equiv 2 \pmod 5$.` + CV],
   [T`$a = 3$, $b = 2$, $n = 7$`, T`$9 \equiv 2$ et $4 \equiv 4 \pmod 7$ : les carrés ne sont pas congrus.` + HF] ],
   T`On peut élever une congruence au carré, pas en prendre la racine.`),
-contre('module-somme', 'expertes', '', 'me-02', 'Le module d\'une somme', T`« Pour tous nombres complexes $z$ et $z'$, $|z + z'| = |z| + |z'|$. »`, [
+contre('module-somme', 'expertes', '', 'me-05', 'Le module d\'une somme', T`« Pour tous nombres complexes $z$ et $z'$, $|z + z'| = |z| + |z'|$. »`, [
   [T`$z = 1$ et $z' = 2$`, T`$|3| = 3 = 1 + 2$ : l'égalité est vraie pour ces nombres.`],
   [T`$z = i$ et $z' = 3i$`, T`$|4i| = 4 = 1 + 3$ : l'égalité est vraie pour ces nombres.`],
   [T`$z = 1$ et $z' = i$`, T`$|1 + i| = \sqrt2$, alors que $|1| + |i| = 2$.`, B],
@@ -234,7 +234,7 @@ contre('chaine-eulerienne', 'expertes', '', 'me-06', 'Connexe donc eulérien', T
   [T`Une chaîne de trois sommets $A$ — $B$ — $C$`, T`La chaîne $A$, $B$, $C$ emprunte chaque arête une fois.` + CV],
   [T`Le graphe complet à quatre sommets, où chaque sommet est relié aux trois autres`, T`Il est connexe, mais ses quatre sommets sont de degré 3 : il y a plus de deux sommets de degré impair, donc pas de chaîne eulérienne.`, B],
   [T`Un carré $ABCD$ avec sa diagonale $[AC]$`, T`Deux sommets seulement, $A$ et $C$, sont de degré impair : il existe une chaîne eulérienne de $A$ à $C$.` + CV] ],
-  T`Théorème d'Euler, admis ici (il complète le chapitre sur les graphes) : un graphe connexe admet une chaîne eulérienne si et seulement s'il a zéro ou deux sommets de degré impair.`),
+  T`Pour aller plus loin : le théorème d'Euler ne figure pas parmi les contenus du programme de Maths expertes ; il est admis ici. Un graphe connexe admet une chaîne eulérienne si et seulement s'il a zéro ou deux sommets de degré impair.`),
 contre('carre-reel', 'expertes', '', 'me-02', 'Carré réel donc nombre réel', T`« Si le carré d'un nombre complexe $z$ est réel, alors $z$ est réel. »`, [
   [T`$z = 2$`, T`$z^2 = 4$ est réel et $z$ aussi.` + CV],
   [T`$z = i$`, T`$z^2 = -1$ est réel, alors que $i$ ne l'est pas.`, B],
@@ -303,7 +303,7 @@ contre('injectif-surjectif', 'sup', L, 'ma-15', 'Injectif donc surjectif', T`« 
   [T`$P \mapsto P'$ sur $\mathbb{R}[X]$`, T`La dérivation n'est pas injective : elle annule les constantes.` + HF],
   [T`$(x, y) \mapsto (y, x)$ sur $\mathbb{R}^2$`, T`Cet endomorphisme est injectif et surjectif.` + CV],
   [T`$(x, y) \mapsto (x, 0)$ sur $\mathbb{R}^2$`, T`Cet endomorphisme n'est pas injectif : il annule $(0, 1)$.` + HF] ],
-  T`L'énoncé est vrai en dimension finie, par le théorème du rang. En dimension infinie, il est faux.`),
+  T`L'énoncé est vrai en dimension finie, par le théorème du rang. En dimension infinie, il peut être faux, comme le montre la multiplication par $X$ sur $\mathbb{R}[X]$.`),
 contre('det-somme', 'sup', L, 'ma-17', 'Déterminant d\'une somme', T`« Pour toutes matrices $A$ et $B$ de $\mathcal{M}_2(\mathbb{R})$, $\det(A + B) = \det A + \det B$. »`, [
   [T`$A = I_2$ et $B = I_2$`, T`$\det(2I_2) = 4$, alors que $\det I_2 + \det I_2 = 2$.`, B],
   [T`$A = 0$ et $B = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$`, T`Les deux membres valent $\det B = -2$ : l'égalité est vraie ici.`],

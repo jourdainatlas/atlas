@@ -15,7 +15,8 @@ export const css = cssCommun + cssFigures + cssJeux + `
 .activites-act .hn button.tour:hover { background: var(--trame); }
 .activites-act .hn button.tour.prise { border-color: var(--activites-jeu); background: var(--surface); }
 .activites-act .hn button.tour.conseil { background: var(--hl); }
-.activites-act .hn .disque { position: relative; height: 18px; border-radius: 9px; background: var(--activites-jeu); opacity: calc(.45 + .55 * var(--t)); width: calc(18% + 80% * var(--t)); font: 600 11px/18px var(--f-mono); color: var(--surface); text-align: center; }
+.activites-act .hn .disque { position: relative; height: 18px; border-radius: 9px; background: color-mix(in srgb, var(--activites-jeu) calc(45% + 55% * var(--t)), var(--surface)); width: calc(18% + 80% * var(--t)); font: 600 11px/18px var(--f-mono); color: var(--surface); text-align: center; }
+.activites-act .hn .disque .n { display: inline-block; min-width: 15px; padding: 0 4px; border-radius: 7px; background: var(--surface); color: var(--encre); line-height: 14px; }
 .activites-act .hn button.tour.prise .disque:last-child { transform: translateY(-12px); outline: 2px solid var(--encre); }
 `;
 
@@ -106,7 +107,7 @@ export function monter(racine) {
       const ds = []; for (let k = n - 1; k >= 0; k--) if (pos[k] === i) ds.push(k);   // du bas vers le haut
       b.className = 'tour' + (i === 0 ? ' depart' : i === p - 1 ? ' arrivee' : '') + (i === prise ? ' prise' : '') + (conseil.includes(i) ? ' conseil' : '');
       b.dataset.role = i === 0 ? 'départ' : i === p - 1 ? 'arrivée' : '';
-      b.innerHTML = ds.map(k => `<span class="disque" style="--t:${n > 1 ? k / (n - 1) : 1}">${k + 1}</span>`).join('');
+      b.innerHTML = ds.map(k => `<span class="disque" style="--t:${n > 1 ? k / (n - 1) : 1}"><span class="n">${k + 1}</span></span>`).join('');
       b.setAttribute('aria-label', `Tour ${i + 1}${i === 0 ? ' (départ)' : i === p - 1 ? ' (arrivée)' : ''} : ${ds.length ? 'disques ' + ds.map(k => k + 1).join(', ') + ' (du bas vers le haut)' : 'vide'}`);
     });
     const D = table(), dep = D[code(new Array(n).fill(0))], reste = D[code(pos)], gagne = fini();
@@ -114,7 +115,7 @@ export function monter(racine) {
     ecrire(q('#hn-min'), `Minimum depuis le départ : ${entier(dep)}`);
     ecrire(q('#hn-reste'), gagne ? '' : `Au mieux, il reste ${entier(reste)} coup${reste > 1 ? 's' : ''}.`);
     const m = q('#hn-message'); m.className = 'jeu-message' + (gagne ? ' gagne' : msg ? ' bloque' : '');
-    ecrire(m, gagne ? (coups === dep ? `Réussi en ${entier(coups)} coups : c'est le minimum.` : `Réussi en ${entier(coups)} coups ; le minimum est ${entier(dep)}.`)
+    ecrire(m, gagne ? (coups === dep ? `Réussi en ${entier(coups)} coup${coups > 1 ? 's' : ''} : c'est le minimum.` : `Réussi en ${entier(coups)} coups ; le minimum est ${entier(dep)}.`)
       : msg || (prise >= 0 ? `Disque ${sommets(pos)[prise] + 1} saisi : choisissez la tour où le poser.` : `But : amener tous les disques sur la tour d'arrivée, la tour ${p}, en vert. Choisissez la tour dont vous voulez déplacer le disque du dessus.`));
     q('#hn-conseil').disabled = gagne; q('#hn-auto').disabled = gagne && !minuterie;
     ecrire(q('#hn-auto'), minuterie ? 'Arrêter' : 'Montrer une solution');

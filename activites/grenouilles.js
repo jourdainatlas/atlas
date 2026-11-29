@@ -37,7 +37,7 @@ export const html = `
   <div class="col">
     <h4><span class="n">1</span>La règle</h4>
     <p>Une grenouille peut <b>avancer</b> d'un nénuphar s'il est libre, ou <b>sauter</b> par-dessus une seule grenouille de l'autre couleur pour atterrir sur le nénuphar libre juste derrière. Elle ne recule jamais, et ne saute pas par-dessus une grenouille de sa couleur. Cliquez sur une grenouille : si elle peut bouger, elle n'a qu'une façon de le faire.</p>
-    <p>On se bloque vite, et il faut alors annuler des coups. La page ne prévient pas quand une position est devenue sans issue : elle ne le dit que lorsque plus aucune grenouille ne peut bouger. Le bouton « Un coup » joue un bon coup s'il en existe un.</p>
+    <p>On se bloque vite, et il faut alors annuler des coups. La page ne prévient pas quand une position est devenue sans issue : elle ne le dit que lorsque plus aucune grenouille ne peut bouger. Le bouton « Un coup » désigne une grenouille qui peut jouer sans fermer la porte, s'il en existe une.</p>
   </div>
 </section>
 
@@ -55,7 +55,7 @@ export const html = `
   <div class="col">
     <h4><span class="n">3</span>Très peu de façons de réussir</h4>
     <p id="gr-compte" aria-live="polite"></p>
-    <p>Le fil conducteur d'une solution : éviter que deux grenouilles de la même couleur se retrouvent collées l'une derrière l'autre face à une grenouille adverse, car plus personne ne peut alors sauter à cet endroit. Dès qu'il y a au moins deux grenouilles de chaque couleur, il existe exactement deux solutions : l'une commence par une bleue, l'autre par une orange.</p>
+    <p>Le fil conducteur d'une solution : éviter que deux grenouilles d'une couleur se retrouvent collées face à deux grenouilles de l'autre couleur, elles aussi collées, car aucune de ces quatre ne pourrait plus bouger ; ce n'est pas la seule façon de se bloquer. Dès qu'il y a au moins deux grenouilles de chaque couleur, il existe exactement deux solutions : l'une commence par une bleue, l'autre par une orange.</p>
   </div>
 </section>
 ` + suite(
@@ -90,7 +90,7 @@ export function monter(racine) {
     q('#gr-annuler').disabled = !hist.length; q('#gr-conseil').disabled = gagne;
     const mg = q('#gr-message'); mg.className = 'jeu-message' + (gagne ? ' gagne' : !S.length ? ' bloque' : '');
     ecrire(mg, gagne ? `Réussi, en ${hist.length} coups, dont ${sauts} sauts : exactement le nombre annoncé, comme pour toute solution.` : !S.length ? 'Impasse : plus aucune grenouille ne peut bouger. Annulez des coups, ou recommencez.' : msg || (hist.length ? 'Continuez.' : 'Cliquez sur une grenouille pour la faire avancer ou sauter.'));
-    ecrire(q('#gr-compte'), `Pour ${n} bleue${n > 1 ? 's' : ''} et ${m} orange, on peut atteindre ${entier(T.etats)} positions depuis le départ ; ${entier(T.impasses)} sont des impasses, et il existe exactement ${T.solutions} suite${T.solutions > 1 ? 's' : ''} de coups qui réussi${T.solutions > 1 ? 'ssent' : 't'}.` + (n > 1 && m > 1 ? ' Ce décompte a été fait pour toutes les tailles proposées : dès que chaque couleur compte au moins deux grenouilles, il y a deux solutions, et deux seulement.' : n + m > 2 ? ' Avec une seule grenouille d\'un côté, le jeu est plus souple : elle peut attendre son tour de plusieurs façons.' : ''));
+    ecrire(q('#gr-compte'), `Pour ${n} bleue${n > 1 ? 's' : ''} et ${m} orange, on peut atteindre ${entier(T.etats)} positions depuis le départ ; ${T.impasses === 0 ? 'aucune n\'est une impasse' : T.impasses === 1 ? 'une seule est une impasse' : entier(T.impasses) + ' sont des impasses'}, et il existe exactement ${T.solutions} suite${T.solutions > 1 ? 's' : ''} de coups qui réussi${T.solutions > 1 ? 'ssent' : 't'}.` + (n > 1 && m > 1 ? ' Ce décompte a été fait pour toutes les tailles proposées : dès que chaque couleur compte au moins deux grenouilles, il y a deux solutions, et deux seulement.' : n + m > 2 ? ' Avec une seule grenouille d\'un côté, le jeu est plus souple : elle peut attendre son tour de plusieurs façons.' : ''));
   }
   function coup(i) { const t = jouer(pos, i); if (!t) { msg = 'Cette grenouille ne peut pas bouger : il lui faut un nénuphar libre devant elle, ou juste derrière une grenouille de l\'autre couleur.'; conseil = -1; rendre(); return; }
     hist.push([pos, sauts]); if (Math.abs(pos.indexOf('_') - i) === 2) sauts++; pos = t; msg = ''; conseil = -1; rendre(); }

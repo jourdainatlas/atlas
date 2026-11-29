@@ -48,7 +48,8 @@ export const html = `
 <section>
   <div class="col">
     <h4><span class="n">3</span>Une probabilité qui ne bouge presque plus</h4>
-    <p>La probabilité que personne ne retrouve son chapeau est ${K('D_n/n!')}. La parenthèse de la formule est la somme qui définit ${K('\\mathrm e^{-1}')}, arrêtée au rang ${K('n')} : la probabilité tend donc vers ${K('1/\\mathrm e \\approx 0{,}3679')}, et très vite, l'écart étant inférieur à ${K('1/(n+1)!')}. Dès six personnes, elle vaut 0,368 à un millième près, et il en irait de même pour un million de personnes.</p>
+    <p class="plus-loin"><b>Pour aller plus loin.</b> Deux faits employés ci-dessous dépassent le programme de Terminale et sont <i>admis ici</i> : la somme des ${K('\\dfrac{(-1)^k}{k!}')}, pour ${K('k')} de 0 à ${K('n')}, tend vers ${K('\\mathrm e^{-1}')} quand ${K('n')} tend vers l'infini (série exponentielle, Maths Sup) ; et, pour une somme alternée dont les termes décroissent vers 0 en valeur absolue, l'écart à la limite est, en valeur absolue, au plus égal au premier terme omis, ici ${K('\\dfrac{1}{(n+1)!}')}.</p>
+    <p>La probabilité que personne ne retrouve son chapeau est ${K('D_n/n!')}. La parenthèse de la formule est une somme partielle de la série dont la somme est ${K('\\mathrm e^{-1}')}, arrêtée au rang ${K('n')} : la probabilité tend donc vers ${K('1/\\mathrm e \\approx 0{,}3679')}, et très vite, l'écart étant inférieur à ${K('1/(n+1)!')}. Dès six personnes, elle vaut 0,368 à un millième près, et il en irait de même pour un million de personnes.</p>
     <p>Autre constante remarquable : le nombre moyen de personnes qui retrouvent leur chapeau vaut exactement 1, quel que soit ${K('n')}. Chaque personne a en effet une chance sur ${K('n')} de retrouver le sien, et il y a ${K('n')} personnes.</p>
   </div>
 </section>

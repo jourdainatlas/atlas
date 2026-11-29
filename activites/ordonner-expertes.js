@@ -49,7 +49,7 @@ demo('euclide-algorithme', 'expertes', '', 'me-07', 'Principe de l\'algorithme d
   [T`Si un entier $d$ divise $a$ et $b$, alors il divise $a - bq$, c'est-à-dire $r$ : il divise $b$ et $r$.`, 'a', T`le premier sens : un diviseur commun à $a$ et $b$ divise $r$`],
   [T`Si un entier $d$ divise $b$ et $r$, alors il divise $bq + r$, c'est-à-dire $a$ : il divise $a$ et $b$.`, 'a', T`le second sens : un diviseur commun à $b$ et $r$ divise $a$`],
   [T`Les couples $(a, b)$ et $(b, r)$ ont donc les mêmes diviseurs communs, et en particulier le même plus grand diviseur commun.`, 'bc'] ], [
-  [T`Le reste $r$ divise $a$ et $b$ : c'est donc leur PGCD.`, T`Le reste n'est pas un diviseur en général : dans la division de 8 par 3, le reste est 2, qui ne divise ni 8 ni 3, dont le PGCD est 1.`],
+  [T`Le reste $r$ divise $a$ et $b$ : c'est donc leur PGCD.`, T`Le reste n'est pas un diviseur en général : dans la division de 11 par 4, le reste est 3, qui ne divise ni 11 ni 4, dont le PGCD est 1.`],
   [T`Si un entier $d$ divise $a$, alors il divise $b$ et $r$.`, T`Il faut que $d$ divise à la fois $a$ <em>et</em> $b$ pour diviser $r = a - bq$. Un diviseur de $a$ seul ne divise pas $b$ en général : 4 divise 8, mais pas 3.`] ]),
 demo('fermat', 'expertes', '', 'me-04', 'Petit théorème de Fermat', T`Soit $p$ un nombre premier et $a$ un entier non divisible par $p$. Alors $a^{p-1} \equiv 1 \pmod p$.`, [
   [T`Considérons les $p - 1$ entiers $a, 2a, 3a, \dots, (p-1)a$.`, '', T`la liste $a, 2a, \dots, (p-1)a$`],
@@ -59,7 +59,7 @@ demo('fermat', 'expertes', '', 'me-04', 'Petit théorème de Fermat', T`Soit $p$
   [T`Donc $p$ divise $\bigl(a^{p-1} - 1\bigr)(p-1)!$. Or $p$, premier, ne divise aucun des facteurs de $(p-1)!$, donc il est premier avec $(p-1)!$ : d'après le théorème de Gauss, $p$ divise $a^{p-1} - 1$.`, 'd'] ], [
   [T`On peut toujours simplifier une congruence : en divisant par $(p-1)!$, on obtient $a^{p-1} \equiv 1 \pmod p$.`, T`On ne simplifie une congruence modulo $p$ que par un entier premier avec $p$ : $2 \times 3 \equiv 2 \times 0 \pmod 6$, et pourtant $3 \not\equiv 0$. Il faut justifier que $(p-1)!$ est premier avec $p$, ce qui utilise le fait que $p$ est premier.`],
   [T`Les restes modulo $p$ des entiers $a, 2a, \dots, (p-1)a$ sont tous égaux à 1.`, T`Ils sont au contraire tous différents : c'est ce qui permet de dire qu'ils forment la liste complète $1, 2, \dots, p - 1$. Pour $p = 5$ et $a = 2$, les restes de 2, 4, 6, 8 sont 2, 4, 1, 3.`] ]),
-demo('module-produit', 'expertes', '', 'me-02', 'Module d\'un produit', T`Pour tous nombres complexes $z$ et $z'$ : $|zz'| = |z|\,|z'|$.`, [
+demo('module-produit', 'expertes', '', 'me-05', 'Module d\'un produit', T`Pour tous nombres complexes $z$ et $z'$ : $|zz'| = |z|\,|z'|$.`, [
   [T`Par définition du module, $|zz'|^2 = zz' \times \overline{zz'}$.`, '', T`l'écriture de $|zz'|^2$ avec le conjugué`],
   [T`Le conjugué d'un produit est le produit des conjugués : $\overline{zz'} = \overline z\,\overline{z'}$.`, '', T`le conjugué du produit`],
   [T`Donc $|zz'|^2 = (z\overline z)(z'\overline{z'}) = |z|^2\,|z'|^2 = \bigl(|z|\,|z'|\bigr)^2$.`, 'ab', T`l'égalité des carrés $|zz'|^2 = (|z||z'|)^2$`],
@@ -73,7 +73,7 @@ demo('racines-unite', 'expertes', '', 'me-05', 'Racines n-ièmes de l\'unité', 
   [T`Les entiers $k$ et $k + n$ donnent le même nombre, puisque $e^{2i\pi} = 1$ ; et pour $k$ de 0 à $n - 1$, les arguments $\dfrac{2k\pi}{n}$ sont distincts et compris dans $[0, 2\pi[$. Il y a donc exactement $n$ solutions.`, 'c'] ], [
   [T`La condition $r^n = 1$ donne $r = 1$ ou $r = -1$.`, T`Un module est un réel strictement positif : $r = -1$ est exclu. C'est l'argument, et non le module, qui porte les différentes solutions.`],
   [T`La condition $n\theta = 0$ donne $\theta = 0$ : la seule solution est $z = 1$.`, T`Un argument n'est défini qu'à $2\pi$ près : l'égalité des arguments s'écrit $n\theta = 2k\pi$, avec $k$ entier, et non $n\theta = 0$. Oublier ce « $2k\pi$ », c'est perdre $n - 1$ solutions.`] ]),
-demo('moivre', 'expertes', '', 'me-02', 'Formule de Moivre', T`Pour tout réel $\theta$ et tout entier $n \geqslant 0$ : $(\cos\theta + i\sin\theta)^n = \cos(n\theta) + i\sin(n\theta)$.`, [
+demo('moivre', 'expertes', '', 'me-05', 'Formule de Moivre', T`Pour tout réel $\theta$ et tout entier $n \geqslant 0$ : $(\cos\theta + i\sin\theta)^n = \cos(n\theta) + i\sin(n\theta)$.`, [
   [T`Soit $\theta$ un réel. Pour tout entier $n \geqslant 0$, notons $P(n)$ l'égalité $(\cos\theta + i\sin\theta)^n = \cos(n\theta) + i\sin(n\theta)$.`, '', T`la propriété $P(n)$`],
   [T`Initialisation : les deux membres valent 1 pour $n = 0$. Donc $P(0)$ est vraie.`, 'a', T`l'initialisation`],
   [T`Hérédité : soit $n \geqslant 0$ un entier tel que $P(n)$ soit vraie.`, 'a', T`le choix d'un entier $n$ tel que $P(n)$ soit vraie`],
@@ -81,7 +81,7 @@ demo('moivre', 'expertes', '', 'me-02', 'Formule de Moivre', T`Pour tout réel $
   [T`En développant, la partie réelle est $\cos(n\theta)\cos\theta - \sin(n\theta)\sin\theta = \cos\bigl((n+1)\theta\bigr)$ et la partie imaginaire est $\sin(n\theta)\cos\theta + \cos(n\theta)\sin\theta = \sin\bigl((n+1)\theta\bigr)$ : $P(n+1)$ est vraie.`, 'd', T`l'hérédité`],
   [T`Par le principe de récurrence, $P(n)$ est vraie pour tout entier $n \geqslant 0$.`, 'be'] ], [
   [T`Alors $(\cos\theta + i\sin\theta)^{n+1} = \cos^{n+1}\theta + i\sin^{n+1}\theta$.`, T`On n'élève pas une somme à une puissance en élevant chaque terme : déjà $(a + b)^2 \neq a^2 + b^2$. C'est l'angle qui est multiplié par $n$, pas le cosinus et le sinus qui sont élevés à la puissance $n$.`],
-  [T`Hérédité : supposons que $P(n)$ soit vraie pour tout entier $n \geqslant 0$.`, T`Cette phrase suppose ce qu'il faut démontrer. Dans l'hérédité, on fixe <em>un</em> entier $n$ pour lequel $P(n)$ est vraie.`] ]),
+  [T`Hérédité : supposons que $P(n)$ soit vraie pour tout entier $n \geqslant 0$.`, T`Cette phrase suppose ce qu'il faut démontrer. Dans l'hérédité, on fixe <em>un</em> entier $n$ pour lequel $P(n)$ est vraie.`] ], 'b|cde'),
 demo('racine-conjuguee', 'expertes', '', 'me-02', 'Racines conjuguées', T`Soit $P$ un polynôme à coefficients réels. Si un nombre complexe $z$ est racine de $P$, alors $\overline z$ est aussi racine de $P$.`, [
   [T`Écrivons $P(z) = a_n z^n + \dots + a_1 z + a_0$, où les $a_k$ sont réels, et supposons $P(z) = 0$.`, '', T`l'écriture de $P(z)$ et l'hypothèse $P(z) = 0$`],
   [T`En conjuguant les deux membres : $\overline{a_n z^n + \dots + a_1 z + a_0} = \overline 0 = 0$.`, 'a', T`la conjugaison de l'égalité $P(z) = 0$`],
@@ -136,7 +136,7 @@ demo('au-plus-n', 'expertes', '', 'me-02', 'Au plus n solutions', T`Une équatio
   [T`D'après $H(n)$, l'équation $Q(z) = 0$ a au plus $n$ solutions : l'équation $P(z) = 0$ en a au plus $n + 1$, et $H(n+1)$ est vraie.`, 'd', T`l'hérédité`],
   [T`Par le principe de récurrence, $H(n)$ est vraie pour tout entier $n \geqslant 1$.`, 'be'] ], [
   [T`Soit $a$ une solution : $P(z) = (z - a)Q(z)$, avec $Q$ de degré $n + 1$.`, T`Le degré d'un produit est la somme des degrés : $Q$ est de degré $n$. C'est cette baisse d'une unité qui permet d'appliquer l'hypothèse de récurrence.`],
-  [T`Hérédité : supposons que $H(n)$ soit vraie pour tout entier $n \geqslant 1$.`, T`Cette phrase suppose ce qu'il faut démontrer. Dans l'hérédité, on fixe <em>un</em> entier $n$ pour lequel $H(n)$ est vraie.`] ]),
+  [T`Hérédité : supposons que $H(n)$ soit vraie pour tout entier $n \geqslant 1$.`, T`Cette phrase suppose ce qu'il faut démontrer. Dans l'hérédité, on fixe <em>un</em> entier $n$ pour lequel $H(n)$ est vraie.`] ], 'b|cde'),
 demo('binome-recurrence', 'expertes', '', 'me-02', 'Formule du binôme dans ℂ', T`Pour tous nombres complexes $a$ et $b$ et tout entier $n \geqslant 0$ : $(a + b)^n = \displaystyle\sum_{k=0}^{n} \binom nk a^k b^{n-k}$.`, [
   [T`Pour tout entier $n \geqslant 0$, notons $P(n)$ l'égalité $(a + b)^n = \displaystyle\sum_{k=0}^{n} \binom nk a^k b^{n-k}$.`, '', T`la propriété $P(n)$`],
   [T`Initialisation : pour $n = 0$, les deux membres valent 1. Donc $P(0)$ est vraie.`, 'a', T`l'initialisation`],
@@ -146,7 +146,7 @@ demo('binome-recurrence', 'expertes', '', 'me-02', 'Formule du binôme dans ℂ'
   [T`Donc $(a + b)^{n+1} = \displaystyle\sum_{k=0}^{n+1} \binom{n+1}{k} a^k b^{n+1-k}$ : $P(n+1)$ est vraie.`, 'e', T`l'hérédité`],
   [T`Par le principe de récurrence, $P(n)$ est vraie pour tout entier $n \geqslant 0$.`, 'bf'] ], [
   [T`Alors $(a + b)^{n+1} = a^{n+1} + b^{n+1}$.`, T`On n'élève pas une somme à une puissance terme à terme : $(a + b)^2 = a^2 + 2ab + b^2$. Les termes mixtes sont justement ceux que comptent les coefficients binomiaux.`],
-  [T`D'après la relation de Pascal, $\displaystyle\binom{n}{k-1} + \binom nk = \binom{n+1}{k+1}$.`, T`La relation de Pascal donne $\displaystyle\binom{n+1}{k}$ : le grand indice augmente d'une unité, le petit reste $k$. Pour $n = 3$ et $k = 1$ : $\displaystyle\binom30 + \binom31 = 1 + 3 = 4 = \binom41$, alors que $\displaystyle\binom42 = 6$.`] ]),
+  [T`D'après la relation de Pascal, $\displaystyle\binom{n}{k-1} + \binom nk = \binom{n+1}{k+1}$.`, T`La relation de Pascal donne $\displaystyle\binom{n+1}{k}$ : le grand indice augmente d'une unité, le petit reste $k$. Pour $n = 3$ et $k = 1$ : $\displaystyle\binom30 + \binom31 = 1 + 3 = 4 = \binom41$, alors que $\displaystyle\binom42 = 6$.`] ], 'b|cdef'),
 demo('addition-cosinus', 'expertes', '', 'me-05', 'Formule d\'addition du cosinus', T`Pour tous réels $a$ et $b$ : $\cos(a - b) = \cos a\cos b + \sin a\sin b$, puis $\cos(a + b) = \cos a\cos b - \sin a\sin b$.`, [
   [T`Dans un repère orthonormé, soit $\vec u(\cos a ; \sin a)$ et $\vec v(\cos b ; \sin b)$ : ce sont deux vecteurs de norme 1, qui font les angles $a$ et $b$ avec le premier vecteur du repère.`, '', T`les vecteurs $\vec u$ et $\vec v$`],
   [T`Avec les coordonnées : $\vec u \cdot \vec v = \cos a\cos b + \sin a\sin b$.`, 'a', T`le produit scalaire calculé avec les coordonnées`],
@@ -171,7 +171,7 @@ demo('chemins', 'expertes', '', 'me-06', 'Nombre de chemins et puissances de la 
   [T`En additionnant sur tous les sommets $k$, le nombre de chemins de longueur $n + 1$ de $i$ à $j$ est $\displaystyle\sum_{k=1}^{p} (A^n)_{ik}\,a_{kj}$ : c'est le coefficient $(i, j)$ du produit $A^n \times A = A^{n+1}$. Donc $P(n+1)$ est vraie.`, 'd', T`l'hérédité`],
   [T`Par le principe de récurrence, $P(n)$ est vraie pour tout entier $n \geqslant 1$.`, 'be'] ], [
   [T`Pour un sommet $k$ fixé, il y a $(A^n)_{ik} + a_{kj}$ chemins de cette sorte.`, T`Chaque chemin de $i$ à $k$ peut être prolongé par chaque arête de $k$ à $j$ : les possibilités se multiplient. S'il n'y a aucune arête de $k$ à $j$, il n'y a aucun chemin de cette sorte, ce que la somme ne donnerait pas.`],
-  [T`Le coefficient $(i, j)$ de $A^n$ est $(a_{ij})^n$.`, T`On n'élève pas une matrice à une puissance en élevant chacun de ses coefficients : le produit matriciel mêle lignes et colonnes. C'est ce mélange qui fait passer par les sommets intermédiaires.`] ]),
+  [T`Le coefficient $(i, j)$ de $A^n$ est $(a_{ij})^n$.`, T`On n'élève pas une matrice à une puissance en élevant chacun de ses coefficients : le produit matriciel mêle lignes et colonnes. C'est ce mélange qui fait passer par les sommets intermédiaires.`] ], 'b|cde'),
 demo('markov-transition', 'expertes', '', 'me-09', 'Chaîne de Markov : distribution après n transitions', T`Soit une chaîne de Markov à $p$ états, de matrice de transition $P = (p_{ij})$, où $p_{ij}$ est la probabilité de passer de l'état $i$ à l'état $j$, et $\pi_n$ la matrice ligne des probabilités des états après $n$ transitions. Alors $\pi_{n+1} = \pi_n P$, et $\pi_n = \pi_0 P^n$.`, [
   [T`Notons $X_n$ l'état après $n$ transitions. Les événements $(X_n = 1), \dots, (X_n = p)$ forment un système complet.`, '', T`le système complet des événements $(X_n = i)$`],
   [T`D'après la formule des probabilités totales, $P(X_{n+1} = j) = \displaystyle\sum_{i=1}^{p} P(X_n = i) \times P_{(X_n = i)}(X_{n+1} = j)$.`, 'a', T`la formule des probabilités totales pour $P(X_{n+1} = j)$`],
@@ -180,7 +180,7 @@ demo('markov-transition', 'expertes', '', 'me-09', 'Chaîne de Markov : distribu
   [T`Par une récurrence immédiate, $\pi_n = \pi_0 P^n$ pour tout entier $n \geqslant 0$.`, 'd'] ], [
   [T`C'est le coefficient d'indice $j$ du produit $P\pi_n$ : donc $\pi_{n+1} = P\pi_n$.`, T`Le produit d'une matrice carrée par une matrice ligne placée à sa droite n'est pas défini dès que $p \geqslant 2$. Avec la convention des lignes, la distribution se place à gauche : $\pi_{n+1} = \pi_n P$.`],
   [T`D'après la formule des probabilités totales, $P(X_{n+1} = j) = \displaystyle\sum_{i=1}^{p} p_{ij}$.`, T`Chaque probabilité de transition doit être pondérée par la probabilité $P(X_n = i)$ d'être dans l'état de départ. La somme des $p_{ij}$ sur $i$ peut d'ailleurs dépasser 1.`] ]),
-demo('triangulaire-complexe', 'expertes', '', 'me-02', 'Inégalité triangulaire', T`Pour tous nombres complexes $z$ et $z'$ : $|z + z'| \leqslant |z| + |z'|$.`, [
+demo('triangulaire-complexe', 'expertes', '', 'me-05', 'Inégalité triangulaire', T`Pour tous nombres complexes $z$ et $z'$ : $|z + z'| \leqslant |z| + |z'|$.`, [
   [T`On a $|z + z'|^2 = (z + z')(\overline z + \overline{z'}) = |z|^2 + z\overline{z'} + \overline z z' + |z'|^2$.`, '', T`le développement de $|z + z'|^2$`],
   [T`Or $\overline z z'$ est le conjugué de $z\overline{z'}$ : leur somme vaut $2\,\mathrm{Re}(z\overline{z'})$.`, 'a', T`l'égalité $z\overline{z'} + \overline z z' = 2\,\mathrm{Re}(z\overline{z'})$`],
   [T`Pour tout complexe $w$, $\mathrm{Re}(w) \leqslant |w|$ ; et $|z\overline{z'}| = |z|\,|z'|$. Donc $|z + z'|^2 \leqslant |z|^2 + 2|z|\,|z'| + |z'|^2 = \bigl(|z| + |z'|\bigr)^2$.`, 'b', T`l'inégalité $|z + z'|^2 \leqslant (|z| + |z'|)^2$`],

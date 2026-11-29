@@ -92,7 +92,7 @@ export function monter(racine) {
     ecrire(q('#dc-tab').tBodies[0], lignes, true);
     const d = dec(E.n);
     ecrire(q('#dc-verdict'), F.continu
-      ? `Après ${E.n} étape${E.n > 1 ? 's' : ''}, une solution est comprise entre ${fr(a, d)} et ${fr(b, d)} : elle est connue à ${(b - a).toExponential(1).replace('.', ',').replace('e-', ' × 10⁻').replace(/⁻(\d+)$/, (_, k) => '⁻' + [...k].map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('')).replace('e+0', '')} près.`
+      ? `Après ${E.n} étape${E.n > 1 ? 's' : ''}, une solution est comprise entre ${fr(Math.floor(a * 10 ** d) / 10 ** d, d)} et ${fr(Math.ceil(b * 10 ** d) / 10 ** d, d)} : elle est connue à ${(b - a).toExponential(1).replace('.', ',').replace('e-', ' × 10⁻').replace(/⁻(\d+)$/, (_, k) => '⁻' + [...k].map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('')).replace('e+0', '')} près.`
       : `Après ${E.n} étape${E.n > 1 ? 's' : ''}, l'intervalle est [${fr(a, d)} ; ${fr(b, d)}] : il se resserre autour de 1,3, où la fonction n'est pas définie. Il n'y a aucune solution ; la méthode n'a rien remarqué, parce que la fonction n'est pas continue sur [1 ; 2].`);
   }
   const S = scene(racine, rendre);

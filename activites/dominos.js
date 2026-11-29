@@ -59,13 +59,13 @@ export const html = `
 <section>
   <div class="col">
     <h4><span class="n">3</span>Et quand les couleurs s'équilibrent ?</h4>
-    <p>La condition est nécessaire ; elle n'est pas suffisante en général, car un plateau peut avoir autant de cases de chaque couleur et une case isolée dans un coin. Mais pour un échiquier auquel on retire une case claire et une case foncée, où qu'elles soient, le pavage existe toujours : c'est le théorème de Gomory. L'idée est de tracer un circuit fermé qui passe par toutes les cases ; les deux cases retirées le coupent en deux tronçons, chacun de longueur paire, que l'on recouvre de dominos mis bout à bout. Ce résultat est <b>admis ici</b> : la page se contente de le constater, en cherchant un pavage pour le plateau affiché.</p>
+    <p>La condition est nécessaire ; elle n'est pas suffisante en général, car un plateau peut avoir autant de cases de chaque couleur et une case isolée dans un coin. Mais pour un échiquier, et plus généralement pour un rectangle d'au moins deux lignes et deux colonnes dont le nombre de cases est pair, auquel on retire une case claire et une case foncée, où qu'elles soient, le pavage existe toujours : c'est le théorème de Gomory. Sur un plateau dont les deux dimensions sont impaires, il reste un nombre impair de cases, et aucun pavage n'existe. L'idée est de tracer un circuit fermé qui passe par toutes les cases ; les deux cases retirées le coupent en deux tronçons, chacun de longueur paire, que l'on recouvre de dominos mis bout à bout. Ce résultat est <b>admis ici</b> : la page se contente de le constater, en cherchant un pavage pour le plateau affiché.</p>
     <p id="do-compte" aria-live="polite"></p>
   </div>
 </section>
 ` + suite(
   "Croire que l'on a « presque réussi » et qu'il suffirait de mieux s'y prendre. Sur l'échiquier privé de deux coins opposés, on arrive facilement à poser 30 dominos, et il reste alors deux cases, toujours de la même couleur, jamais voisines. Aucune habileté n'y changera rien : l'impossibilité ne vient pas de la façon de poser, mais du décompte des couleurs. L'erreur inverse existe aussi : un décompte équilibré ne garantit pas, à lui seul, qu'un pavage existe.",
-  "L'argument met en bijection les cases claires et les cases foncées d'un plateau pavé : dans l'édifice, <a href=\"#rel.r-injections\">Injections, surjections, bijections</a>. Le chapitre de Terminale <a href=\"#cours/t-07\">Dénombrement</a> emploie le même principe : deux ensembles en bijection ont le même nombre d'éléments.",
+  "L'argument met en bijection les cases claires et les cases foncées d'un plateau pavé : dans l'édifice, <a href=\"#rel.r-injections\">Injections, surjections, bijections</a>.",
   "Pour répondre à « Est-ce possible ? » et pour conseiller un domino, la page cherche un couplage parfait entre cases libres claires et foncées voisines (algorithme des chemins augmentants) : la réponse est exacte, non estimée. Le nombre de pavages du plateau entier est calculé colonne par colonne ; pour 8 sur 8 on retrouve 12 988 816 = 3 604², valeur établie en 1961 par Kasteleyn et, indépendamment, par Temperley et Fisher. Le problème de l'échiquier écorné est attribué à Max Black (1946) et a été popularisé par Martin Gardner. Rien n'est enregistré ni envoyé.");
 
 export function monter(racine) {
@@ -85,9 +85,11 @@ export function monter(racine) {
       for (const [m, v] of cur) { if (m & 1) add(m >> 1, v); else { add((m >> 1) | (1 << (L - 1)), v); if (r < L - 1 && !(m & 2)) add((m >> 1) | 1, v); } } cur = nx; }
     return cur.get(0) || 0; }
   function plateau() { ote = new Set(); const mode = q('#do-mode').value;
-    if (mode === 'coins') { ote.add(0); ote.add(N - 1); if (coul(0) !== coul(N - 1)) { ote.delete(N - 1); ote.add(N - K); } }
+    let note = '';
+    // Deux coins opposés : de même couleur si L + K est pair (pavage impossible), de couleurs différentes sinon (le plateau se pave).
+    if (mode === 'coins') { ote.add(0); ote.add(N - 1); if (coul(0) !== coul(N - 1)) note = 'Sur ce plateau, où le nombre de lignes et celui de colonnes n\'ont pas la même parité, les deux coins opposés sont de couleurs différentes : l\'argument des couleurs n\'interdit rien, et ce plateau se pave. Prenez deux dimensions de même parité pour retrouver l\'échiquier écorné.'; }
     else if (mode !== 'entier' && N > 2) { let a, b, t = 0; do { a = Math.floor(Math.random() * N); b = Math.floor(Math.random() * N); t++; } while ((a === b || (mode === 'diff') !== (coul(a) !== coul(b))) && t < 5000); if (t < 5000) { ote.add(a); ote.add(b); } }
-    dom = []; choisie = -1; conseil = []; msg = ''; }
+    dom = []; choisie = -1; conseil = []; msg = note; }
   function rendre() {
     if (!vivant) return;
     const P = q('#do-plateau'); P.style.setProperty('--col', K);
@@ -117,7 +119,7 @@ export function monter(racine) {
   const libres = occ => { let n = 0, cl = 0; for (let i = 0; i < N; i++) if (!ote.has(i) && !occ.has(i)) { n++; if (!coul(i)) cl++; } return [n, cl]; };
   q('#do-conseil').addEventListener('click', () => { const occ = couvertes(), [n] = libres(occ), c = couplage(occ); choisie = -1;
     if (n && 2 * c.n === n) { conseil = c.paires[0]; msg = 'Les deux cases marquées d\'un point vert peuvent recevoir un domino sans fermer la porte.'; }
-    else { conseil = []; msg = n ? 'Vous avez demandé de l\'aide : depuis cette position, plus aucun pavage n\'est possible. Retirez des dominos, ou demandez si le plateau lui-même peut être pavé.' : ''; } rendre(); });
+    else { conseil = []; msg = !n ? '' : dom.length ? 'Vous avez demandé de l\'aide : depuis cette position, plus aucun pavage n\'est possible. Retirez des dominos, ou demandez si le plateau lui-même peut être pavé.' : 'Ce plateau n\'admet aucun pavage : aucun domino ne peut être conseillé.'; } rendre(); });
   q('#do-verdict').addEventListener('click', () => { const vide = new Map(), [n, cl] = libres(vide), fo = n - cl, c = couplage(vide); conseil = []; choisie = -1;
     msg = cl !== fo ? `Non. Ce plateau a ${cl} cases claires et ${fo} cases foncées ; or chaque domino couvre une case de chaque couleur. Aucun pavage n'existe, quelle que soit la façon de s'y prendre.`
       : 2 * c.n === n ? `Oui. Ce plateau a ${cl} cases claires et ${fo} cases foncées, et la page a trouvé un pavage : il existe donc. À vous de le construire.`

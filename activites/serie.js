@@ -76,18 +76,19 @@ const CLE = 'atlas-serie';
 const memoire = () => { try { const m = JSON.parse(localStorage.getItem(CLE) || 'null'); if (m && typeof m === 'object') return m; } catch (_) {} return {}; };
 const duree = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 export function monter(racine) {
-  const q = s => racine.querySelector(s), { window: fenetre, demonter } = bac(); let vivant = true, S = [], rang = -1, reponses = [], debut = 0, secondes = 0, horloge = 0, fini = false, duParcours = false;
+  const q = s => racine.querySelector(s), { window: fenetre, demonter } = bac(); let vivant = true, S = [], rang = -1, reponses = [], debut = 0, secondes = 0, horloge = 0, fini = false, duParcours = false, validee = false;
   const niv = () => q('#sr-niveau').value, fam = () => q('#sr-famille').value;
   function familles() { q('#sr-famille').innerHTML = '<option value="melange">Mélange</option>' + FAMILLES[niv()].map(([id, nom]) => `<option value="${id}">${nom}</option>`).join(''); }
   function arreter() { if (horloge) { clearInterval(horloge); horloge = 0; } }
   function record() { const r = memoire()[niv() + '/' + fam()]; return r ? `Votre meilleur résultat sur ce thème : ${r[0]} sur 10 en ${duree(r[1])}.` : ''; }
   function attente() { arreter(); S = []; rang = -1; fini = false; q('#sr-depart').textContent = 'Commencer'; rendre(); }
-  function demarrer() { arreter(); S = serie(niv(), fam()); rang = 0; reponses = []; fini = false; debut = Date.now(); secondes = 0; q('#sr-depart').textContent = 'Recommencer';
+  function demarrer() { arreter(); S = serie(niv(), fam()); rang = 0; reponses = []; fini = false; validee = false; debut = Date.now(); secondes = 0; q('#sr-depart').textContent = 'Recommencer';
     horloge = setInterval(() => { if (!vivant) return arreter(); secondes = Math.floor((Date.now() - debut) / 1000); const t = q('#sr-temps'); if (t) t.textContent = duree(secondes); }, 500); rendre(); }
   function repondre(i) { if (rang < 0 || fini || i < 0 || i > 3) return; reponses.push(i); rang++;
     if (rang >= S.length) { fini = true; secondes = Math.floor((Date.now() - debut) / 1000); arreter(); const bons = S.filter((x, k) => reponses[k] === x.bon).length, m = memoire(), c = niv() + '/' + fam(), r = m[c];
       if (!r || bons > r[0] || (bons === r[0] && secondes < r[1])) { m[c] = [bons, secondes]; try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (_) {} }
-      duParcours = valider('serie', niv()) && duParcours; }
+      // Étape du parcours (décision de l'auteur, 29 nov. 2026) : série lancée depuis le parcours (mélange de la classe), 7 réponses justes au moins.
+      validee = duParcours && fam() === 'melange' && bons >= 7 && valider('serie', niv()); }
     rendre(); }
   function rendre() { if (!vivant) return; const m = q('#sr-message'), B = q('#sr-bilan');
     q('#sr-rang').textContent = rang < 0 ? '' : fini ? 'Série terminée' : `Calcul ${rang + 1} sur ${S.length}`; q('#sr-temps').textContent = rang < 0 ? '' : duree(secondes);
@@ -95,7 +96,7 @@ export function monter(racine) {
     if (rang < 0) { ecrire(q('#sr-question'), 'Dix calculs vous attendent. Le chronomètre part quand vous cliquez sur « Commencer ».', true); ecrire(q('#sr-choix'), '', true); m.className = 'jeu-message'; ecrire(m, record(), true); B.hidden = true; return; }
     if (!fini) { const x = S[rang]; ecrire(q('#sr-question'), x.q, true); q('#sr-choix').classList.toggle('longues', x.choix.some(c => c.replace(/<[^>]+>|\\[a-z]+|[{}^_ ]/g, '').length + 2 * (c.match(/\\[a-z]+/g) || []).length > 7)); ecrire(q('#sr-choix'), x.choix.map((c, i) => `<button type="button" data-i="${i}"><kbd>${i + 1}</kbd><span>${c}</span></button>`).join(''), true); m.className = 'jeu-message'; ecrire(m, 'Cliquez sur la réponse, ou tapez son numéro.', true); B.hidden = true; return; }
     const bons = S.filter((x, k) => reponses[k] === x.bon).length; ecrire(q('#sr-question'), `<b>${bons} sur ${S.length}</b>, en ${duree(secondes)}.`, true); ecrire(q('#sr-choix'), '', true);
-    m.className = 'jeu-message ' + (bons === S.length ? 'gagne' : bons >= 7 ? '' : 'mieux'); ecrire(m, (bons === S.length ? 'Sans faute. ' : bons >= 7 ? 'Presque : les calculs manqués sont repris ci-dessous, avec leur corrigé. ' : 'Les calculs manqués sont repris ci-dessous, avec la bonne réponse : ce sont les règles à revoir. ') + record() + (duParcours ? suiteParcours('serie') : ''), true);
+    m.className = 'jeu-message ' + (bons === S.length ? 'gagne' : bons >= 7 ? '' : 'mieux'); ecrire(m, (bons === S.length ? 'Sans faute. ' : bons >= 7 ? 'Presque : les calculs manqués sont repris ci-dessous, avec leur corrigé. ' : 'Les calculs manqués sont repris ci-dessous, avec la bonne réponse : ce sont les règles à revoir. ') + record() + (validee ? suiteParcours('serie') : !duParcours || lireParcours().faits.serie ? '' : fam() !== 'melange' ? ' <b>Pour le parcours du jour, seule la série « Mélange » de votre classe compte.</b>' : niv() !== lireParcours().niveau ? ' <b>Cette série n\'est pas celle de votre classe du parcours : revenez à votre classe pour valider l\'étape.</b>' : ' <b>Pour valider l\'étape du parcours du jour, il faut au moins 7 réponses justes sur 10 : cliquez sur « Recommencer ».</b>'), true);
     B.hidden = false; ecrire(B, S.map((x, k) => { const ok = reponses[k] === x.bon; return `<li class="${ok ? '' : 'ko'}"><b>${k + 1}</b><span>${x.q}<span class="rep">${ok ? `<span class="vrai">Juste :</span> ${x.choix[x.bon]}` : `<span class="faux">Votre réponse :</span> ${x.choix[reponses[k]]} · <span class="vrai">Réponse exacte :</span> ${x.choix[x.bon]}`}</span>${!ok && x.c ? `<span class="cor"><span class="t">Corrigé.</span> ${x.c}</span>` : ''}</span></li>`; }).join(''), true); }
   q('#sr-niveau').addEventListener('change', () => { familles(); attente(); }); q('#sr-famille').addEventListener('change', attente); q('#sr-depart').addEventListener('click', demarrer);
   q('#sr-choix').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) repondre(+b.dataset.i); });

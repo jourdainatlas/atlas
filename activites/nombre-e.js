@@ -14,6 +14,7 @@ export const html = `
 <section>
   <div class="col">
     <h4><span class="n">1</span>La base dont la pente en 0 vaut 1</h4>
+    <p class="plus-loin"><b>Pour aller plus loin.</b> Les puissances <i>a<sup>x</sup></i> d'exposant réel, la pente ln <i>a</i> et, dans la seconde partie, les factorielles relèvent de la Terminale. En Première, on peut s'en tenir au taux d'accroissement (<i>a<sup>h</sup></i> − 1)/<i>h</i> affiché à côté de la figure et calculé par la machine, et à la limite de (1 + 1/<i>n</i>)<sup><i>n</i></sup>, admise.</p>
     <p>Toutes les courbes d'équation <i>y</i> = <i>a<sup>x</sup></i> passent par le point (0 ; 1). Faites varier la base <i>a</i> : la <b class="c-sec">tangente</b> en ce point pivote. La <b class="c-tan">droite d'équation <i>y</i> = <i>x</i> + 1</b>, de pente 1, sert de repère : cherchez la base pour laquelle la tangente se couche exactement sur elle.</p>
   </div>
   <div class="fig">
@@ -54,9 +55,9 @@ export const html = `
   </div>
 </section>
 ` + suite(
-  "Raisonner ainsi : « 1 + 1/<i>n</i> tend vers 1, et 1 à n'importe quelle puissance vaut 1, donc (1 + 1/<i>n</i>)<sup><i>n</i></sup> tend vers 1 ». La base et l'exposant varient ensemble, et l'on ne peut pas passer à la limite dans l'une en gelant l'autre : « 1<sup>∞</sup> » est une forme indéterminée, et la limite est ici e. Une calculatrice tombe dans le même piège : pour <i>n</i> = 10<sup>16</sup>, elle arrondit 1 + 1/<i>n</i> à 1 et répond 1.",
+  "Raisonner ainsi : « 1 + 1/<i>n</i> tend vers 1, et 1 à n'importe quelle puissance vaut 1, donc (1 + 1/<i>n</i>)<sup><i>n</i></sup> tend vers 1 ». La base et l'exposant varient ensemble, et l'on ne peut pas passer à la limite dans l'une en gelant l'autre : « 1<sup>∞</sup> » est une forme indéterminée, et la limite est ici e. Une machine qui calcule en double précision tombe dans le même piège : pour <i>n</i> = 10<sup>16</sup>, elle arrondit 1 + 1/<i>n</i> à 1 et répond 1.",
   "Le chapitre de Première <a href=\"#cours/p-08\">Fonction exponentielle</a> introduit la fonction égale à sa dérivée, et celui de Terminale <a href=\"#cours/t-05\">Fonctions exponentielle et logarithme</a> la relie au logarithme. Dans l'édifice : <a href=\"#ar-exp.ex-exponentielle\">L'exponentielle, réciproque du logarithme</a> et <a href=\"#ar-exp.ex-serie\">L'exponentielle comme limite de polynômes</a>, où la somme des inverses des factorielles est démontrée.",
-  "La pente de la tangente à <i>y</i> = <i>a<sup>x</sup></i> en 0 est ln <i>a</i>, calculé par la machine ; le taux d'accroissement affiché à côté permet de le constater sans logarithme. Les deux suites sont calculées en nombres flottants, précis à 10⁻¹⁵ près environ : c'est pourquoi <i>n</i> s'arrête à 10⁶ et <i>m</i> à 17, au-delà desquels les arrondis de la machine fausseraient les décimales affichées. Rien n'est enregistré ni envoyé.");
+  "La pente de la tangente à <i>y</i> = <i>a<sup>x</sup></i> en 0 est ln <i>a</i>, calculé par la machine ; le taux d'accroissement affiché à côté permet de le constater sans logarithme. Les nombres flottants de la machine portent quinze à seize chiffres : la puissance (1 + 1/<i>n</i>)<sup><i>n</i></sup> est donc calculée par exp(<i>n</i> ln(1 + 1/<i>n</i>)), le logarithme de 1 + <i>x</i> étant évalué directement pour <i>x</i> petit, sans quoi ses dernières décimales seraient fausses dès <i>n</i> = 10⁵ ; l'écart de la somme est le reste 1/(<i>m</i> + 1)! + 1/(<i>m</i> + 2)! + …, additionné directement, et il est dit « moins de 10⁻¹⁵ » quand il passe sous ce seuil, ce qui arrive pour <i>m</i> = 17. Rien n'est enregistré ni envoyé.");
 
 export function monter(racine) {
   const q = s => racine.querySelector(s);
@@ -79,9 +80,12 @@ export function monter(racine) {
     if (Math.abs(+q('#ne-a').value - a) > 1e-9) q('#ne-a').value = a; ecrire(q('#ne-av'), fr(a, 3)); ecrire(q('#ne-a2'), fr(a, 3));
     ecrire(q('#ne-pente'), `ln a ≈ ${fr(p, 4)}`); ecrire(q('#ne-taux'), fr((Math.pow(a, 0.001) - 1) / 0.001, 4));
     ecrire(q('#ne-verdict'), Math.abs(a - Math.E) < 0.0006 ? 'La tangente se confond avec la droite de pente 1 : à trois décimales, la base est e ≈ 2,718.' : a < Math.E ? 'La pente est inférieure à 1 : la tangente passe sous la droite repère à droite de 0. Augmentez la base.' : 'La pente est supérieure à 1 : la tangente passe au-dessus de la droite repère à droite de 0. Diminuez la base.');
-    const n = Math.pow(10, E.k), un = Math.pow(1 + 1 / n, n); let s = 0, t = 1; for (let k = 0; k <= E.m; k++) { if (k) t /= k; s += t; }
+    // (1 + 1/n)ⁿ par exp(n·ln(1 + 1/n)) : log1p garde toute la précision, que Math.pow(1 + 1/n, n) perd dès n = 10⁵.
+    const n = Math.pow(10, E.k), un = Math.exp(n * Math.log1p(1 / n)); let s = 0, t = 1; for (let k = 0; k <= E.m; k++) { if (k) t /= k; s += t; }
+    // écart de la somme : le reste de la série, sommé directement (e − s, en machine, ne vaut plus rien vers 10⁻¹⁵)
+    let reste = 0, tr = t; for (let k = E.m + 1; k <= E.m + 30; k++) { tr /= k; reste += tr; }
     ecrire(q('#ne-nv'), n.toLocaleString('fr-FR').replace(/ | /g, ' ')); ecrire(q('#ne-mv'), String(E.m));
-    ecrire(q('#ne-tab').tBodies[0], `<tr><td>(1 + 1/<i>n</i>)<sup><i>n</i></sup></td><td>${fr(un, 12)}</td><td>${ecart(Math.E - un)}</td></tr><tr><td>1 + 1/1! + … + 1/<i>m</i>!</td><td>${fr(s, 12)}</td><td>${ecart(Math.E - s)}</td></tr><tr class="now"><td>e</td><td>${fr(Math.E, 12)}</td><td></td></tr>`, true);
+    ecrire(q('#ne-tab').tBodies[0], `<tr><td>(1 + 1/<i>n</i>)<sup><i>n</i></sup></td><td>${fr(un, 12)}</td><td>${ecart(Math.E - un)}</td></tr><tr><td>1 + 1/1! + … + 1/<i>m</i>!</td><td>${fr(s, 12)}</td><td>${ecart(reste)}</td></tr><tr class="now"><td>e</td><td>${fr(Math.E, 12)}</td><td></td></tr>`, true);
   }
   const S = scene(racine, rendre);
   return S.arreter;

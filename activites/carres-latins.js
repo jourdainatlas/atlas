@@ -1,7 +1,7 @@
 // Casse-tête « Carrés latins et gréco-latins », rubrique Activités, MEMO_atlas_activites.md §139 : le problème des officiers d'Euler.
 import { css as cssCommun } from './commun.js';
 import { cssFigures, suite } from './figures.js';
-import { cssJeux, ecrire, TEINTES } from './jeux.js';
+import { cssJeux, ecrire, TEINTES, ENCRES_TEINTES } from './jeux.js';
 
 export const css = cssCommun + cssFigures + cssJeux + `
 .activites-act .cl-but { padding: 10px 16px; border-top: 1px solid var(--filet); font: 600 15px/1.4 var(--f-ui); }
@@ -68,7 +68,7 @@ export const html = `
     <div class="def"><p><b>Proposition.</b> Pour tout ${K('n')} impair, il existe un carré gréco-latin d'ordre ${K('n')} : on place dans la case ${K('(i, j)')} le couple formé des restes de ${K('i + j')} et de ${K('2i + j')} modulo ${K('n')}.</p></div>
     <p><b>Démonstration.</b> Le premier tableau est le carré latin de la section 2. Pour le second, sur une ligne, ${K('2i + j \\equiv 2i + j\'')} entraîne ${K('j = j\'')} ; sur une colonne, ${K('2i + j \\equiv 2i\' + j')} entraîne ${K('2(i - i\') \\equiv 0 \\pmod n')}, donc ${K('i = i\'')}, parce que ${K('n')} est impair et que ${K('2')} est alors premier avec ${K('n')}. C'est bien un carré latin. Enfin, si deux cases ${K('(i, j)')} et ${K('(i\', j\')')} portent le même couple, la différence des deux congruences donne ${K('i \\equiv i\'')}, puis ${K('j \\equiv j\'')} : les ${K('n^2')} cases portent des couples distincts.</p>
     <p><b>À l'ordre 2, c'est impossible.</b> Il n'y a que deux carrés latins d'ordre 2 sur les symboles 0 et 1, et chacun a deux fois le même symbole sur sa diagonale. En les superposant de n'importe quelle façon, les deux cases de la diagonale portent le même couple.</p>
-    <p><b>À l'ordre 4</b>, la formule précédente échoue, mais on réussit en remplaçant les entiers modulo 4 par le corps à quatre éléments : la page s'en sert pour fabriquer ses grilles d'ordre 4.</p>
+    <p><b>À l'ordre 4</b>, la formule précédente échoue, mais on réussit en remplaçant les entiers modulo 4 par le corps à quatre éléments, un ensemble de quatre éléments muni d'une addition et d'une multiplication où tout élément non nul a un inverse. Son existence est <i>admise ici</i> (fiche <a href="#galois.gs-corps-finis">Corps finis</a> de l'édifice) ; le calcul de la section 3 s'y répète en remplaçant 2 par un élément différent de 0 et de 1. La page s'en sert pour fabriquer ses grilles d'ordre 4.</p>
   </div>
 </section>
 
@@ -129,7 +129,7 @@ export function monter(racine) {
     hist.push(avant); conseil = null; msg = ''; rendre(); }
   function rendre() {
     if (!vivant) return; const F = fautes(G, n), plein = G.every(Boolean), fini = plein && !F.size, t = n >= 7 ? 'min(44px, calc((100vw - 76px) / 7))' : '46px';
-    const bouton = (c, cl, attr) => `<button type="button" class="${cl}" ${attr} ${c ? `style="background:${TEINTES[c[0]]};border-color:${TEINTES[c[0]]}"` : ''}>${c ? nom(c) : ''}</button>`;
+    const bouton = (c, cl, attr) => `<button type="button" class="${cl}" ${attr} ${c ? `style="background:${TEINTES[c[0]]};border-color:${TEINTES[c[0]]};color:${ENCRES_TEINTES[c[0]]}"` : ''}>${c ? nom(c) : ''}</button>`;
     const g = q('#cl-grille'); g.style.setProperty('--cl-t', t); g.style.gridTemplateColumns = `repeat(${n}, var(--cl-t))`;
     ecrire(g, G.map((c, x) => bouton(c, (c ? '' : 'vide') + (donne[x] ? ' donne' : '') + (F.has(x) ? ' heurt' : '') + (conseil && conseil.x === x ? ' conseil' : ''), `data-x="${x}" aria-label="Ligne ${Math.floor(x / n) + 1}, colonne ${x % n + 1} : ${c ? nom(c) : 'vide'}${donne[x] ? ', posée par la page' : ''}"`)).join(''), true);
     const r = q('#cl-reserve'); r.style.setProperty('--cl-t', t); r.style.gridTemplateColumns = `repeat(${greco ? n : Math.min(n, 4)}, var(--cl-t))`;

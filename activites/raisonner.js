@@ -2,6 +2,27 @@
 export const NIVEAUX = [['seconde', 'Seconde'], ['premiere', 'Première'], ['terminale', 'Terminale'], ['expertes', 'Maths expertes'], ['sup', 'Maths Sup']];
 export const THEMES = [['fondements', 'Fondements'], ['algebre', 'Algèbre'], ['lineaire', 'Algèbre linéaire'], ['analyse', 'Analyse'], ['probabilites', 'Probabilités']];
 export const cssRaison = `
+/* Réponse juste : pastille verte pleine et bandeau teinté (demande de l'auteur, 29 nov. 2026). */
+.activites-act .jeu .jeu-message.gagne { color: var(--encre); font-weight: 400; background: color-mix(in srgb, var(--tan) 10%, var(--surface)); border-top: 2px solid var(--tan); }
+.activites-act .jeu .jeu-message.gagne::before { content: '✓ Juste'; display: inline-block; margin: 0 10px 2px 0; padding: 4px 13px; border-radius: 999px; background: var(--tan); color: var(--surface); font: 700 14px/1.2 var(--f-ui); letter-spacing: .02em; vertical-align: 1px; white-space: nowrap; }
+/* Réponse fausse : pastille rouge pleine, symétrique de la verte. Le vert et le rouge jugent la RÉPONSE du joueur ; ce qui est
+   mathématiquement fautif dans l'énoncé (la ligne fautive de « Trouver l'erreur ») est marqué en ambre, jamais en rouge. */
+.activites-act .jeu .jeu-message.faux { color: var(--encre); font-weight: 400; background: color-mix(in srgb, var(--rouge) 9%, var(--surface)); border-top: 2px solid var(--rouge); }
+.activites-act .jeu .jeu-message.faux::before { content: '✗ Faux'; display: inline-block; margin: 0 10px 2px 0; padding: 4px 13px; border-radius: 999px; background: var(--rouge); color: var(--surface); font: 700 14px/1.2 var(--f-ui); letter-spacing: .02em; vertical-align: 1px; white-space: nowrap; }
+.activites-act .jeu .im-reponses button.mauvais { background: var(--rouge); border-color: var(--rouge); color: var(--surface); box-shadow: none; opacity: 1; }
+.activites-act .jeu .im-reponses button.mauvais * { color: var(--surface); }
+.activites-act .jeu .im-reponses button.mauvais::before { content: '✗ '; font-weight: 700; }
+.activites-act .jeu .er-lignes button.juste { border-color: var(--encre-3); opacity: .8; } .activites-act .jeu .er-lignes button.juste .etat { color: var(--encre-2); }
+.activites-act .jeu .er-lignes button.faute { border-color: var(--sec); box-shadow: inset 4px 0 0 var(--sec); background: color-mix(in srgb, var(--sec) 12%, var(--surface)); }
+.activites-act .jeu .er-lignes button.faute .etat { background: var(--tan); color: var(--surface); padding: 3px 11px; border-radius: 999px; font-weight: 700; white-space: nowrap; }
+.activites-act .jeu .er-lignes button.faute .etat::before { content: '✓ '; }
+.activites-act .jeu .im-reponses button.bon { background: var(--tan); border-color: var(--tan); color: var(--surface); box-shadow: none; opacity: 1; }
+.activites-act .jeu .im-reponses button.bon::before { content: '✓ '; font-weight: 700; }
+.activites-act .jeu button.oui .etat { background: var(--tan); color: var(--surface) !important; padding: 3px 11px; border-radius: 999px; font-weight: 700; white-space: nowrap; }
+.activites-act .jeu button.oui .etat::before { content: '✓ '; }
+.activites-act .jeu button.oui .etat { display: inline-block; width: fit-content; justify-self: start; align-self: flex-start; }
+.activites-act .jeu .im-reponses button.bon * { color: var(--surface); }
+
 .activites-act .jeu { --activites-jeu: var(--activites-raison); }
 .activites-act .rz-niveaux { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .activites-act .bar.top { flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -18,10 +39,10 @@ export const cssRaison = `
 `;
 // Mémoire : { ordonner: { id: 1 + nombre d'intrus }, erreur: { id: nombre d'essais } }. Rien n'est envoyé.
 const CLE = 'atlas-raisonner';
-const tout = () => { try { const m = JSON.parse(localStorage.getItem(CLE) || '{}'); return m && typeof m === 'object' ? m : {}; } catch (_) { return {}; } };
+const tout = () => { try { const m = JSON.parse(localStorage.getItem(CLE) || '{}'); return m && typeof m === 'object' && !Array.isArray(m) ? m : {}; } catch (_) { return {}; } };
 export const lireMemoire = quoi => tout()[quoi] || {};
 // Garde la meilleure valeur : la plus grande si plusGrand, la plus petite sinon.
-export function noterMemoire(quoi, id, valeur, plusGrand = true) { const m = tout(), t = m[quoi] || (m[quoi] = {}); if (!(id in t) || (plusGrand ? valeur > t[id] : valeur < t[id])) t[id] = valeur; try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (_) {} }
+export function noterMemoire(quoi, id, valeur, plusGrand = true) { const m = tout(); if (!m[quoi] || typeof m[quoi] !== 'object' || Array.isArray(m[quoi])) m[quoi] = {}; const t = m[quoi]; if (!(id in t) || (plusGrand ? valeur > t[id] : valeur < t[id])) t[id] = valeur; try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (_) {} }
 
 // Filtres communs (§145) : niveau, puis thème pour Maths Sup. Rend les pièces visibles, les deux rangées de puces et les options de la liste, groupées.
 export function filtrer(PIECES, niveau, theme) { return PIECES.filter(p => (niveau === 'tous' || p.niveau === niveau || (p.aussi || []).includes(niveau)) && (niveau !== 'sup' || theme === 'tous' || p.theme === theme)); }
