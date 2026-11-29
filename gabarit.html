@@ -302,6 +302,8 @@ html.vp-ouverte, html.vp-ouverte body { overflow: hidden; }
 .ix-corps { columns: 2 380px; column-gap: 40px; margin-top: 12px; }
 .ix-lettre { break-inside: avoid-column; }
 .ix-lettre h3 { font-family: var(--f-titre); font-size: 26px; margin: 18px 0 6px; color: var(--encre); break-after: avoid; scroll-margin-top: 110px; }
+.ix-lettre { scroll-margin-top: 150px; }   /* le saut par lettre ne passe plus sous la barre collante */
+@media (max-width: 700px) { .ix-lettre { scroll-margin-top: 190px; } }
 .ix-lettre ul { list-style: none; margin: 0; padding: 0; }
 .ix-lettre li { break-inside: avoid; padding: 3px 0; font-size: 15px; line-height: 1.5; }
 .ix-terme { font-family: var(--f-texte); color: var(--encre); margin-right: 4px; }
@@ -6613,7 +6615,8 @@ function entreesIndex() {
   for (const e of Object.values(D.lexique)) ajoute(e.terme, x => { x.lex = e; x.terme = e.terme; });
   const ordre = (R.cours?.niveaux || []).map(n => n.id);
   const chap = (R.cours?.cours || []).slice().sort((a, b) => ordre.indexOf(a.niveau) - ordre.indexOf(b.niveau) || (a.chapitre || 0) - (b.chapitre || 0));
-  for (const c of chap) for (const [t, p] of TERMES_COURS[c.id] || []) ajoute(t, x => { if (!x.cours.some(y => y.c === c)) x.cours.push({ c, p }); });
+  // Seuls les termes relevés dans un bloc « Définition » du PDF (ou gardés à la main) ont un renvoi : §105.
+  for (const c of chap) for (const [t, p, def] of TERMES_COURS[c.id] || []) if (def) ajoute(t, x => { if (!x.cours.some(y => y.c === c)) x.cours.push({ c, p }); });
   return [...m.values()].sort((a, b) => a.terme.localeCompare(b.terme, 'fr', { sensitivity: 'base' }));
 }
 function pageIndex() {
@@ -6621,7 +6624,7 @@ function pageIndex() {
   if (!pret) chargerTermesCours().then(() => { const z = $('#rubrique'); if (z?.dataset.nom === 'index') z.querySelector('.page').innerHTML = pageIndex(); });
   const E = entreesIndex(), lettres = [...new Set(E.map(x => lettreIndex(x.terme)))];
   const nl = E.filter(x => x.lex).length, nc = E.filter(x => x.cours.length).length;
-  let h = tete('Index', 'Index des termes', `<p>Les ${E.length.toLocaleString('fr-FR')} termes définis sur le site, de A à Z : ${nl.toLocaleString('fr-FR')} au lexique de l'édifice, ${nc.toLocaleString('fr-FR')} dans les cours${pret ? '' : ' (en cours de chargement)'}. Chaque renvoi mène à la définition : la fiche du lexique, ou la page du chapitre de cours.</p>`);
+  let h = tete('Index', 'Index des termes', `<p>Les ${E.length.toLocaleString('fr-FR')} termes définis sur le site, de A à Z : ${nl.toLocaleString('fr-FR')} au lexique de l'édifice, ${nc.toLocaleString('fr-FR')} dans les cours${pret ? '' : ' (en cours de chargement)'}. Chaque renvoi mène à la définition : <span class="ix-lex">lexique</span> ouvre la fiche du lexique de l'édifice ; un renvoi de cours, comme <span class="ix-cours">Terminale, ch. 3 p. 2</span>, ouvre le PDF du chapitre 3 de Terminale à la page 2. Les termes des cours sont relevés dans les définitions des PDF, où le terme défini est écrit en rouge.</p>`);
   h += `<div class="ix-outils"><input type="search" id="ix-q" placeholder="Filtrer : groupe, dérivée, matrice…" value="${esc(etatIndex.q)}" aria-label="Filtrer l'index"><nav class="ix-lettres" aria-label="Lettres">${lettres.map(l => `<a href="#ix-${l === '#' ? 'autres' : l}" data-ix-lettre>${l}</a>`).join('')}</nav></div>`;
   h += '<div class="ix-corps" id="ix-corps">';
   for (const l of lettres) {
@@ -6634,6 +6637,7 @@ function pageIndex() {
     }
     h += '</ul></section>';
   }
+  if (etatIndex.q) setTimeout(filtrerIndex, 0);   // au retour d'un renvoi, le filtre encore écrit dans le champ est réappliqué
   return h + '</div><p class="ix-vide" id="ix-vide" hidden>Aucun terme ne correspond.</p>';
 }
 function filtrerIndex() {
@@ -6691,7 +6695,7 @@ addEventListener('hashchange', () => setTimeout(retourMontrer, 0));
    Un terme du lexique de l'édifice qui est aussi défini dans un cours (même terme, à la casse et au pluriel près) :
    sa fiche du lexique porte « Dans les cours », un lien par chapitre qui ouvre le PDF à la page ; sa bulle le dit en
    une ligne. La correspondance est faite dans le navigateur, à l'arrivée de cours-termes.json. */
-const normTerme = t => String(t).toLowerCase().normalize('NFC').replace(/[’']/g, "'").replace(/\s+/g, ' ').trim().replace(/(s|x)$/, '');
+const normTerme = t => String(t).toLowerCase().normalize('NFC').replace(/[’']/g, "'").replace(/\s+/g, ' ').trim().replace(/évènement/g, 'événement').replace(/(s|x)$/, '');
 let coursParTerme = null;
 function coursDuTerme(terme) {
   if (!Object.keys(TERMES_COURS).length) return [];
@@ -6699,7 +6703,8 @@ function coursDuTerme(terme) {
     coursParTerme = new Map();
     const ordre = (R.cours?.niveaux || []).map(n => n.id);
     const chap = (R.cours?.cours || []).slice().sort((a, b) => ordre.indexOf(a.niveau) - ordre.indexOf(b.niveau) || (a.chapitre || 0) - (b.chapitre || 0));
-    for (const c of chap) for (const [t, p] of TERMES_COURS[c.id] || []) {
+    for (const c of chap) for (const [t, p, def] of TERMES_COURS[c.id] || []) {
+      if (!def) continue;                                   // renvois vers une définition seulement (§105)
       const k = normTerme(t), l = coursParTerme.get(k) || [];
       if (!l.some(x => x.c === c)) l.push({ c, p });
       coursParTerme.set(k, l);
@@ -6707,7 +6712,11 @@ function coursDuTerme(terme) {
   }
   return coursParTerme.get(normTerme(terme)) || [];
 }
-const lieuCoursCourt = c => `${niveauDe(c.niveau).titre}${c.chapitre ? `, ch. ${c.chapitre}` : ''}`;
+// « Terminale, ch. 3 » ; dans un niveau à UE, la numérotation recommence à chaque UE : « L3 Intégration, ch. 1 » ;
+// un cours sans numéro de chapitre est nommé : « Master, Théorie de Galois ».
+const ueCourte = id => { const u = (R.cours?.ues || []).find(x => x.id === id), t = u ? rgTexte(u.titre) : ''; return t.length > 24 ? t.split(' et ')[0] : t; };
+const lieuCoursCourt = c => { const n = niveauDe(c.niveau).titre, ue = c.ue && ueCourte(c.ue);
+  return (ue ? `${n.replace(/^Licence /, 'L')} ${ue}` : n) + (c.chapitre ? `, ch. ${c.chapitre}` : `, ${rgTexte(c.titre)}`); };
 function remplirCoursLexique() {
   document.querySelectorAll('.dans-cours[data-dc]').forEach(z => {
     const e = D.lexique[z.dataset.dc], l = e ? coursDuTerme(e.terme) : [];
