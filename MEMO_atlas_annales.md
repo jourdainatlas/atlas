@@ -514,3 +514,9 @@ Trois retouches, validées par l'auteur : surlignage des mots cherchés plus mar
 (`color-mix(var(--choix) 22%, var(--surface))`, #4c3f25 ; l'ancien `--choix-fond` se confondait avec le brun) ;
 `.f-ann` peut se couper sous 640 px (une formule longue faisait défiler la vue Liste jusqu'à 447 px) ; croix du
 champ `#ann-q` à l'encre du site au lieu du bleu du navigateur.
+
+**Carte du programme sur deux lignes (29 nov. 2026, demande de l'auteur).** Sous 640 px, un programme de plus de
+10 sections affiche sa carte sur deux lignes (`pg-2l`, lignes `pg-carte-l`, `display: contents` sur ordinateur),
+coupées à l'indice où le cumul des points est le plus proche de la moitié ; largeurs proportionnelles dans chaque
+ligne, cases d'au moins 26 px. Concerne MPSI, MP, PCSI, CAPES, CAPES bac+3, agrégations ; PC, PSI et le lycée
+gardent une ligne. Ordinateur inchangé.

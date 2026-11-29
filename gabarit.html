@@ -1864,6 +1864,14 @@ table.grille button.pli-ann:hover { border-color: var(--encre); }
 .pg-b-site i { --c: var(--r-cours); }
 .pg-b-moi i { --c: var(--corrige-filet); }
 .pg-carte { display: flex; gap: 3px; margin: 4px 0 6px; }
+/* Une ligne de la carte : fondue dans la carte sur ordinateur ; sur téléphone, un programme de plus de 10 sections
+   passe sur deux lignes (coupées à la moitié des points), pour que les numéros restent lisibles. */
+.pg-carte-l { display: contents; }
+@media (max-width: 640px) {
+  .pg-carte.pg-2l { flex-direction: column; gap: 4px; }
+  .pg-carte.pg-2l .pg-carte-l { display: flex; gap: 3px; }
+  .pg-carte.pg-2l .pg-seg { min-width: 26px; }
+}
 .pg-seg { min-width: 22px; height: 34px; border: 1px solid var(--filet); border-radius: 5px; cursor: pointer; font: 600 12px var(--f-mono); color: var(--encre);
   background: color-mix(in srgb, var(--r-annales) var(--f), var(--surface)); }
 .pg-seg:hover, .pg-seg:focus-visible { outline: 2px solid var(--encre); outline-offset: 1px; }
@@ -5291,7 +5299,13 @@ function vueProgrammeAnnales(fam, fil) {
   const pct = x => `${Math.round(100 * x)}&nbsp;%`;
   h += `<div class="pg-bilan"><span><b>${plat.length}</b> points au programme</span><span class="pg-b-site"><i style="--v:${nCouv / plat.length}"></i><b>${nCouv}</b> traités sur le site (cours ou exercices)</span><span class="pg-b-moi"><i style="--v:${nM / plat.length}"></i><b class="pg-nm">${nM}</b> cochés «&nbsp;je maîtrise&nbsp;»</span></div></div>`;
   // carte du programme : un segment par section, large de son nombre de points, teinté de sa fréquence aux concours
-  h += `<div class="pg-carte" role="list" aria-label="Carte du programme">${p.sections.map((s, i) => `<button type="button" role="listitem" class="pg-seg" data-pg-aller="${i}" style="flex:${tout[i].length} 1 0;--f:${Math.round(12 + 78 * freqSec[i])}%" title="${esc(`${i + 1}. ${rgTexte(s.intitule)} — ${tout[i].length} points ; ${F.total ? `abordée dans ${Math.round(100 * freqSec[i])} % des sujets ${esc(cible)} étiquetés` : 'fréquence aux concours en cours de chargement'}`)}">${i + 1}</button>`).join('')}</div>`;
+  const segPg = (s, i) => `<button type="button" role="listitem" class="pg-seg" data-pg-aller="${i}" style="flex:${tout[i].length} 1 0;--f:${Math.round(12 + 78 * freqSec[i])}%" title="${esc(`${i + 1}. ${rgTexte(s.intitule)} — ${tout[i].length} points ; ${F.total ? `abordée dans ${Math.round(100 * freqSec[i])} % des sujets ${esc(cible)} étiquetés` : 'fréquence aux concours en cours de chargement'}`)}">${i + 1}</button>`;
+  // coupure en deux lignes (téléphone) : à l'indice où le cumul des points est le plus proche de la moitié
+  const nbPts = tout.map(x => x.length), totPts = nbPts.reduce((a, b) => a + b, 0);
+  let coupe = p.sections.length;
+  if (p.sections.length > 10) { let c = 0, mieux = Infinity; nbPts.forEach((n, k) => { c += n; const e = Math.abs(c - totPts / 2); if (k < nbPts.length - 1 && e < mieux) { mieux = e; coupe = k + 1; } }); }
+  const lignePg = (a, b) => `<div class="pg-carte-l" role="none">${p.sections.slice(a, b).map((s, k) => segPg(s, a + k)).join('')}</div>`;
+  h += `<div class="pg-carte${coupe < p.sections.length ? ' pg-2l' : ''}" role="list" aria-label="Carte du programme">${lignePg(0, coupe)}${coupe < p.sections.length ? lignePg(coupe, p.sections.length) : ''}</div>`;
   h += `<p class="pg-carte-leg">Chaque case est une section du programme : sa largeur suit le nombre de points, sa teinte la part des ${F.total ? `${F.total} ` : ''}sujets ${esc(cible)} étiquetés qui l'abordent (plus elle est foncée, plus la section tombe souvent).</p>`;
   h += `<div class="pg-outils"><input type="search" id="pg-filtre" value="${esc(etatPg.filtre)}" placeholder="Chercher dans le programme (Cayley-Hamilton, série entière…)" aria-label="Chercher dans le programme"><button type="button" class="bouton" data-pg-tout>${p.sections.every((s, i) => etatPg.ouverts.has(`${p.id}:${i}`)) ? 'Tout replier' : 'Tout déplier'}</button><label class="pg-cacher"><input type="checkbox" id="pg-cacher"${etatPg.cacher ? ' checked' : ''}> masquer ce que je maîtrise</label></div>`;
   h += `<div class="pg-sections${etatPg.cacher ? ' cacher-m' : ''}">`;
