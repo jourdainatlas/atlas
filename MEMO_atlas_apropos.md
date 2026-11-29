@@ -1180,3 +1180,13 @@ Demande de l'auteur : rendre le site plus chaleureux en ne changeant **que les c
 Vérifié : douze vues sur ordinateur et six sur téléphone, en clair et en sombre, puis projection, lecteur vidéo et pages de lecture ; construction sans erreur. Branche d'essai `prototype-couleurs-parchemin` (non supprimable d'ici, sans objet désormais).
 
 Retouche du 28 nov. au soir (signalée par l'auteur) : dans l'édifice, la pastille « Parcours du jour » restait collée aux rubriques au lieu d'être à droite près de la loupe, car sa règle de placement (`margin-left: auto`, au-dessus de 860 px) était encore limitée à `body.en-rubrique`. La condition est retirée : mêmes abscisses dans l'édifice, une théorie et Cours, à 1 440, 1 150, 900 et 390 px (à rattacher au §96).
+
+## 98. Pages de lecture sur téléphone : formules en ligne sécables (29 nov. 2026)
+
+Signalé par l'audit de la rubrique Exercices : à 390 px, 1 041 des 4 908 pages de lecture d'exercices débordaient en largeur. Cause : dans une page de lecture, une formule est du MathML (§52), et un élément `<math>` en ligne ne se coupe jamais, alors que KaTeX, dans l'application, coupe aux relations. L'enveloppe `.nobr` (formule collée à sa ponctuation) n'était qu'un facteur aggravant.
+
+Correction (`lecture.mjs`) : `couperFormule(source)` découpe une formule en ligne d'au moins 18 caractères aux **relations de premier niveau** (`=`, `<`, `>`, `\leqslant`, `\iff`, `\Rightarrow`… ; table `REL_COUPE`) et après une virgule hors parenthèses, jamais dans des accolades, un `\left…\right`, un environnement, un indice ou un exposant. Chaque morceau est composé à part, avec un atome vide `{}` du côté de la coupure pour garder l'espacement, et les morceaux sont séparés par `<wbr>`. `\displaystyle` en tête est reporté sur chaque morceau ; une formule qui contient `\\`, `&` ou une commande d'état (`\color`, `\bf`…) n'est pas découpée ; si un morceau ne se compose pas, la formule entière est reprise. Un morceau qui reste long (plus de 30 signes) est mis dans `span.fm-longue`, boîte en ligne qui défile horizontalement. `.nobr` ne colle plus la ponctuation qu'au premier et au dernier morceau. Les formules centrées ne changent pas (elles défilaient déjà).
+
+Feuille des pages de lecture, même occasion : `table.tab-exo` défile dans sa propre boîte, `pre.code` et `figure.fig img` sont bornés à la largeur de la page (`box-sizing: border-box`).
+
+Mesure à 390 px sur 6 885 pages de lecture (exercices, édifice, sujets d'annales), corrigés ouverts : 2 pages dépassent encore, de 8 et 14 px (`ma-07-13`, `ma-07-28` : flèche `\xrightarrow[n \to +\infty]{}` dans un encadré, dont l'indice déborde de sa boîte en MathML). Les pages de lecture de l'édifice et des annales profitent de la même correction.

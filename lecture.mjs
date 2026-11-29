@@ -19,6 +19,48 @@
 // ctx = { fs, D, ADRESSE, attr, coupe, texteBrut, NOMS, empreinte, vCss, gabarit } (fourni par rendu.mjs).
 import { empreinteApercu, DOSSIER_APERCUS } from './identite/apercus-commun.mjs';
 // Aperçus par page (§77 du mémo À propos) : fiches demandées par les pages, et images déjà fabriquées.
+
+// Découpe la source d'une formule en ligne aux relations et aux virgules de premier niveau (hors accolades,
+// \left…\right et environnements). Chaque morceau garde un atome vide « {} » du côté de la coupure, pour que
+// l'espacement autour de la relation reste celui de la formule entière. Rend [source] si rien n'est à couper.
+const REL_COUPE = new Set(['leqslant', 'geqslant', 'leq', 'geq', 'le', 'ge', 'neq', 'ne', 'iff', 'Rightarrow', 'Leftrightarrow', 'Longrightarrow', 'Longleftrightarrow', 'implies', 'equiv', 'sim', 'simeq', 'approx', 'subset', 'subseteq', 'longrightarrow', 'mapsto', 'longmapsto', 'll', 'gg', 'cong', 'propto']);
+export function couperFormule(src) {
+  if (src.length < 18 || /\\\\|&|\\(?:color|bf|rm|it|sf|tt|cal|small|large|Large|scriptstyle|textstyle|limits|nolimits|over|choose|atop)(?![a-zA-Z])/.test(src)) return [src];
+  const style = /^\s*\\displaystyle(?![a-zA-Z])/.test(src) ? '\\displaystyle ' : '';
+  const coupes = []; let acc = 0, lr = 0, env = 0, par = 0, i = 0;
+  const avant = k => { const a = src.slice(0, k).trimEnd(); return a.slice(-1); };
+  while (i < src.length) {
+    const c = src[i];
+    if (c === '{') { acc++; i++; continue; }
+    if (c === '}') { acc--; i++; continue; }
+    const libre = acc === 0 && lr === 0 && env === 0;
+    if (c === '\\') {
+      const mm = /^\\([a-zA-Z]+|.)/.exec(src.slice(i)); const nom = mm ? mm[1] : '';
+      if (nom === 'left') lr++; else if (nom === 'right') lr--; else if (nom === 'begin') env++; else if (nom === 'end') env--;
+      else if (nom === '{') par++; else if (nom === '}') par = Math.max(0, par - 1);
+      else if (libre && REL_COUPE.has(nom) && i > 0 && !/[\^_]/.test(avant(i)) && avant(i) !== '{') coupes.push(i);
+      i += mm ? mm[0].length : 1; continue;
+    }
+    if (libre && c === '(') par++; else if (libre && c === ')') par = Math.max(0, par - 1);
+    if (libre && i > 0 && !/[\^_]/.test(avant(i))) {
+      if (c === '=' || c === '<' || c === '>') { coupes.push(src[i - 1] === ':' ? i - 1 : i); }
+      else if (c === ',' && par === 0 && /\s/.test(src[i + 1] || '')) coupes.push(-(i + 1));   // après une virgule hors parenthèses
+    }
+    i++;
+  }
+  if (acc !== 0 || lr !== 0 || env !== 0 || !coupes.length) return [src];
+  const ps = []; let d0 = 0, relAvant = false;
+  for (const k of coupes) {
+    const pos = Math.abs(k); if (pos <= d0) continue;
+    const m = src.slice(d0, pos).trim(); if (!m) continue;
+    ps.push((ps.length ? style : '') + (relAvant ? '{}' : '') + m + (k > 0 ? '{}' : ''));
+    d0 = pos; relAvant = k > 0;
+  }
+  const fin = src.slice(d0).trim();
+  if (fin) ps.push((ps.length ? style : '') + (relAvant ? '{}' : '') + fin);
+  return ps.length > 1 ? ps : [src];
+}
+
 export const apercusPages = new Map();
 let outilsCache = null;
 export function outilsLecture(ctx) {
@@ -34,6 +76,10 @@ export function outilsLecture(ctx) {
 /* ---- pages de lecture */
 html, body.l-corps { height: auto; }
 .nobr { white-space: nowrap; } math[display="block"] { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.fm-longue { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+.l-corps table.tab-exo { display: block; max-width: 100%; overflow-x: auto; }
+.l-corps pre.code { max-width: 100%; box-sizing: border-box; }
+.l-corps figure.fig img { box-sizing: border-box; max-width: 100%; }
 body.l-corps { min-height: 100%; margin: 0; display: block; }
 .l-tete { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px max(16px, env(safe-area-inset-left, 0px)); background: var(--surface); border-bottom: 1px solid var(--filet); }
 .l-marque { display: inline-flex; align-items: center; gap: 10px; color: var(--encre); text-decoration: none; font-family: var(--f-titre); font-size: 19px; letter-spacing: .14em; font-weight: 600; }
@@ -129,10 +175,18 @@ body.l-corps { min-height: 100%; margin: 0; display: block; }
   const styler = m => m.replace(/<(mi|mn|mtext) mathvariant="(double-struck|script|fraktur|bold|bold-italic|sans-serif)">([^<]*)<\/\1>/g,
     (x, b, v, t) => `<${b}${b === 'mi' ? ' mathvariant="normal"' : ''}>${lettre(v, t)}</${b}>`);
   const enMathML = h => !ctx.katex ? h : String(h || '').replace(/<span class="kx( kxd)?"(?: data-av="([^"]*)")?(?: data-ap="([^"]*)")?>([^<]*)<\/span>/g, (m, d, av, ap, t) => {
-    let f;
-    try { f = styler(ctx.katex.renderToString(deEch(t).replace(/\\htmlData\{[^}]*\}/g, ''), { displayMode: !!d, output: 'mathml', throwOnError: false, strict: 'ignore' })); }
-    catch (e) { return m; }
-    return av || ap ? `<span class="nobr">${av || ''}${f}${ap || ''}</span>` : f;
+    const src = deEch(t).replace(/\\htmlData\{[^}]*\}/g, '');
+    const un = (x, strict) => styler(ctx.katex.renderToString(x, { displayMode: !!d, output: 'mathml', throwOnError: !!strict, strict: 'ignore' }));
+    // Une formule en ligne en MathML est insécable : sur téléphone, une longue égalité débordait de la page
+    // (audit du 29 nov. 2026, MEMO_atlas_apropos.md §98). Elle est donc découpée aux relations et aux virgules
+    // de premier niveau, comme KaTeX le fait à l'écran ; un morceau encore long défile dans sa propre boîte.
+    let ps = null;
+    if (!d) { const c = couperFormule(src); if (c.length > 1) { try { ps = c.map(x => [x, un(x, true)]); } catch (e) { ps = null; } } }
+    if (!ps) { try { ps = [[src, un(src)]]; } catch (e) { return m; } }
+    const hs = ps.map(([x, h]) => !d && x.replace(/\\[a-zA-Z]+/g, '··').replace(/[{}\s^_]/g, '').length > 30 ? `<span class="fm-longue">${h}</span>` : h);
+    if (av) hs[0] = `<span class="nobr">${av}${hs[0]}</span>`;
+    if (ap) { const k = hs.length - 1; hs[k] = hs[k].startsWith('<span class="fm-longue">') ? hs[k] + ap : `<span class="nobr">${hs[k]}${ap}</span>`; }
+    return hs.join('<wbr>');
   });
   // Référencement (MEMO_atlas_apropos.md §68) :
   // - titre : le sujet d'abord, le nom du site à la fin (« Cours – ATLAS ») ; les appelants écrivent encore
