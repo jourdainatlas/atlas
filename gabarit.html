@@ -7696,30 +7696,47 @@ majBoutonTheme();
 /* ---- Nouveautés (domaine À propos – Contact ; données rubriques/nouveautes.yaml) */
 const NOUV_RUB = { edifice: ["L'édifice", '--c-nb'], cours: ['Cours', '--c-ana'], exercices: ['Exercices', '--c-geo'], annales: ['Annales', '--c-alg'], activites: ['Activités', '--c-ord'], site: ['Le site', '--encre-3'] };
 const etatNouv = { filtre: '', vuAvant: null };
-function nouvVu() { try { return localStorage.getItem('atlas-nouveautes-vu') || ''; } catch (e) { return ''; } }
+// Entrées déjà vues (§104) : la liste de leurs identifiants, gardée dans le navigateur (« atlas-nouveautes-vus »).
+// null : le visiteur n'a jamais ouvert la page, rien n'est signalé. L'ancienne mémoire, une simple date
+// (« atlas-nouveautes-vu »), est convertie une fois : est tenu pour vu ce qui était publié à cette date
+// (une entrée écrite après coup, champ publie, n'est tenue pour vue que si elle a paru avant ce jour-là).
+function nouvVus() {
+  try {
+    const v = localStorage.getItem('atlas-nouveautes-vus'); if (v) return new Set(JSON.parse(v));
+    const d = localStorage.getItem('atlas-nouveautes-vu'); if (!d) return null;
+    const S = new Set((R.nouveautes?.entrees || []).filter(e => e.publie ? e.publie < d : e.date <= d).map(e => e.id));
+    localStorage.setItem('atlas-nouveautes-vus', JSON.stringify([...S])); return S;
+  } catch (e) { return null; }
+}
 function nouvMarquerVu() {
-  const d = (R.nouveautes?.entrees || [])[0]?.date; if (!d) return;
-  try { localStorage.setItem('atlas-nouveautes-vu', d); } catch (e) {}
+  const E = R.nouveautes?.entrees || []; if (!E.length) return;
+  try { localStorage.setItem('atlas-nouveautes-vus', JSON.stringify(E.map(e => e.id))); } catch (e) {}
   const b = $('#menu-neuf'); if (b) b.hidden = true;
+}
+// Rubriques sous lesquelles une entrée se range : la sienne, plus « exercices » pour une entrée de cours qui
+// annonce aussi des feuilles (lien ou champ couvre), sans quoi le filtre Exercices cachait celles de MPSI et de MP.
+function nouvRubriques(e) {
+  const f = e.rubrique === 'cours' && ((e.liens || []).some(l => /^exercices\/feuille\//.test(l.ancre)) || (e.couvre || []).some(i => /^f-/.test(i)));
+  return f ? [e.rubrique, 'exercices'] : [e.rubrique];
 }
 function nouvDate(d) {
   return new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 }
 function pageNouveautes() {
   const N = R.nouveautes || {}, E = N.entrees || [];
-  if (etatNouv.vuAvant === null) etatNouv.vuAvant = nouvVu();   // date de la visite précédente, figée pour la session
+  if (etatNouv.vuAvant === null) etatNouv.vuAvant = nouvVus() || false;   // entrées vues à la visite précédente, figées pour la session
   const vu = etatNouv.vuAvant;
   let h = tete('Rubrique', 'Nouveautés', N.intro || '');
-  const nb = k => E.filter(e => e.rubrique === k).length;
+  const nb = k => E.filter(e => nouvRubriques(e).includes(k)).length;
   h += `<div class="nouv-filtres" role="group" aria-label="Filtrer par rubrique"><button type="button" class="chip" data-nouv-filtre="" aria-pressed="${!etatNouv.filtre}">Tout <span>${E.length}</span></button>`
     + Object.entries(NOUV_RUB).filter(([k]) => nb(k)).map(([k, [t, c]]) => `<button type="button" class="chip" data-nouv-filtre="${k}" aria-pressed="${etatNouv.filtre === k}" style="--c: var(${c})">${symbole(k === 'site' ? 'accueil' : k)}${t} <span>${nb(k)}</span></button>`).join('') + `</div>`;
-  const L = E.filter(e => !etatNouv.filtre || e.rubrique === etatNouv.filtre);
+  const L = E.filter(e => !etatNouv.filtre || nouvRubriques(e).includes(etatNouv.filtre));
   h += `<ol class="nouv-fil">`;
   for (const j of [...new Set(L.map(e => e.date))]) {
     h += `<li class="nouv-jour"><h3 class="nouv-date"><time datetime="${j}">${nouvDate(j)}</time></h3><div class="nouv-entrees">`;
     for (const e of L.filter(x => x.date === j)) {
       const [t, c] = NOUV_RUB[e.rubrique] || NOUV_RUB.site;
-      const neuf = vu && e.date > vu;
+      const neuf = vu && !vu.has(e.id);
       h += `<article class="nouv carte${neuf ? ' neuf' : ''}" style="--c: var(${c})"><p class="nouv-rub">${symbole(e.rubrique === 'site' ? 'accueil' : e.rubrique)}${t}${neuf ? '<span class="nouv-badge">nouveau</span>' : ''}</p>`
         + `<h4>${e.titre}</h4><div class="nouv-texte">${e.texte || ''}</div>`
         + ((e.liens || []).length ? `<p class="nouv-liens">${e.liens.map(l => `<a href="#${esc(l.ancre)}">${esc(l.nom)} →</a>`).join('')}</p>` : '') + `</article>`;
@@ -7737,7 +7754,7 @@ document.addEventListener('click', ev => {
 });
 // Pastille « nouveau » dans le menu du logo, tant que la dernière nouveauté n'a pas été vue
 // (jamais à la toute première visite : tout serait « nouveau »).
-(() => { const d = (R.nouveautes?.entrees || [])[0]?.date, vu = nouvVu(), b = $('#menu-neuf'); if (b) b.hidden = !(d && vu && d > vu); })();
+(() => { const vu = nouvVus(), b = $('#menu-neuf'); if (b) b.hidden = !(vu && (R.nouveautes?.entrees || []).some(e => !vu.has(e.id))); })();
 
 /* ---- Symboles des rubriques (sprite #sym-… au début de .app) */
 const SYMBOLES = new Set(['edifice', 'cours', 'exercices', 'annales', 'activites', 'atelier', 'nouveautes', 'a-propos', 'index', 'accueil', 'p-lycee', 'p-prepa', 'p-universite', 'p-python', 'p-concours', 'p-curiosite']);
@@ -7853,13 +7870,17 @@ document.addEventListener('click', e => {
   addEventListener('hashchange', () => setTimeout(() => { const z = $('#rech-ann'); if (z) z.scrollIntoView({ block: 'start' }); if (matchMedia('(hover: hover)').matches) $('#ann-q')?.focus({ preventScroll: true }); }, 80), { once: true });   // pas de clavier ouvert d'office sur téléphone
 });
 function nouvAccueil() {
-  const E = (R.nouveautes?.entrees || []).slice(0, 3);
+  // Les trois plus récentes, de rubriques différentes si possible (sinon trois cartes du même jour et de la même rubrique).
+  const T = R.nouveautes?.entrees || [], E = [];
+  for (const e of T) { if (E.length < 3 && !E.some(x => x.rubrique === e.rubrique)) E.push(e); }
+  for (const e of T) { if (E.length < 3 && !E.includes(e)) E.push(e); }
+  E.sort((a, b) => T.indexOf(a) - T.indexOf(b));
   if (!E.length) return '';
-  const vu = nouvVu();
+  const vu = nouvVus();
   let h = `<section class="acc-section"><h3>Dernières nouveautés</h3><div class="acc-nouv">`;
   for (const e of E) {
     const [t, c] = NOUV_RUB[e.rubrique] || NOUV_RUB.site, l = (e.liens || [])[0];
-    h += `<a class="carte acc-nouv-carte" href="#${l ? esc(l.ancre) : 'nouveautes'}" style="--c: var(${c})"><span class="nouv-rub">${symbole(e.rubrique === 'site' ? 'accueil' : e.rubrique)}${t} · ${esc(nouvDate(e.date).replace(/ \d{4}$/, ''))}${vu && e.date > vu ? '<span class="nouv-badge">nouveau</span>' : ''}</span><span class="acc-nouv-titre">${e.titre}</span></a>`;
+    h += `<a class="carte acc-nouv-carte" href="#${l ? esc(l.ancre) : 'nouveautes'}" style="--c: var(${c})"><span class="nouv-rub">${symbole(e.rubrique === 'site' ? 'accueil' : e.rubrique)}${t} · ${esc(nouvDate(e.date).replace(/ \d{4}$/, ''))}${vu && !vu.has(e.id) ? '<span class="nouv-badge">nouveau</span>' : ''}</span><span class="acc-nouv-titre">${e.titre}</span></a>`;
   }
   return h + `</div><p class="acc-nouv-liens"><a href="#nouveautes">Toutes les nouveautés →</a><a href="nouveautes.xml">S'abonner au fil RSS</a></p></section>`;
 }

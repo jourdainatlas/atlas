@@ -725,7 +725,7 @@ fs.copyFileSync('identite/compteur.js', 'site/compteur.js');
     const m = String(a || '').split('/');
     const candidates = [m[0] === 'cours' && m[1] ? `cours/${m[1]}/` : '', m[0] === 'exercices' && m[1] === 'feuille' ? `exercices/feuille/${m[2]}/` : '',
       m[0] === 'annales' && m[1] === 'sujet' ? `annales/sujet/${m[2]}/` : '', ['cours', 'exercices', 'annales', 'edifice'].includes(a) ? `${a}/` : '',
-      D.noeuds[a] ? `edifice/${a}/` : '', D.noeuds[String(a).split('.').pop()] ? `edifice/${String(a).split('.').pop()}/` : ''].filter(Boolean).map(c => ADRESSE + c);
+      D.noeuds[a] ? `edifice/${a}/` : '', D.noeuds[String(a).split('.').pop()] ? `edifice/${String(a).split('.').pop()}/` : '', a && !String(a).includes('.') ? `${a}/` : ''].filter(Boolean).map(c => ADRESSE + c);
     return candidates.find(u => ecrites.has(u)) || (a ? `${ADRESSE}#${a}` : `${ADRESSE}#nouveautes`);
   };
   const x = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -736,7 +736,7 @@ fs.copyFileSync('identite/compteur.js', 'site/compteur.js');
     <description>${x(texteBrut(e.texte))}</description>
     <category>${x(e.rubrique)}</category>
     <pubDate>${date(e.date)}</pubDate>
-    <guid isPermaLink="false">atlas-nouveaute-${e.date}-${E.length - k}</guid>
+    <guid isPermaLink="false">atlas-nouveaute-${e.id || e.date + '-' + (E.length - k)}</guid>
   </item>`).join('\n');
   fs.writeFileSync('site/nouveautes.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -744,7 +744,7 @@ fs.copyFileSync('identite/compteur.js', 'site/compteur.js');
   <title>ATLAS – Nouveautés</title>
   <link>${ADRESSE}#nouveautes</link>
   <atom:link href="${ADRESSE}nouveautes.xml" rel="self" type="application/rss+xml"/>
-  <description>Ce qui a été ajouté au site ATLAS : cours, exercices, théories de l'édifice, annales.</description>
+  <description>Ce qui a été ajouté au site ATLAS : cours, exercices, théories de l'édifice, annales, activités et fonctions du site.</description>
   <language>fr</language>
 ${E[0] ? `  <lastBuildDate>${date(E[0].date)}</lastBuildDate>\n` : ''}${items}
 </channel>

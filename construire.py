@@ -49,7 +49,7 @@ signe pour un admis que la fiche citante ne démontre pas (elle n'est ni sa dém
 Les théories du graphe principal ne le portent pas. Les entrées retenues sont marquées 'signe' dans
 l'inventaire ; le nœud porte le booléen 'admis' (comme 'choix' pour ⋆).
 """
-import os, glob, json, re, sys
+import os, glob, json, re, sys, hashlib
 from collections import defaultdict
 import networkx as nx
 import yaml
@@ -1440,7 +1440,7 @@ if 'nouveautes' in rubriques:
     cours_ids = {c['id'] for c in rubriques.get('cours', {}).get('cours', [])}
     feuil_ids = {f['id'] for f in rubriques.get('exercices', {}).get('feuilles', [])}
     racine_ids = {n['id'] for n in yaml.safe_load(open('contenu/edifice.yaml', encoding='utf-8'))['noeuds']}
-    couverts, prec = set(), '9999'
+    couverts, prec, ids_nv = set(), '9999', set()
     for k, e in enumerate(NV['entrees']):
         ou = f"rubriques/nouveautes entrée {k + 1} ({e.get('titre', '?')})"
         d = str(e.get('date', ''))
@@ -1450,10 +1450,15 @@ if 'nouveautes' in rubriques:
         if e.get('rubrique') not in RUBS: erreur(f"{ou} : rubrique inconnue {e.get('rubrique')}")
         if not e.get('titre') or not e.get('texte'): erreur(f"{ou} : titre et texte sont obligatoires")
         couverts.update(e.get('couvre') or [])
+        # Identifiant stable de l'entrée (pastille « nouveau », fil RSS) : champ id, sinon empreinte de la date et du titre.
+        if not e.get('id'): e['id'] = hashlib.sha1(f"{d}|{e.get('titre', '')}".encode('utf-8')).hexdigest()[:10]
+        if e['id'] in ids_nv: erreur(f"{ou} : identifiant en double ({e['id']}) : deux entrées de même date et de même titre")
+        ids_nv.add(e['id'])
+        if e.get('publie') is not None and not (re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(e['publie'])) and str(e['publie']) >= d): erreur(f"{ou} : publie doit être une date \"AAAA-MM-JJ\" postérieure ou égale à date")
         for l in e.get('liens') or []:
             a = str(l.get('ancre', '')); m = a.split('/')
             if not l.get('nom'): erreur(f"{ou} : lien sans nom ({a})")
-            if a in ('accueil', 'edifice', 'edifice/etat', 'cours', 'exercices', 'annales', 'nouveautes', 'a-propos'): pass
+            if a in ('accueil', 'edifice', 'edifice/etat', 'cours', 'exercices', 'annales', 'nouveautes', 'a-propos', 'index'): pass
             elif m[0] == 'cours' and len(m) == 2:
                 if m[1] not in cours_ids: erreur(f"{ou} : cours inconnu {m[1]}")
                 couverts.add(m[1])

@@ -81,7 +81,10 @@ a poussé entre-temps, un fichier commun réécrit à partir d'une copie périm�
    entrée en tête de `rubriques/nouveautes.yaml` : date entre guillemets, rubrique, titre, une ou deux
    phrases rédigées, liens vers le contenu (le format est décrit en tête du fichier). **Jamais pour une
    correction** (coquille, calcul, démonstration complétée, reformulation, mise en page) ; en cas de
-   doute, on s'abstient. Plusieurs ajouts du même jour et de la même rubrique tiennent en une entrée.
+   doute, on s'abstient. **Exception (décision de l'auteur, 29 nov. 2026) : une révision d'ensemble d'une rubrique
+   (tous les cours, toutes les feuilles, toutes les fiches relus ou corrigés) s'annonce**, en une entrée, comme un
+   ajout. Plusieurs ajouts du même jour et de la même rubrique tiennent en une entrée (deux au plus) ; le titre ne
+   répète pas le nom de la rubrique. Une entrée écrite après coup garde sa date et porte `publie: "AAAA-MM-JJ"`.
    Une série de chapitres publiés l'un après l'autre vers un même but (ainsi les cinq étapes vers le second
    théorème d'incomplétude, regroupées le 4 nov. à la demande de l'auteur) **complète l'entrée existante**
    (texte et liens) au lieu d'en ajouter une nouvelle.
