@@ -1190,3 +1190,12 @@ Correction (`lecture.mjs`) : `couperFormule(source)` découpe une formule en lig
 Feuille des pages de lecture, même occasion : `table.tab-exo` défile dans sa propre boîte, `pre.code` et `figure.fig img` sont bornés à la largeur de la page (`box-sizing: border-box`).
 
 Mesure à 390 px sur 6 885 pages de lecture (exercices, édifice, sujets d'annales), corrigés ouverts : 2 pages dépassent encore, de 8 et 14 px (`ma-07-13`, `ma-07-28` : flèche `\xrightarrow[n \to +\infty]{}` dans un encadré, dont l'indice déborde de sa boîte en MathML). Les pages de lecture de l'édifice et des annales profitent de la même correction.
+
+## 99. Parchemin moins jaune (29 nov. 2026)
+
+Retouche demandée par l'auteur au lendemain du §97, sur une teinte de fond qu'il a fournie (`#f2eae0`) : même clarté, moins de jaune (teinte d'environ 33° au lieu de 43°, saturation × 0,93). **Les valeurs ci-dessous remplacent celles du §97.**
+- Clair : `--papier #f2eae0`, `--surface #fbf5ee`, `--trame #e7dbcd`, `--filet #d9c9b6`, `--noeud #fcf7f0`, `--arete #ab977e`, `--c-fond #6c6256`, `--sy-gd #494035`, `--sy-gm #847460`, `--sy-gl #d7c5ae`. Encres, couleurs de rubrique et fonds teintés inchangés.
+- Sombre : les fonds ne changent pas (`#181411`, `#201a16`, `#28211b`, `#251e19` : déjà d'un brun plus rouge que la teinte visée). Le même décalage est appliqué aux tons qui tiraient sur le jaune : `--encre #eedbc7`, `--encre-2 #c0a995`, `--encre-3 #9e8571`, `--filet #372d25`, `--arete #6d5848`, `--c-fond #b2a090`, `--c-mix` et `--c-neutre #d7c4b1`, `--sy-gd #dfcfbe`, `--sy-gm #af9b89`, `--sy-gl #53453b`.
+- Projection (`.pj`, `.pj.sombre`), lecteur vidéo, `theme-color` (`#f2eae0`), manifeste : alignés.
+- **Le logo n'est pas touché** (décision de l'auteur) : ses arêtes gardent l'ivoire `#efe2c6` et `#b39d7e`, de même que les icônes et les images d'aperçu, qui n'ont pas été refaites.
+Vérifié sur les douze vues d'ordinateur et les six de téléphone, en clair et en sombre. Branche d'essai : `prototype-fond-rose`.
