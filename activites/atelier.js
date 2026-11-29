@@ -107,7 +107,7 @@ export const html = `
   <h4>Où lire la démonstration</h4>
   <p>Pourquoi le pentagone régulier se construit-il à la règle et au compas, et pas l'heptagone ? Dans l'édifice, la fiche <a href="#galois-cyclotomie.gc-constructibles">Points constructibles et constructions élémentaires</a> définit précisément ce qu'on a le droit de faire, et la fiche <a href="#galois-cyclotomie.gc-gauss-wantzel">Polygones réguliers constructibles</a> dit exactement quels polygones sont accessibles.</p>
   <h4>Ce que la page calcule</h4>
-  <p>« Vérifier » déplace quarante fois les points libres au hasard et contrôle que la propriété demandée tient à chaque fois ; en cas d'échec, l'atelier rejoue un contre-exemple. C'est un test, pas une démonstration : il ne remplace pas la preuve que votre construction est juste. Seule la liste des défis réussis est gardée, dans ce navigateur.</p>
+  <p>« Vérifier » déplace quarante fois les points libres au hasard, d'une amplitude proportionnée à la taille de la figure, et contrôle que la propriété demandée tient chaque fois que la figure existe encore ; en cas d'échec, l'atelier rejoue un contre-exemple. C'est un test, pas une démonstration : il ne remplace pas la preuve que votre construction est juste. Seule la liste des défis réussis est gardée, dans ce navigateur.</p>
 </div>`;
 
 export function monter() {
@@ -127,7 +127,11 @@ function evalOne(o,G){
     if(o.k==='on'){const h=g(o.o);if(!h||!h.ok)return BAD;
       if(h.t==='ci')return {t:'pt',x:h.x+h.r*Math.cos(o.u),y:h.y+h.r*Math.sin(o.u),ok:true};
       let u=o.u;if(h.seg)u=Math.max(0,Math.min(1,u));return {t:'pt',x:h.x+u*h.dx,y:h.y+u*h.dy,ok:true};}
-    if(o.k==='int'){const P=inter(g(o.o1),g(o.o2)),p=P[o.i];return p?{t:'pt',x:p.x,y:p.y,ok:true}:BAD;}
+    if(o.k==='int'){const P=inter(g(o.o1),g(o.o2));let p=P[o.i];
+      // « l'autre point » : quand l'une des deux intersections est un point déjà construit (champ autre), on garde toujours
+      // celle qui n'est pas ce point ; sans cela le rang de l'intersection change quand la figure se retourne.
+      if(o.autre!=null&&P[0]&&P[1]){const q=g(o.autre);if(q&&q.ok)p=Math.hypot(P[0].x-q.x,P[0].y-q.y)>=Math.hypot(P[1].x-q.x,P[1].y-q.y)?P[0]:P[1];}
+      return p?{t:'pt',x:p.x,y:p.y,ok:true}:BAD;}
   }
   if(o.t==='ln'){
     if(o.k==='seg'||o.k==='line'){const a=g(o.a),b=g(o.b);if(!a||!b||!a.ok||!b.ok)return BAD;
@@ -179,23 +183,35 @@ function paramOn(g,w){
 function hostKind(o,objs){const h=objs.find(x=>x.id===o.o);if(!h)return 'unit';if(h.t==='ci')return 'ci';return h.k==='seg'?'seg':h.k==='line'?'line':'unit';}
 function isParam(o,userOnly){return o.t==='pt'&&((o.k==='free'&&!o.lock)||o.k==='on')&&!(userOnly&&o.given);}
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
-function perturbed(base,rng,userOnly){
-  const c=JSON.parse(JSON.stringify(base));
+/* Amplitude des déplacements, proportionnée à la taille de la figure (audit du 29 nov. 2026) : 90 px pour une figure
+   d'ordinateur (environ 400 px), moins pour une figure de téléphone ou une petite construction. */
+function ampli(base){const G=evalAll(base);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,n=0;
+  for(const o of base){if(o.t!=='pt')continue;const p=G.get(o.id);if(!p||!p.ok)continue;n++;x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y);}
+  if(n<2)return 90;return Math.max(20,Math.min(90,0.22*Math.hypot(x1-x0,y1-y0)));}
+function perturbed(base,rng,userOnly,amp){
+  const c=JSON.parse(JSON.stringify(base)),a=amp||90;
   for(const o of c){ if(!isParam(o,userOnly))continue;
-    if(o.k==='free'){o.x+=(rng()*2-1)*90;o.y+=(rng()*2-1)*90;}
+    if(o.k==='free'){o.x+=(rng()*2-1)*a;o.y+=(rng()*2-1)*a;}
     else{const k=hostKind(o,c);
-      if(k==='ci')o.u+=(rng()*2-1)*2.5;else if(k==='seg')o.u=0.05+0.9*rng();else if(k==='line')o.u+=(rng()*2-1)*0.8;else o.u+=(rng()*2-1)*120;}
+      if(k==='ci')o.u+=(rng()*2-1)*2.5;else if(k==='seg')o.u=0.05+0.9*rng();else if(k==='line')o.u+=(rng()*2-1)*0.8;else o.u+=(rng()*2-1)*a*4/3;}
   }
   return c;
 }
+/* La même figure agrandie K fois : points libres et paramètres portés par une direction unitaire (perpendiculaire, parallèle)
+   multipliés par K, tout le reste se recalculant. Les prédicats stricts, dont les garde-fous sont des longueurs absolues
+   (côté > 5, rayon > 3…), sont évalués sur cette copie : une figure juste mais petite ou aplatie n'est plus prise pour un
+   contre-exemple, et une figure fausse le reste, puisque leurs tolérances sont relatives. */
+function agrandie(objs,K){const c=JSON.parse(JSON.stringify(objs));
+  for(const o of c){if(o.t!=='pt')continue;if(o.k==='free'){o.x*=K;o.y*=K;}else if(o.k==='on'&&hostKind(o,c)==='unit')o.u*=K;}
+  return c;}
 /* predicates: ps = array of {x,y}; tol relative */
 function isEqui(ps,tol){const d=[dist(ps[0],ps[1]),dist(ps[1],ps[2]),dist(ps[2],ps[0])],s=(d[0]+d[1]+d[2])/3;return s>5&&d.every(x=>Math.abs(x-s)<tol*s);}
 function isSquare(ps,tol){const d=[0,1,2,3].map(i=>dist(ps[i],ps[(i+1)%4])),s=(d[0]+d[1]+d[2]+d[3])/4;
-  return s>5&&d.every(x=>Math.abs(x-s)<tol*s)&&Math.abs(dist(ps[0],ps[2])-dist(ps[1],ps[3]))<tol*s;}
+  return s>5&&d.every(x=>Math.abs(x-s)<tol*s)&&Math.abs(dist(ps[0],ps[2])-dist(ps[1],ps[3]))<tol*s&&dist(ps[0],ps[2])>s;}
 function isPara(ps,tol,loose){const s=Math.max(dist(ps[0],ps[1]),dist(ps[1],ps[2]));if(s<=5)return false;
   const ex=ps[0].x+ps[2].x-ps[1].x-ps[3].x,ey=ps[0].y+ps[2].y-ps[1].y-ps[3].y;
   const area=Math.abs((ps[1].x-ps[0].x)*(ps[3].y-ps[0].y)-(ps[1].y-ps[0].y)*(ps[3].x-ps[0].x));
-  return Math.hypot(ex,ey)<tol*s&&area>(loose?0.05:1e-4)*s*s;}
+  return Math.hypot(ex,ey)<tol*s&&area>(loose?0.05:1e-9)*s*s;}
 function combos(ids,k){const out=[];(function rec(st,acc){if(acc.length===k){out.push(acc.slice());return;}for(let i=st;i<ids.length;i++){acc.push(ids[i]);rec(i+1,acc);acc.pop();}})(0,[]);return out;}
 function cyc(c){return [[c[0],c[1],c[2],c[3]],[c[0],c[1],c[3],c[2]],[c[0],c[2],c[1],c[3]]];}
 const LOOSE=0.04,STRICT=1e-6;
@@ -305,6 +321,7 @@ function ctrOne(ps,c,tol){
   const ux=vx(1,2),uy=vy(1,2),wx=vx(3,4),wy=vy(3,4),n=Math.hypot(ux,uy)*Math.hypot(wx,wy);
   if(c[0]==='perp')return Math.abs(ux*wx+uy*wy)<tol*n;
   if(c[0]==='par')return Math.abs(ux*wy-uy*wx)<tol*n;
+  if(c[0]==='opp'){const cr=i=>wx*(P(i).y-P(3).y)-wy*(P(i).x-P(3).x);return cr(1)*cr(2)<0;}   // P1 et P2 de part et d'autre de (P3P4)
   return false;
 }
 function modCands(k,ctr){const need=ctr.map(c=>Math.max.apply(null,c.slice(1)));
@@ -329,7 +346,7 @@ function gravOk(p,G,tol){const A=G.get(1),B=G.get(2),C=G.get(3);return dist(p,{x
 function symOk(p,G,tol,marge){const l=G.get(3),P=G.get(4);if(!l.ok)return false;const n2=l.dx*l.dx+l.dy*l.dy,u=((P.x-l.x)*l.dx+(P.y-l.y)*l.dy)/n2;
   const hx=l.x+u*l.dx,hy=l.y+u*l.dy,d=Math.hypot(P.x-hx,P.y-hy);return d>3&&dist(p,{x:2*hx-P.x,y:2*hy-P.y})<tol*d+marge;}
 function orOk(p,G,tol){const A=G.get(1),B=G.get(2),L=dist(A,B),f=(Math.sqrt(5)-1)/2;if(!(L>5))return false;
-  return dist(p,{x:A.x+f*(B.x-A.x),y:A.y+f*(B.y-A.y)})<tol*L||dist(p,{x:B.x+f*(A.x-B.x),y:B.y+f*(A.y-B.y)})<tol*L;}
+  return dist(p,{x:A.x+f*(B.x-A.x),y:A.y+f*(B.y-A.y)})<tol*L;}   // AM = AB/φ : le seul point qui vérifie AB/AM = AM/MB
 CH.splice(CH.length-1,0,
  {id:'ortho',title:'Orthocentre',shape:'le point de concours des hauteurs',
   text:'Le triangle ABC est donné. Construisez son orthocentre : le point où se coupent ses trois hauteurs. Déformez ensuite le triangle jusqu\'à rendre un angle obtus, et regardez où part ce point.',
@@ -369,7 +386,7 @@ CH.splice(CH.length-1,0,
  modele('m-maison','Carré et triangle équilatéral','Reproduisez la figure : un carré ABCD surmonté d\'un triangle équilatéral DCE. C\'est la figure la plus longue de la série.',
   'Construisez d\'abord le carré (perpendiculaires et cercles pour reporter le côté), puis le sommet E à l\'intersection de deux cercles centrés en D et en C.',
   {pts:[[0,0],[1,0],[1,1],[0,1],[0.5,1.866]],names:'ABCDE',segs:[[0,1],[1,2],[2,3],[3,0],[3,4],[2,4]],ticks:[[0,1,1],[1,2,1],[2,3,1],[3,0,1],[3,4,1],[2,4,1]],droits:[[0,1,3],[1,0,2],[2,1,3]]},
-  [['perp',0,1,1,2],['perp',1,2,2,3],['perp',2,3,3,0],['eq',0,1,1,2],['eq',3,4,2,3],['eq',2,4,2,3]])
+  [['perp',0,1,1,2],['perp',1,2,2,3],['perp',2,3,3,0],['eq',0,1,1,2],['eq',3,4,2,3],['eq',2,4,2,3],['opp',4,0,3,2]])
 );
 const ORDER=['equi','carre','para','hexa','circ','tang','gravite','sym','inscrit','ortho','or','penta','parab','ellipse','m-losange','m-droit','m-mediane','m-rect','m-maison','libre'];
 CH.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
@@ -378,8 +395,8 @@ function runCheck(ch,base,seed){
   const G0=evalAll(base),ids=base.filter(o=>o.t==='pt'&&G0.get(o.id).ok&&!(o.lock)).map(o=>o.id).slice(0,40);
   const cands=ch.cands(ids,G0);
   if(!cands.length)return {status:'none'};
-  const rng=mulberry(seed||12345),trials=[];
-  for(let i=0;i<40;i++){const objs=perturbed(base,rng,false);trials.push({objs,G:evalAll(objs)});}
+  const rng=mulberry(seed||12345),trials=[],amp=ampli(base);
+  for(let i=0;i<40;i++){const objs=perturbed(base,rng,false,amp);trials.push({objs,G:evalAll(agrandie(objs,4096))});}
   let fail=null,undef=false,stat=false;
   for(const c of cands){
     let defined=0,bad=null;
@@ -387,7 +404,7 @@ function runCheck(ch,base,seed){
     if(bad){if(!fail)fail={cand:c,objs:bad.objs};continue;}
     if(defined<12){undef=true;continue;}
     if(ch.mustMove){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
-      for(let i=0;i<14;i++){const p=evalAll(perturbed(base,rng,true)).get(c[0]);if(!p.ok)continue;x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y);}
+      for(let i=0;i<14;i++){const p=evalAll(perturbed(base,rng,true,Math.max(amp,60))).get(c[0]);if(!p.ok)continue;x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y);}
       if(!(Math.hypot(x1-x0,y1-y0)>15)){stat=true;continue;}}
     return {status:'ok',cand:c};
   }
@@ -396,7 +413,7 @@ function runCheck(ch,base,seed){
   return {status:undef?'undef':'none'};
 }
 //</engine>
-if(typeof module!=='undefined'&&typeof document==='undefined'){module.exports={evalAll,inter,runCheck,CH,perturbed,mulberry};return;}
+if(typeof module!=='undefined'&&typeof document==='undefined'){module.exports={evalAll,inter,runCheck,CH,perturbed,mulberry,agrandie,ampli};return;}
 
 /* ================= interface ================= */
 const $=id=>document.getElementById(id);
@@ -497,7 +514,7 @@ function makePoint(w){
     for(let i=0;i<near.length;i++)for(let j=i+1;j<near.length;j++){
       const A=near[i],B=near[j],P=inter(A.g,B.g);
       P.forEach((p,k)=>{if(!p)return;const d=dist(p,w);if(d<bd){bd=d;best={o1:A.o.id,o2:B.o.id,i:k,p};}});}
-    if(best){const ex=hitPoint(best.p,3);if(ex)return ex.id;return add({t:'pt',k:'int',o1:best.o1,o2:best.o2,i:best.i});}}
+    if(best){const ex=hitPoint(best.p,3);if(ex)return ex.id;return add(avecAutre({t:'pt',k:'int',o1:best.o1,o2:best.o2,i:best.i}));}}
   if(near.length>=1)return add({t:'pt',k:'on',o:near[0].o.id,u:paramOn(near[0].g,w)});
   return add({t:'pt',k:'free',x:w.x,y:w.y});
 }
@@ -507,7 +524,11 @@ function snapInter(w,r,lim){const near=nearCurves(w,r);let best=null,bd=lim;
   for(let i=0;i<near.length;i++)for(let j=i+1;j<near.length;j++){const A=near[i],B=near[j],P=inter(A.g,B.g);
     P.forEach((p,k)=>{if(!p)return;const d=dist(p,w);if(d<bd){bd=d;best={o1:A.o.id,o2:B.o.id,i:k,p};}});}
   return best;}
-function addInter(o1,o2,i,p){const ex=hitPoint(p,3);if(ex)return ex.id;return add({t:'pt',k:'int',o1,o2,i});}
+// Si l'autre intersection des deux lignes est un point existant, on le note : le nouveau point est « l'autre » (voir evalOne).
+function avecAutre(o){const G=evalAll(st.objs),P=inter(G.get(o.o1),G.get(o.o2)),r=P[1-o.i];
+  if(r&&P[o.i]){const q=st.objs.find(x=>x.t==='pt'&&G.get(x.id).ok&&Math.hypot(G.get(x.id).x-r.x,G.get(x.id).y-r.y)<1e-6*(1+Math.hypot(r.x,r.y)));if(q)o.autre=q.id;}
+  return o;}
+function addInter(o1,o2,i,p){const ex=hitPoint(p,3);if(ex)return ex.id;return add(avecAutre({t:'pt',k:'int',o1,o2,i}));}
 function pointAt(w){const h=hitPoint(w);return h?h.id:makePoint(w);}
 function exists(pred){return st.objs.some(pred);}
 function click(w){
@@ -649,7 +670,7 @@ function check(){
     st.flash={ids:r.cand,ok:true};st.done[ch.id]=true;saveDone();renderList();
     const libres=st.objs.filter(o=>o.t==='pt'&&!o.lock&&(o.k==='free'||o.k==='on')).map(o=>o.name);
     const lies=st.objs.filter(o=>o.t==='pt'&&(o.k==='int'||o.k==='mid')).map(o=>o.name);
-    setVerdict('ok','La propriété a tenu pendant 40 déplacements au hasard des points libres. Avec '+names(r.cand)+', vous avez '+ch.shape+' par construction.'
+    setVerdict('ok','La propriété a tenu à chacun des quarante déplacements au hasard des points libres où la figure existait encore. Avec '+names(r.cand)+', vous avez '+ch.shape+' par construction.'
       +' Points que l\'on peut bouger : '+(libres.join(', ')||'aucun')+'. Points entièrement déterminés : '+(lies.join(', ')||'aucun')+'.','C\'est une figure.');
     refresh();return;
   }

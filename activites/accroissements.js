@@ -56,7 +56,7 @@ export const html = `
 ` + suite(
   "Prendre <i>c</i> pour le milieu de [<i>a</i> ; <i>b</i>], ou croire qu'il est unique. Pour <i>x</i>³ − 3<i>x</i> sur [−2 ; 2], la corde a pour pente 1 et l'équation 3<i>c</i>² − 3 = 1 a deux solutions, <i>c</i> = ±2/√3 ≈ ±1,155 ; aucune n'est le milieu 0, où la dérivée vaut −3. L'autre erreur est d'oublier l'hypothèse de dérivabilité en tout point intérieur.",
   "Le chapitre de Maths Sup <a href=\"#cours/ma-09\">Dérivabilité et convexité</a> démontre le théorème de Rolle, l'égalité et l'inégalité des accroissements finis. Dans l'édifice : <a href=\"#ar-deriv.de-rolle\">Théorème de Rolle</a>, <a href=\"#ar-deriv.de-taf\">Égalité des accroissements finis</a> et <a href=\"#ar-deriv.de-iaf\">Inégalité des accroissements finis</a>.",
-  "Les bornes <i>a</i> et <i>b</i> avancent par pas de 0,05. La dérivée est donnée par sa formule ; les points <i>c</i> sont obtenus en repérant les changements de signe de <i>f</i>′(<i>x</i>) − pente sur 2 000 points entre <i>a</i> et <i>b</i>, puis par dichotomie, et sont arrondis à 10⁻³. Rien n'est enregistré ni envoyé.");
+  "Les bornes <i>a</i> et <i>b</i> avancent par pas de 0,05. La dérivée est donnée par sa formule ; les points <i>c</i> sont les solutions de l'équation <i>f</i>′(<i>c</i>) = pente, résolue par sa formule (racine carrée, quotient ou arc cosinus) puis restreinte à l'intervalle ouvert ]<i>a</i> ; <i>b</i>[, et sont arrondis à 10⁻³. Rien n'est enregistré ni envoyé.");
 
 const FN = [
   { nom: 'x³ − 3x', f: x => x * x * x - 3 * x, d: x => 3 * x * x - 3, vx: [-2.6, 2.6], vy: [-4.5, 4.5], a: -2, b: 2 },
@@ -75,11 +75,16 @@ export function monter(racine) {
     if (k === 'a') E.a = Math.min(val, E.b - 0.1); else E.b = Math.max(val, E.a + 0.1); E.a = Math.round(E.a * 20) / 20; E.b = Math.round(E.b * 20) / 20; };
   q('#af-a').addEventListener('input', e => { regler('a', +e.target.value); S.planifier(); });
   q('#af-b').addEventListener('input', e => { regler('b', +e.target.value); S.planifier(); });
-  function racines(F, a, b, m) { const g = x => F.d(x) - m, R = [], N = 2000; let x0 = a + (b - a) / N * 0.5, g0 = g(x0);
-    for (let i = 1; i < N; i++) { const x1 = a + (b - a) * (i + 0.5) / N, g1 = g(x1);
-      if (isFinite(g0) && isFinite(g1) && (g0 === 0 || g0 * g1 < 0)) { let u = x0, w = x1; if (g0 !== 0) { for (let k = 0; k < 60; k++) { const mi = (u + w) / 2; if (g(u) * g(mi) <= 0) w = mi; else u = mi; } } else w = u;
-        const c = (u + w) / 2; if (F.angle === undefined || Math.abs(c - F.angle) > 1e-6) if (!R.length || Math.abs(R[R.length - 1] - c) > 1e-6) R.push(c); }
-      x0 = x1; g0 = g1; } return R; }
+  // Points c de ]a ; b[ où f′(c) = m, par résolution exacte de l'équation (aucun échantillonnage : audit du 29 nov. 2026).
+  const SOL = [
+    m => { const t = (m + 3) / 3; return t < 0 ? [] : [-Math.sqrt(t), Math.sqrt(t)]; },          // 3c² − 3 = m
+    m => [m / 2],                                                                                // 2c = m
+    m => { if (Math.abs(m) > 1) return []; const t = Math.acos(m), R = []; for (let k = -3; k <= 3; k++) R.push(t + 2 * k * Math.PI, -t + 2 * k * Math.PI); return R; },   // cos c = m
+    m => [],                                                                                     // |x| : f′ vaut ±1 hors de 0 ; le cas « tous » est traité à part
+  ];
+  function racines(F, a, b, m) { const R = [];
+    for (const c of SOL[FN.indexOf(F)](m).sort((x, y) => x - y)) if (c > a + 1e-9 && c < b - 1e-9 && (!R.length || c - R[R.length - 1] > 1e-9)) R.push(c);
+    return R; }
   function rendre(C) {
     const F = FN[E.fn], { a, b } = E, m = (F.f(b) - F.f(a)) / (b - a);
     for (const k of ['a', 'b']) { const sl = q('#af-' + k); sl.min = F.vx[0] + 0.2; sl.max = F.vx[1] - 0.2; if (Math.abs(+sl.value - E[k]) > 1e-9) sl.value = E[k]; ecrire(q('#af-' + k + 'v'), fr(E[k], 2)); }
