@@ -152,6 +152,14 @@ périmées sont refaites), relancer `sh construire.sh` (la ligne doit dire « N 
 `identite/apercus/` au commit du dépôt. Ne jamais pousser un dépôt qui laisse « à fabriquer » pour ses propres pages ;
 si la ligne signale des pages d'autres domaines (activités, édifice, annales), ne pas les fabriquer et le signaler à
 l'auteur. Vaut aussi pour tout ajout d'UE ou de niveau et tout changement de titre.
+6. **Termes de l'Index (règle du 29 nov. 2026, `MEMO_atlas_apropos.md` §105).** L'Index et la carte « Dans les cours » du
+lexique ne gardent que les termes relevés dans un bloc « Définition » du PDF. Après le dépôt ou la réécriture d'un
+chapitre : `sh construire.sh`, puis `python3 outils/index_tirage.py <graine> 30`, et vérifier à la lecture que chaque terme
+tiré est défini à la page indiquée. Sinon, dans `outils/cours-termes-exclus.txt` : `chapitre : terme` pour un mot en
+rouge qui n'est pas défini, `+ chapitre : terme` pour une vraie définition donnée dans un paragraphe (hors bloc
+Définition). Un mot que le chapitre définit et qui a un autre sens ailleurs reçoit un libellé dans
+`outils/cours-termes-alias.txt` (`me-06 : chemin => chemin (graphe)`). Les 190 lignes ajoutées en fin de
+`cours-termes-exclus.txt` par la conversation À propos le 29 nov. (décision de l'auteur) ne se retirent pas.
 
 ### 22. Verser une feuille d'exercices
 
