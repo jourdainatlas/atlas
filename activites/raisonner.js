@@ -5,6 +5,8 @@ export const cssRaison = `
 /* Réponse juste : pastille verte pleine et bandeau teinté (demande de l'auteur, 29 nov. 2026). */
 .activites-act .jeu .jeu-message.gagne { color: var(--encre); font-weight: 400; background: color-mix(in srgb, var(--tan) 10%, var(--surface)); border-top: 2px solid var(--tan); }
 .activites-act .jeu .jeu-message.gagne::before { content: '✓ Juste'; display: inline-block; margin: 0 10px 2px 0; padding: 4px 13px; border-radius: 999px; background: var(--tan); color: var(--surface); font: 700 14px/1.2 var(--f-ui); letter-spacing: .02em; vertical-align: 1px; white-space: nowrap; }
+/* « À retenir » et explications : même largeur que le bandeau du message, sans marge blanche autour (demande de l'auteur, 29 nov. 2026). */
+.activites-act .jeu .er-retenir, .activites-act .jeu .cx-retenir, .activites-act .jeu .im-detail { margin: 0; padding: 12px 16px 14px; border-left: 0; border-top: 1px solid color-mix(in srgb, var(--tan) 35%, var(--filet)); background: color-mix(in srgb, var(--tan) 5%, var(--surface)); }
 /* Réponse fausse : pastille rouge pleine, symétrique de la verte. Le vert et le rouge jugent la RÉPONSE du joueur ; ce qui est
    mathématiquement fautif dans l'énoncé (la ligne fautive de « Trouver l'erreur ») est marqué en ambre, jamais en rouge. */
 .activites-act .jeu .jeu-message.faux { color: var(--encre); font-weight: 400; background: color-mix(in srgb, var(--rouge) 9%, var(--surface)); border-top: 2px solid var(--rouge); }

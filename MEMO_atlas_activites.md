@@ -1683,3 +1683,5 @@ RÈGLE : toute teinte employée pour du texte dans une activité se contrôle su
 - Hors domaine, transmis par l'audit : chapitres de cours où manquent des résultats cités, bouton « Exécuter » de l'atelier Python, olive de la barre.
 
 **Leçon de méthode.** Dans un remplacement fait par script, ne jamais ajouter un commentaire `//` au milieu d'une ligne qui porte plusieurs instructions : il avale la suite (arrivé dans `jour.js`, vu par `node --check`). Employer `/* … */`.
+
+**Retouche du même jour (demande de l'auteur).** L'encadré « À retenir » (et le détail des deux sens dans « Nécessaire ou suffisant ? ») n'a plus de marge blanche ni de filet à gauche : il occupe toute la largeur du cadre, sous le bandeau du message, séparé de lui par un filet fin (`cssRaison`).
