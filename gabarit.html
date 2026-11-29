@@ -2119,6 +2119,29 @@ table.grille button.pli-ann:hover { border-color: var(--encre); }
 @media (max-width: 350px) { .marque { letter-spacing: .04em; gap: 6px; font-size: 16px; } .chercher-tout, .bouton-theme, .signaler { width: 32px; height: 32px; } .chercher-tout { margin-left: 4px !important; } .partager { margin-left: 4px; padding: 3px 7px; font-size: 12px; } }
 /* Formules centrées trop larges (téléphone) : défilement horizontal plutôt que débordement. */
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+/* Exercices : formule centrée plus large que la carte (audit du 28 nov.) — une ombre au bord droit signale qu'elle
+   défile ; elle disparaît en fin de défilement (classes posées par ExoFormulesDefilantes). L'ombre intérieure d'un
+   conteneur qui défile reste fixe. */
+.exo .kx { display: inline-block; max-width: 100%; overflow: hidden; vertical-align: bottom; white-space: nowrap; }   /* formule pas encore composée (hors de l'écran) : sa source LaTeX ne déborde pas, comme .pg .kx */
+.exo .katex.katex-large { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding-bottom: 2px; }
+.katex-large.defile { box-shadow: inset -16px 0 12px -12px rgba(60, 40, 15, .38); } .katex-large.defile.fin { box-shadow: none; }
+.katex-display.defile { box-shadow: inset -16px 0 12px -12px rgba(60, 40, 15, .38); }
+.katex-display.defile.fin { box-shadow: none; }
+:root[data-theme="dark"] :is(.katex-display, .katex-large).defile:not(.fin) { box-shadow: inset -16px 0 12px -12px rgba(0, 0, 0, .85); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.katex-display, .katex-large).defile:not(.fin) { box-shadow: inset -16px 0 12px -12px rgba(0, 0, 0, .85); } }
+.filtres-bascule { display: none; }
+:root[data-theme="dark"] .niveaux-diff button { border-color: var(--arete); }
+:root[data-theme="dark"] .niveaux-diff .difficulte i:not(.plein) { border-color: var(--encre-3); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .niveaux-diff button { border-color: var(--arete); } :root:not([data-theme="light"]) .niveaux-diff .difficulte i:not(.plein) { border-color: var(--encre-3); } }
+@media (max-width: 860px) {
+  .filtres-bascule { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 2px; border: 0; background: none; color: var(--encre); font: 600 15px var(--f-ui); cursor: pointer; }
+  .filtres-bascule svg { width: 18px; height: 18px; flex: none; color: var(--encre-3); }
+  .filtres-bascule span { margin-left: auto; color: var(--encre-3); }
+  .filtres.replie { gap: 0; padding-top: 6px; padding-bottom: 6px; }
+  .filtres.replie > :not(.filtres-bascule) { display: none; }
+  .banque .lecteur-raccourci.masque { visibility: hidden; }
+  .exo-tete .partage-exo span { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
@@ -4769,7 +4792,7 @@ function pageChapitre(c, tous) {
 }
 
 /* ---- Exercices */
-const etatExo = { vue: 'exercice', niveauVu: '', niveaux: new Set(), diff: new Set(), types: new Set(), themes: new Set(), suivi: new Set(), q: '', noeud: '', feuille: '', ex: '', cible: '', montres: 15 };
+const etatExo = { filtresOuverts: false, vue: 'exercice', niveauVu: '', niveaux: new Set(), diff: new Set(), types: new Set(), themes: new Set(), suivi: new Set(), q: '', noeud: '', feuille: '', ex: '', cible: '', montres: 15 };
 const sansAccents = t => String(t).normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 // Nombre d'exercices d'un nœud : compté sur l'index s'il est chargé, sinon lu dans le compte gardé dans la page.
 function nombreExosNoeud(id) {
@@ -4953,7 +4976,10 @@ function vueExercices(E, enChargement) {
   for (const m of etatExo.themes) if (!compte.has(m)) compte.set(m, 0);
   const themes = [...compte.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'fr'));
   const typesPresents = (E.types || []).filter(t => etatExo.types.has(t) || sansTypes.some(e => (e.types || []).includes(t)));
-  let h = '<div class="banque"><aside class="filtres carte" aria-label="Filtres"><button type="button" class="cote-retour" data-vers-resultats>↓ Aller aux exercices</button>';
+  // Téléphone (audit du 28 nov.) : arrivé sur une feuille ou un exercice précis, le panneau de recherche (≈ 1 400 px)
+  // est replié derrière une barre « Rechercher et filtrer » ; sur ordinateur, la classe est sans effet.
+  const replie = (etatExo.feuille || etatExo.ex) && !etatExo.filtresOuverts;
+  let h = `<div class="banque"><aside class="filtres carte${replie ? ' replie' : ''}" aria-label="Filtres"><button type="button" class="filtres-bascule" data-filtres-bascule aria-expanded="${!replie}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Rechercher et filtrer<span aria-hidden="true">${replie ? '▾' : '▴'}</span></button><button type="button" class="cote-retour" data-vers-resultats>↓ Aller aux exercices</button>`;
   const actifsExo = etatExo.q || etatExo.suivi.size || etatExo.themes.size || etatExo.diff.size || etatExo.types.size || etatExo.niveaux.size;
   // Corbeille : efface d'un clic la recherche tapée et les filtres cochés (même effet que le lien au-dessus des résultats).
   h += `<div><div class="tete-recherche"><h3 class="titre-bloc">Rechercher</h3>${actifsExo ? `<button type="button" class="bouton effacer-recherche-exo" data-reinit="1" title="Effacer la recherche et les filtres" aria-label="Effacer la recherche et les filtres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg><span>Effacer</span></button>` : ''}</div><input class="recherche-exo" type="search" data-filtre="q" value="${esc(etatExo.q).replace(/"/g, '&quot;')}" placeholder="suites terminale, exercice 6 MPSI…" aria-label="Rechercher un exercice par thème, par mot ou par numéro" list="themes-exo"><datalist id="themes-exo">${themes.map(([m]) => `<option value="${esc(m)}">`).join('')}</datalist></div>`;
@@ -6821,6 +6847,35 @@ const PJ_ICONE = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="t
 // Partager un exercice : l'adresse ouvre la page Exercices filtrée sur sa feuille et descend jusqu'à lui.
 const adresseExoFeuille = e => `${ADRESSE_SITE}#exercices/feuille/${e.feuille}/${e.id}`;
 const PARTAGE_ICONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// Formules centrées qui débordent de la carte (téléphone) : classe « defile », et « fin » une fois au bout ;
+// bouton flottant « Rechercher et filtrer ↑ » masqué tant que le panneau des filtres est à l'écran (audit du 28 nov.).
+const ExoFormulesDefilantes = {
+  marquer() {
+    // formule en ligne insécable plus large que la carte (matrice, \\left…\\right) : elle défile dans sa ligne
+    for (const k of document.querySelectorAll('#rubrique .exo .katex:not(.katex-display .katex)')) {
+      if (k.classList.contains('katex-large')) continue;
+      const ex = k.closest('.exo'); if (ex && k.getBoundingClientRect().right > ex.getBoundingClientRect().right - 8) k.classList.add('katex-large');
+    }
+    for (const k of document.querySelectorAll('#rubrique .katex-display, #rubrique .katex-large')) {
+      const d = k.scrollWidth > k.clientWidth + 1;
+      k.classList.toggle('defile', d); k.classList.toggle('fin', d && k.scrollLeft + k.clientWidth >= k.scrollWidth - 2);
+    }
+    ExoFormulesDefilantes.bouton();
+  },
+  bouton() {
+    const f = document.querySelector('#rubrique .banque .filtres'), b = document.querySelector('#rubrique .banque .lecteur-raccourci');
+    if (f && b) { const r = f.getBoundingClientRect(); b.classList.toggle('masque', r.bottom > 40 && r.top < innerHeight); }
+  },
+  attente: 0,
+  plus_tard() { clearTimeout(ExoFormulesDefilantes.attente); ExoFormulesDefilantes.attente = setTimeout(ExoFormulesDefilantes.marquer, 250); }
+};
+document.addEventListener('scroll', ev => {
+  const k = ev.target;
+  if (k instanceof Element && k.classList.contains('defile')) k.classList.toggle('fin', k.scrollLeft + k.clientWidth >= k.scrollWidth - 2);
+  else if (k === document) ExoFormulesDefilantes.bouton();
+}, { capture: true, passive: true });
+addEventListener('resize', ExoFormulesDefilantes.plus_tard, { passive: true });
+if (document.getElementById('rubrique')) new MutationObserver(ExoFormulesDefilantes.plus_tard).observe(document.getElementById('rubrique'), { childList: true, subtree: true });
 const partageExoBouton = e => `<button type="button" class="partage-exo" data-partage-exo="${e.id}" data-url="${adresseExoFeuille(e)}" title="Partager : copier le lien de l'exercice ${e.numero}, qui ouvre sa feuille à cet exercice" aria-label="Partager l'exercice ${e.numero}">${PARTAGE_ICONE}<span>Partager</span></button>`;
 // Lien « Dans les annales » d'une page de chapitre : le moteur des annales s'ouvre sur ce thème.
 document.addEventListener('click', ev => { const a = ev.target.closest?.('a[data-rech-q]'); if (a && typeof etatRech === 'object') { etatRech.q = a.dataset.rechQ; etatRech.montres = 12; } }, true);
@@ -7434,7 +7489,8 @@ $('#rubrique').addEventListener('click', ev => {
   const fi = t.closest('[data-filiere]'); if (fi) { etatAnn.filiere = fi.dataset.filiere; etatAnn.cle = ''; rafraichirRubrique(); return; }
   const ca = t.closest('.case[data-cle]'); if (ca) { etatAnn.cle = etatAnn.cle === ca.dataset.cle ? '' : ca.dataset.cle; rafraichirRubrique(); const s = $('#rubrique .tiroir'); if (s) s.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
   // Téléphone, banque d'exercices : on revient à la même position si la recherche n'a pas changé.
-  if (t.closest('[data-vers-filtres]')) { const s = $('#rubrique .filtres'); if (s) { posExo = { y: window.scrollY, sig: signatureExo() }; s.scrollIntoView({ block: 'start', behavior: 'smooth' }); } return; }
+  if (t.closest('[data-filtres-bascule]')) { etatExo.filtresOuverts = !$('#rubrique .filtres')?.classList.contains('replie') ? false : true; const s = $('#rubrique .filtres'); if (s) { s.classList.toggle('replie', !etatExo.filtresOuverts); const b = s.querySelector('[data-filtres-bascule]'); b.setAttribute('aria-expanded', etatExo.filtresOuverts); b.lastElementChild.textContent = etatExo.filtresOuverts ? '▴' : '▾'; } return; }
+  if (t.closest('[data-vers-filtres]')) { if (etatExo.feuille || etatExo.ex) { etatExo.filtresOuverts = true; const s = $('#rubrique .filtres'); s?.classList.remove('replie'); const b = s?.querySelector('[data-filtres-bascule]'); if (b) { b.setAttribute('aria-expanded', 'true'); b.lastElementChild.textContent = '▴'; } } const s = $('#rubrique .filtres'); if (s) { posExo = { y: window.scrollY, sig: signatureExo() }; s.scrollIntoView({ block: 'start', behavior: 'smooth' }); } return; }
   if (t.closest('[data-vers-resultats]')) {
     if (posExo && posExo.sig === signatureExo()) window.scrollTo({ top: posExo.y, behavior: 'smooth' });
     else { const s = $('#rubrique .resultats'); if (s) s.scrollIntoView({ block: 'start', behavior: 'smooth' }); }

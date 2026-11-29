@@ -47,9 +47,15 @@
   corrige: |
     **1.** $f$ est continue, bornée et intégrable, donc dans tous les $L^{p}$, et $g$ aussi. Par le théorème 1, $f * g \in L^{p}$ pour $1 \leqslant p \leqslant +\infty$ (avec $f \in L^{1}$, $g \in L^{p}$), et $f * g$ est continue (avec $f \in L^{1}$, $g \in L^{\infty}$).
 
-    **2.** Même raisonnement. Pour $x \geqslant 0$ et $a \neq b$, en coupant en $t < 0$, $0 \leqslant t \leqslant x$ et $t > x$, 
-    $$g_{a} * g_{b}(x) = \frac{\mathrm{e}^{-ax}}{a + b} + \frac{\mathrm{e}^{-bx} - \mathrm{e}^{-ax}}{a - b} + \frac{\mathrm{e}^{-bx}}{a + b} = \boxed{\frac{2b\,\mathrm{e}^{-a|x|} - 2a\,\mathrm{e}^{-b|x|}}{b^{2} - a^{2}}}\text{,}$$
-     par parité pour $x < 0$ (exercice 6). Pour $a = b$, le même découpage donne $\boxed{g_{a} * g_{a}(x) = \big(|x| + \dfrac{1}{a}\big)\mathrm{e}^{-a|x|}}$, limite de la formule précédente quand $b \to a$.
+    **2.** Même raisonnement. Pour $x \geqslant 0$, on écrit $g_{a} * g_{b}(x) = \mathop{\displaystyle \int_{\mathbb{R}}}\mathrm{e}^{-a|x - t|}\mathrm{e}^{-b|t|}\,\mathrm{d} t$ et l'on coupe en $t < 0$, $0 \leqslant t \leqslant x$ et $t > x$ : 
+    $$\int_{-\infty}^{0}\mathrm{e}^{-a(x - t)}\mathrm{e}^{bt}\,\mathrm{d} t = \frac{\mathrm{e}^{-ax}}{a + b}, \qquad \int_{x}^{+\infty}\mathrm{e}^{-a(t - x)}\mathrm{e}^{-bt}\,\mathrm{d} t = \mathrm{e}^{ax}\frac{\mathrm{e}^{-(a + b)x}}{a + b} = \frac{\mathrm{e}^{-bx}}{a + b},$$
+
+    $$\int_{0}^{x}\mathrm{e}^{-a(x - t)}\mathrm{e}^{-bt}\,\mathrm{d} t = \mathrm{e}^{-ax}\int_{0}^{x}\mathrm{e}^{(a - b)t}\,\mathrm{d} t = \begin{cases} \dfrac{\mathrm{e}^{-bx} - \mathrm{e}^{-ax}}{a - b} & \text{si } a \neq b, \\[2mm] x\mathrm{e}^{-ax} & \text{si } a = b. \end{cases}$$
+     Pour $a \neq b$, en sommant (vérifié avec sympy), 
+    $$g_{a} * g_{b}(x) = \frac{\mathrm{e}^{-ax}}{a + b} + \frac{\mathrm{e}^{-bx} - \mathrm{e}^{-ax}}{a - b} + \frac{\mathrm{e}^{-bx}}{a + b} = \boxed{\frac{2b\,\mathrm{e}^{-a|x|} - 2a\,\mathrm{e}^{-b|x|}}{b^{2} - a^{2}}},$$
+     par parité pour $x < 0$. Pour $a = b$, la somme vaut $\dfrac{\mathrm{e}^{-ax}}{2a} + x\mathrm{e}^{-ax} + \dfrac{\mathrm{e}^{-ax}}{2a}$, d'où 
+    $$\boxed{g_{a} * g_{a}(x) = \Big(|x| + \frac{1}{a}\Big)\mathrm{e}^{-a|x|}},$$
+     limite de la formule précédente quand $b \to a$.
 - id: "l3-in-09-03"
   feuille: "f-l3-in-09"
   numero: 3
@@ -81,7 +87,13 @@
 
     **2.** Pour $x \geqslant 0$, $\mathop{\displaystyle \int_{0}^{x}}\mathrm{e}^{\alpha(x - t)}\mathrm{e}^{\beta t}\,\mathrm{d} t = \boxed{\dfrac{\mathrm{e}^{\alpha x} - \mathrm{e}^{\beta x}}{\alpha - \beta}}$ si $\alpha \neq \beta$, et $x\mathrm{e}^{\alpha x}$ si $\alpha = \beta$ ; la convolée est nulle pour $x < 0$.
 
-    **3.** $f * f(x) = \mathop{\displaystyle \int} f(x - y)f(y)\,\mathrm{d} y$ est nulle si $x < 2$. Pour $x \geqslant 2$, l'intégrande est non nul pour $1 \leqslant y \leqslant x - 1$, et la décomposition $\dfrac{1}{(x - y)^{2}y^{2}} = \dfrac{1}{x^{2}}\big(\dfrac{1}{y} + \dfrac{1}{x - y}\big)^{2}$ donne 
+    **3.** $f * f(x) = \mathop{\displaystyle \int} f(x - y)f(y)\,\mathrm{d} y$ est nulle si $x < 2$. Pour $x \geqslant 2$, l'intégrande est non nul pour $1 \leqslant y \leqslant x - 1$, et la décomposition 
+    $$\frac{1}{(x - y)^{2}y^{2}} = \frac{1}{x^{2}}\Big(\frac{1}{y} + \frac{1}{x - y}\Big)^{2} = \frac{1}{x^{2}}\Big(\frac{1}{y^{2}} + \frac{1}{(x - y)^{2}} + \frac{2}{x}\Big(\frac{1}{y} + \frac{1}{x - y}\Big)\Big)$$
+     se primitive terme à terme entre $y = 1$ et $y = x - 1$ : 
+    $$\int_{1}^{x-1}\frac{\mathrm{d} y}{y^{2}} = \Big[-\frac{1}{y}\Big]_{1}^{x-1} = \frac{x - 2}{x - 1}, \qquad \int_{1}^{x-1}\frac{\mathrm{d} y}{(x - y)^{2}} = \Big[\frac{1}{x - y}\Big]_{1}^{x-1} = \frac{x - 2}{x - 1},$$
+
+    $$\int_{1}^{x-1}\Big(\frac{1}{y} + \frac{1}{x - y}\Big)\mathrm{d} y = \Big[\ln\frac{y}{x - y}\Big]_{1}^{x-1} = 2\ln(x - 1).$$
+     En sommant, on obtient 
     $$f * f(x) = \frac{2}{x^{2}}\Big(\frac{x - 2}{x - 1} + \frac{2\ln(x - 1)}{x}\Big)\chi_{[2, +\infty[}(x),$$
      formule confirmée numériquement en $x = 3{,}5$ (valeur $0{,}18344$).
 - id: "l3-in-09-04"
@@ -95,13 +107,13 @@
   notions: [produit-convolution, localement-integrable]
   source: "Bibmath, exercice 7 ; Exo7 (fic00147), exercice 4"
   page_enonce: 1
-  page_corrige: 2
+  page_corrige: 3
   enonce: |
     **1.** Pour $m \in \mathbb{R}$ et $\sigma > 0$, soit $g_{m, \sigma}(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\mathrm{e}^{-(x - m)^{2}/(2\sigma^{2})}$. Justifier l'existence de $g_{m, \sigma} * g_{p, \tau}$, et la calculer. On rappelle que $\mathop{\displaystyle \int_{\mathbb{R}}}\mathrm{e}^{-x^{2}/2}\,\mathrm{d} x = \sqrt{2\pi}$.
 
     **2.** Pour $a$, $b > 0$, calculer $f * g$, où $f(x) = \mathrm{e}^{-a|x|^{2}/2}$ et $g(x) = \mathrm{e}^{-b|x|^{2}/2}$ sur $\mathbb{R}^{n}$.
   corrige: |
-    **1.** Ces gaussiennes sont intégrables et bornées : la convolée existe partout, est continue et d'intégrale $1$, c'est donc une densité de probabilité. Par l'exercice 6, $g_{m, \sigma} = \tau_{m}g_{0, \sigma}$, et $g_{m, \sigma} * g_{p, \tau} = \tau_{m + p}(g_{0, \sigma} * g_{0, \tau})$. Avec $s^{2} = \sigma^{2} + \tau^{2}$, on complète le carré : 
+    **1.** Ces gaussiennes sont intégrables et bornées : la convolée existe partout, est continue et d'intégrale $1$, c'est donc une densité de probabilité. Comme la convolution commute avec les translations, $g_{m, \sigma} = \tau_{m}g_{0, \sigma}$, et $g_{m, \sigma} * g_{p, \tau} = \tau_{m + p}(g_{0, \sigma} * g_{0, \tau})$. Avec $s^{2} = \sigma^{2} + \tau^{2}$, on complète le carré : 
     $$\frac{(x - t)^{2}}{2\sigma^{2}} + \frac{t^{2}}{2\tau^{2}} = \frac{x^{2}}{2s^{2}} + \frac{s^{2}}{2\sigma^{2}\tau^{2}}\Big(t - \frac{\tau^{2}x}{s^{2}}\Big)^{2},$$
      et l'intégrale en $t$ vaut $\sqrt{2\pi}\dfrac{\sigma\tau}{s}$. D'où $\boxed{g_{m, \sigma} * g_{p, \tau} = g_{m + p, \sqrt{\sigma^{2} + \tau^{2}}}}$ : les moyennes et les variances s'ajoutent.
 
@@ -124,7 +136,15 @@
     $$f^{*n}(x) = \frac{1}{(n - 1)!}\sum_{k = 0}^{n}(-1)^{k}\binom{n}{k}(x - k)_{+}^{n-1},$$
      où $y_{+} = \mathop{\displaystyle \max}(y, 0)$, avec la convention $(y_{+})^{0} = 0$ si $y \leqslant 0$ et $1$ si $y > 0$. Quelle est la régularité de $f^{*n}$ ? Tracer $f^{*1}$, $f^{*2}$ et $f^{*3}$.
   corrige: |
-    Par récurrence. Pour $n = 1$, la formule donne $(x)_{+}^{0} - (x - 1)_{+}^{0} = \chi_{]0, 1]}(x)$. Si elle vaut au rang $n$, $f^{*(n+1)}(x) = \mathop{\displaystyle \int_{x-1}^{x}}f^{*n}(y)\,\mathrm{d} y$, et $\mathop{\displaystyle \int_{x-1}^{x}}(y - k)_{+}^{n-1}\,\mathrm{d} y = \dfrac{(x - k)_{+}^{n} - (x - k - 1)_{+}^{n}}{n}$. En regroupant les termes en $(x - k)_{+}^{n}$ par la formule de Pascal $\dbinom{n}{k} + \dbinom{n}{k-1} = \dbinom{n+1}{k}$, on obtient la formule au rang $n + 1$. Pour $n \geqslant 2$, $f^{*n}$ est polynomiale de degré $n - 1$ sur chaque intervalle $[k, k + 1]$, nulle hors de $[0, n]$, et de classe $C^{n-2}$ : chaque convolution par $f$ gagne une dérivée.
+    $\triangleright$ *La formule, par récurrence.* Pour $n = 1$, la formule donne $(x)_{+}^{0} - (x - 1)_{+}^{0} = \chi_{]0, 1]}(x)$. Supposons-la vraie au rang $n$. Pour toute $h$ intégrable, $f * h(x) = \mathop{\displaystyle \int_{0}^{1}}h(x - y)\,\mathrm{d} y = \mathop{\displaystyle \int_{x-1}^{x}}h(u)\,\mathrm{d} u$, et 
+    $$\int_{x-1}^{x}(y - k)_{+}^{n-1}\,\mathrm{d} y = \frac{(x - k)_{+}^{n} - (x - k - 1)_{+}^{n}}{n}.$$
+     Donc, en posant $j = k + 1$ dans la seconde somme, 
+    $$f^{*(n+1)}(x) = \frac{1}{n!}\Big(\sum_{k = 0}^{n}(-1)^{k}\binom{n}{k}(x - k)_{+}^{n} + \sum_{j = 1}^{n+1}(-1)^{j}\binom{n}{j - 1}(x - j)_{+}^{n}\Big) = \frac{1}{n!}\sum_{j = 0}^{n+1}(-1)^{j}\binom{n + 1}{j}(x - j)_{+}^{n},$$
+     par la formule de Pascal $\dbinom{n}{j} + \dbinom{n}{j - 1} = \dbinom{n + 1}{j}$ (avec $\dbinom{n}{-1} = \dbinom{n}{n+1} = 0$) : c'est la formule au rang $n + 1$.
+
+    $\triangleright$ *Régularité.* La fonction $f^{*n}$ est polynomiale de degré au plus $n - 1$ sur chaque intervalle $[k, k + 1]$, et nulle hors de $[0, n]$. Pour $n \geqslant 2$, elle est continue, et $f^{*(n+1)}(x) = \mathop{\displaystyle \int_{x-1}^{x}}f^{*n}$ est dérivable, de dérivée 
+    $$\big(f^{*(n+1)}\big)' = f^{*n} - \tau_{1}f^{*n}.$$
+     Comme $f^{*2}$, fonction triangle, est continue, une récurrence montre que $f^{*n}$ est de classe $C^{n-2}$ pour $n \geqslant 2$ : chaque convolution par $f$ gagne une dérivée. Elle n'est pas de classe $C^{n-1}$, puisque $f^{*n}(x) = \dfrac{x^{n-1}}{(n - 1)!}$ sur $[0, 1]$ et $f^{*n} = 0$ sur $]-\infty, 0]$ : la dérivée d'ordre $n - 1$ saute en $0$.
 
     ![Figure](documents/figures/9797a1d6b15ac05b.svg)
 
@@ -140,7 +160,7 @@
   notions: [produit-convolution, localement-integrable, fonction-periodique, coefficient-binomial]
   source: "Bibmath, exercices 9, 10, 11, 12 et 14"
   page_enonce: 2
-  page_corrige: 3
+  page_corrige: 4
   enonce: |
     **1.** Soit $f$, $g \in L^{1}(\mathbb{R})$ et $a \in \mathbb{R}$. Montrer que $(\tau_{a}f) * g = f * (\tau_{a}g) = \tau_{a}(f * g)$.
 
@@ -158,7 +178,11 @@
 
     **3.** Avec $u = -y$, $f * g(-x) = \mathop{\displaystyle \int} f(-x + u)g(-u)\,\mathrm{d} u$ ; si $f$ et $g$ sont paires, c'est $f * g(x)$. Le même calcul montre que la convolée de deux fonctions impaires est paire, et celle d'une paire et d'une impaire est impaire. Si $A$ est une rotation, $|\det A| = 1$ et le changement de variable $y = Az$ donne $f * g(Ax) = \mathop{\displaystyle \int} f(A(x - z))g(Az)\,\mathrm{d} z = f * g(x)$ pour $f$, $g$ radiales.
 
-    **4.** Si $g$ est nulle hors de $[a, b]$, on développe $x^{m} = ((x - t) + t)^{m}$ par la formule du binôme sous l'intégrale sur $[a, b]$, ce qui est licite pour une somme finie.
+    **4.** Supposons $g$ nulle hors de $[a, b]$ (le cas où $f$ est à support compact est symétrique). Par la formule du binôme, $x^{m} = \big((x - t) + t\big)^{m} = \mathop{\displaystyle \sum_{k}}\dbinom{m}{k}(x - t)^{k}t^{m-k}$, d'où 
+    $$x^{m}(f * g)(x) = \int_{a}^{b}x^{m}f(x - t)g(t)\,\mathrm{d} t = \sum_{k = 0}^{m}\binom{m}{k}\int_{a}^{b}(x - t)^{k}f(x - t)\,t^{m-k}g(t)\,\mathrm{d} t,$$
+     c'est-à-dire 
+    $$x^{m}(f * g)(x) = \sum_{k = 0}^{m}\binom{m}{k}(x^{k}f) * (x^{m-k}g)(x).$$
+     L'échange de la somme et de l'intégrale est licite, la somme étant finie et chaque intégrande continu sur le segment $[a, b]$.
 - id: "l3-in-09-07"
   feuille: "f-l3-in-09"
   numero: 7
@@ -170,7 +194,7 @@
   notions: [produit-convolution, localement-integrable]
   source: "Bibmath, exercices 16 et 23 ; Féjoz (exosIntegration), exercice 6.1 (d), reporté de la feuille 5"
   page_enonce: 2
-  page_corrige: 3
+  page_corrige: 4
   enonce: |
     *$L^{1}(\mathbb{R})$ n'a pas d'élément neutre.* On suppose qu'il existe $f \in L^{1}(\mathbb{R})$ telle que $f * g = g$ pour toute $g \in L^{1}(\mathbb{R})$.
 
@@ -184,7 +208,7 @@
 
     **2.** Prenons $g_{k} = k\chi_{[0, 1/k]}$. Par le théorème 2, $f * g_{k} \to f$ dans $L^{1}$ ; or $f * g_{k} = g_{k}$, qui tend vers $0$ presque partout. Une sous-suite convergeant presque partout vers $f$, $f = 0$ presque partout, et alors $f * g = 0 \neq g$.
 
-    **3.** Avec $g(x) = \mathrm{e}^{-x^{2}}$, $\widehat{g}$ ne s'annule pas (feuille 5, exercice 18), et l'exercice 25 donne $\widehat{f}\,\widehat{g} = \widehat{g}$, donc $\widehat{f} = 1$, ce qui contredit $\widehat{f}(\xi) \to 0$ (chapitre 5, prop. 5). La masse de Dirac $\delta_{0}$ est l'élément neutre naturel (exercice 24), mais ce n'est pas une fonction.
+    **3.** Avec $g(x) = \mathrm{e}^{-x^{2}}$, $\widehat{g}$ ne s'annule pas (c'est une gaussienne), et la relation $\widehat{f * g} = \widehat{f}\,\widehat{g}$ donne $\widehat{f}\,\widehat{g} = \widehat{g}$, donc $\widehat{f} = 1$, ce qui contredit $\widehat{f}(\xi) \to 0$ (chapitre 5, prop. 5). La masse de Dirac $\delta_{0}$ est l'élément neutre naturel, mais ce n'est pas une fonction.
 - id: "l3-in-09-08"
   feuille: "f-l3-in-09"
   numero: 8
@@ -221,7 +245,7 @@
   notions: [produit-convolution, support-fonction]
   source: "Lyon 1 (TD07 2020), exercices 23 et 24 ; Bibmath, exercices 20 et 21"
   page_enonce: 3
-  page_corrige: 4
+  page_corrige: 5
   enonce: |
     **1.** Montrer que $\rho_{\varepsilon} \geqslant 0$, $\rho_{\varepsilon}(x) = 0$ si $|x| \geqslant \varepsilon$, et $\mathop{\displaystyle \int}\rho_{\varepsilon} = 1$. Donner un exemple de fonction $\rho$.
 
@@ -250,7 +274,7 @@
   notions: [produit-convolution, support-fonction]
   source: "Bibmath, exercice 15"
   page_enonce: 3
-  page_corrige: 4
+  page_corrige: 5
   enonce: |
     Pour $f : \mathbb{R}^{d} \to \mathbb{R}$ mesurable, on note $\mathrm{Supp}(f)$ l'adhérence de $\{f \neq 0\}$, et $\mathrm{EssSupp}(f)$ l'ensemble des $x$ tels que, pour tout $r > 0$, $f$ n'est pas presque partout nulle sur $B(x, r)$ (*support essentiel*).
 
@@ -276,7 +300,7 @@
   notions: [produit-convolution, support-fonction]
   source: "Bibmath, exercice 19"
   page_enonce: 3
-  page_corrige: 5
+  page_corrige: 6
   enonce: |
     *Fonctions plateaux.* Soit $K$ un compact de $\mathbb{R}^{d}$ et $\Omega$ un ouvert contenant $K$. Pour $\alpha > 0$, soit $K_{\alpha} = \{x ; \mathrm{dist}(x, K) \leqslant \alpha\}$.
 
@@ -302,7 +326,7 @@
   notions: [produit-convolution, support-fonction]
   source: "Bibmath, exercices 5, 22 et 25"
   page_enonce: 3
-  page_corrige: 5
+  page_corrige: 6
   enonce: |
     *Moyennes glissantes.* Soit $f \in L^{p}(\mathbb{R})$, $1 \leqslant p \leqslant +\infty$, et $F(x) = \mathop{\displaystyle \int_{x}^{x+1}}f(y)\,\mathrm{d} y$.
 
@@ -312,9 +336,15 @@
 
     **3.** Soit $f \in L^{1}(\mathbb{R})$, $F(x) = \mathop{\displaystyle \int_{0}^{x}}f$ et $G_{h}(x) = \dfrac{F(x + h) - F(x)}{h}$. Montrer que $G_{h} \to f$ dans $L^{1}$ quand $h \to 0$.
   corrige: |
-    **1.** $F = f * \chi_{[-1, 0]}$, puisque $\chi_{[-1, 0]}(x - y) = 1$ si et seulement si $x \leqslant y \leqslant x + 1$. Pour $1 < p < +\infty$, $\chi_{[-1, 0]} \in L^{1} \cap L^{q}$ : $F$ est continue et tend vers $0$ à l'infini (th. 1), et $\lVert F \rVert_{p} \leqslant \lVert f \rVert_{p}$. Pour $p = 1$, $F$ est continue, $|F(x)| \leqslant \mathop{\displaystyle \int_{x}^{x+1}}|f| \to 0$ à l'infini, $\lVert F \rVert_{1} \leqslant \lVert f \rVert_{1}$ et $\lVert F \rVert_{\infty} \leqslant \lVert f \rVert_{1}$ ; comme $|F|^{q} \leqslant \lVert F \rVert_{\infty}^{q-1}|F|$, $F$ est dans tous les $L^{q}$. Pour $p = \infty$, $F$ est bornée et lipschitzienne, de constante $2\lVert f \rVert_{\infty}$, mais ne tend pas forcément vers $0$ : pour $f = 1$, $F = 1$.
+    **1.** $F = f * \chi_{[-1, 0]}$, puisque $\chi_{[-1, 0]}(x - y) = 1$ si et seulement si $x \leqslant y \leqslant x + 1$.
 
-    **2.** $\chi_{[-h, h]} * f(x) = \mathop{\displaystyle \int_{x-h}^{x+h}}f$. Si toutes ces intégrales sont nulles, $f * \dfrac{1}{2h}\chi_{[-h, h]} = 0$ pour tout $h > 0$ ; ces noyaux forment une approximation de l'unité quand $h \to 0$, et le théorème 2 donne $f = 0$ dans $L^{1}$. C'est une autre démonstration de l'exercice 6 de la feuille 4.
+    $\triangleright$ *Cas $1 < p < +\infty$.* On a $\chi_{[-1, 0]} \in L^{1} \cap L^{q}$ : $F$ est continue (th. 1), et elle tend vers $0$ à l'infini, puisque, par Hölder, $|F(x)| \leqslant \lVert f\chi_{[x, x + 1]} \rVert_{p}$, qui tend vers $0$ par convergence dominée ; et $\lVert F \rVert_{p} \leqslant \lVert f \rVert_{p}$.
+
+    $\triangleright$ *Cas $p = 1$.* $F$ est continue, $|F(x)| \leqslant \mathop{\displaystyle \int_{x}^{x+1}}|f| \to 0$ à l'infini, $\lVert F \rVert_{1} \leqslant \lVert f \rVert_{1}$ et $\lVert F \rVert_{\infty} \leqslant \lVert f \rVert_{1}$ ; comme $|F|^{q} \leqslant \lVert F \rVert_{\infty}^{q-1}|F|$, $F$ est dans tous les $L^{q}$.
+
+    $\triangleright$ *Cas $p = \infty$.* $F$ est bornée et lipschitzienne, de constante $2\lVert f \rVert_{\infty}$, mais ne tend pas forcément vers $0$ : pour $f = 1$, $F = 1$.
+
+    **2.** $\chi_{[-h, h]} * f(x) = \mathop{\displaystyle \int_{x-h}^{x+h}}f$. Si toutes ces intégrales sont nulles, $f * \dfrac{1}{2h}\chi_{[-h, h]} = 0$ pour tout $h > 0$ ; ces noyaux forment une approximation de l'unité quand $h \to 0$, et le théorème 2 donne $f = 0$ dans $L^{1}$. Ce résultat renforce, sur $\mathbb{R}$, le fait qu'une fonction intégrable d'intégrale nulle sur toute partie mesurable est nulle presque partout : ici, l'hypothèse ne porte que sur les intervalles.
 
     **3.** Pour $h > 0$, $G_{h} = f * \dfrac{1}{h}\chi_{[-h, 0]}$, et pour $h < 0$, $G_{h} = f * \dfrac{1}{|h|}\chi_{[0, |h|]}$ ; dans les deux cas, le noyau est positif, d'intégrale $1$ et porté par $[-|h|, |h|]$ : $G_{h} \to f$ dans $L^{1}$ par le théorème 2. La dérivée « au sens $L^{1}$ » de la primitive $F$ est $f$, même si $F$ n'est dérivable que presque partout.
 - id: "l3-in-09-13"
@@ -328,7 +358,7 @@
   notions: [produit-convolution, support-fonction]
   source: "Bibmath, exercices 13 et 24"
   page_enonce: 4
-  page_corrige: 5
+  page_corrige: 6
   enonce: |
     **1.** Soit $f \in L^{1}(\mathbb{R}^{n})$. Montrer que $T : g \mapsto f * g$ est un opérateur continu de $L^{2}(\mathbb{R}^{n})$ dans lui-même, et calculer son adjoint.
 
@@ -358,7 +388,7 @@
   notions: [produit-convolution, support-fonction]
   source: "Bibmath, exercice 17"
   page_enonce: 4
-  page_corrige: 6
+  page_corrige: 7
   enonce: |
     On note $C_{0}(\mathbb{R})$ l'espace des fonctions continues tendant vers $0$ à l'infini, muni de la norme uniforme. Un opérateur (application linéaire continue) $T : L^{2}(\mathbb{R}) \to C_{0}(\mathbb{R})$ *commute avec les translations* si $T(\tau_{a}f) = \tau_{a}(Tf)$ pour tous $f$ et $a$.
 
@@ -366,7 +396,9 @@
 
     **2.** Soit $T$ un tel opérateur. Montrer qu'il existe $\varphi \in L^{2}$ telle que $(Tf)(0) = \mathop{\displaystyle \int} f(y)\varphi(-y)\,\mathrm{d} y$ pour toute $f$, et en déduire que $T = T_{\varphi}$.
   corrige: |
-    **1.** Pour $f$, $\varphi \in L^{2}$, $f * \varphi \in C_{0}(\mathbb{R})$ et $\lVert f * \varphi \rVert_{\infty} \leqslant \lVert f \rVert_{2}\lVert \varphi \rVert_{2}$ (th. 1) : $T_{\varphi}$ est linéaire continue, et commute avec les translations par l'exercice 6.
+    **1.** Pour $f$, $\varphi \in L^{2}$, $f * \varphi$ est bornée et uniformément continue, avec $\lVert f * \varphi \rVert_{\infty} \leqslant \lVert f \rVert_{2}\lVert \varphi \rVert_{2}$ (th. 1). Elle tend de plus vers $0$ à l'infini : si $f_{k}$, $\varphi_{k} \in C_{c}(\mathbb{R})$ tendent vers $f$ et $\varphi$ dans $L^{2}$ (th. 3), $f_{k} * \varphi_{k}$ est continue à support compact, et 
+    $$\lVert f * \varphi - f_{k} * \varphi_{k} \rVert_{\infty} \leqslant \lVert f - f_{k} \rVert_{2}\lVert \varphi \rVert_{2} + \lVert f_{k} \rVert_{2}\lVert \varphi - \varphi_{k} \rVert_{2} \to 0 ;$$
+     une limite uniforme de fonctions tendant vers $0$ à l'infini tend vers $0$ à l'infini. Ainsi $f * \varphi \in C_{0}(\mathbb{R})$ : $T_{\varphi}$ est linéaire continue, et commute avec les translations, puisque $(\tau_{a}f) * \varphi = \tau_{a}(f * \varphi)$.
 
     **2.** $f \mapsto (Tf)(0)$ est une forme linéaire continue sur $L^{2}$, puisque $|(Tf)(0)| \leqslant \lVert Tf \rVert_{\infty} \leqslant \lVert T \rVert\lVert f \rVert_{2}$. Par la proposition 5 du chapitre 8, il existe $\psi \in L^{2}$ telle que $(Tf)(0) = \mathop{\displaystyle \int} f\overline{\psi}$ ; on pose $\varphi(y) = \overline{\psi(-y)}$. Alors, avec $\tau_{-a}u(x) = u(x + a)$, 
     $$(Tf)(a) = \big(\tau_{-a}(Tf)\big)(0) = \big(T(\tau_{-a}f)\big)(0) = \int f(y + a)\varphi(-y)\,\mathrm{d} y = \int f(a - u)\varphi(u)\,\mathrm{d} u = f * \varphi(a).$$
@@ -382,11 +414,17 @@
   notions: [noyau-regularisant, espace-Lp]
   source: "Lyon 1 (TD07 2020), exercice 25"
   page_enonce: 4
-  page_corrige: 6
+  page_corrige: 7
   enonce: |
     Soit $\Omega$ un ouvert de $\mathbb{R}^{n}$, $1 \leqslant p_{1}, \dots, p_{k} < +\infty$ et $f \in L^{p_{1}}(\Omega) \cap \dots \cap L^{p_{k}}(\Omega)$. Montrer qu'il existe une suite $(\varphi_{j})$ de $C_{c}^{\infty}(\Omega)$ telle que $\varphi_{j} \to f$ dans chacun des $L^{p_{i}}(\Omega)$.
   corrige: |
-    Soit $K_{j} = \{x \in \Omega ; |x| \leqslant j, \mathrm{dist}(x, \mathbb{R}^{n} \setminus \Omega) \geqslant \dfrac{1}{j}\}$, compacts croissants de réunion $\Omega$, et $f_{j} = f\chi_{K_{j}}$. Par convergence dominée, $f_{j} \to f$ dans chaque $L^{p_{i}}$. Pour $\varepsilon < \dfrac{1}{2j}$, $\rho_{\varepsilon} * f_{j}$ est de classe $C^{\infty}$ et nulle hors de $K_{j} + \overline{B}(0, \varepsilon)$, compact contenu dans $\Omega$ (prop. 2), et $\rho_{\varepsilon} * f_{j} \to f_{j}$ dans chaque $L^{p_{i}}$ quand $\varepsilon \to 0$ (th. 2). Pour chaque $j$, on choisit $\varepsilon_{j}$ tel que $\lVert \rho_{\varepsilon_{j}} * f_{j} - f_{j} \rVert_{p_{i}} \leqslant \dfrac{1}{j}$ pour tous les $i$, en nombre fini : $\varphi_{j} = \rho_{\varepsilon_{j}} * f_{j}$ convient. Le même procédé donne une approximation *simultanée*, ce que la seule densité dans chaque $L^{p_{i}}$ ne garantit pas.
+    $\triangleright$ *Troncature.* Soit $K_{j} = \{x \in \Omega ; |x| \leqslant j, \mathrm{dist}(x, \mathbb{R}^{n} \setminus \Omega) \geqslant \dfrac{1}{j}\}$, compacts croissants de réunion $\Omega$, et $f_{j} = f\chi_{K_{j}}$. Par convergence dominée, $f_{j} \to f$ dans chaque $L^{p_{i}}$.
+
+    $\triangleright$ *Régularisation.* Pour $\varepsilon < \dfrac{1}{2j}$, $\rho_{\varepsilon} * f_{j}$ est de classe $C^{\infty}$ et nulle hors de $K_{j} + \overline{B}(0, \varepsilon)$, compact contenu dans $\Omega$ (prop. 2), et $\rho_{\varepsilon} * f_{j} \to f_{j}$ dans chaque $L^{p_{i}}$ quand $\varepsilon \to 0$ (th. 2).
+
+    $\triangleright$ *Choix diagonal.* Pour chaque $j$, on choisit $\varepsilon_{j}$ tel que $\lVert \rho_{\varepsilon_{j}} * f_{j} - f_{j} \rVert_{p_{i}} \leqslant \dfrac{1}{j}$ pour tous les $i$, en nombre fini : $\varphi_{j} = \rho_{\varepsilon_{j}} * f_{j}$ convient, puisque 
+    $$\lVert \varphi_{j} - f \rVert_{p_{i}} \leqslant \lVert \varphi_{j} - f_{j} \rVert_{p_{i}} + \lVert f_{j} - f \rVert_{p_{i}} \leqslant \frac{1}{j} + \lVert f_{j} - f \rVert_{p_{i}} \xrightarrow[j \to +\infty]{} 0.$$
+     Le même procédé donne une approximation *simultanée*, ce que la seule densité dans chaque $L^{p_{i}}$ ne garantit pas.
 - id: "l3-in-09-16"
   feuille: "f-l3-in-09"
   numero: 16
@@ -398,11 +436,13 @@
   notions: [noyau-regularisant, espace-Lp]
   source: "Lyon 1 (TD07 2020), exercice 26"
   page_enonce: 4
-  page_corrige: 6
+  page_corrige: 8
   enonce: |
     Soit $\Omega$ un ouvert non vide de $\mathbb{R}^{n}$. Montrer que $C^{\infty}(\Omega) \cap L^{\infty}(\Omega)$ et $C_{c}^{\infty}(\Omega)$ ne sont pas denses dans $L^{\infty}(\Omega)$. Quelle est l'adhérence de $C_{c}(\mathbb{R}^{n})$ dans $L^{\infty}(\mathbb{R}^{n})$ ?
   corrige: |
-    Soit $B$ une boule ouverte dont l'adhérence est dans $\Omega$, $f = \chi_{B}$, et $g$ continue avec $\lVert f - g \rVert_{\infty} = \eta < \dfrac{1}{2}$. Alors $g \geqslant 1 - \eta$ presque partout sur $B$, et $g \leqslant \eta$ presque partout sur $\Omega \setminus \overline{B}$ ; par continuité, et parce que toute boule est de mesure positive, ces inégalités valent partout sur $\overline{B}$ et sur l'adhérence de $\Omega \setminus \overline{B}$. En un point du bord de $B$, on aurait $1 - \eta \leqslant \eta$ : absurde. Donc $f$ est à distance $\geqslant \dfrac{1}{2}$ des fonctions continues. L'adhérence de $C_{c}(\mathbb{R}^{n})$ dans $L^{\infty}$ est l'ensemble des (classes de) fonctions continues tendant vers $0$ à l'infini : une suite de fonctions continues de Cauchy dans $L^{\infty}$ est uniformément de Cauchy (exercice 9 de la feuille 8), et sa limite uniforme est continue et tend vers $0$ ; inversement, une telle fonction est limite uniforme de ses produits par des fonctions plateaux (exercice 11).
+    $\triangleright$ *Non-densité de $C_{c}$ dans $L^{\infty}$.* Soit $B$ une boule ouverte dont l'adhérence est dans $\Omega$, $f = \chi_{B}$, et $g$ continue avec $\lVert f - g \rVert_{\infty} = \eta < \dfrac{1}{2}$. Alors $g \geqslant 1 - \eta$ presque partout sur $B$, et $g \leqslant \eta$ presque partout sur $\Omega \setminus \overline{B}$ ; par continuité, et parce que toute boule est de mesure positive, ces inégalités valent partout sur $\overline{B}$ et sur l'adhérence de $\Omega \setminus \overline{B}$. En un point du bord de $B$, on aurait $1 - \eta \leqslant \eta$ : absurde. Donc $f$ est à distance $\geqslant \dfrac{1}{2}$ des fonctions continues.
+
+    $\triangleright$ *Adhérence de $C_{c}$.* L'adhérence de $C_{c}(\mathbb{R}^{n})$ dans $L^{\infty}$ est l'ensemble des (classes de) fonctions continues tendant vers $0$ à l'infini : une suite de fonctions continues de Cauchy dans $L^{\infty}$ est uniformément de Cauchy (pour une fonction continue, la norme $L^{\infty}$ est la borne supérieure, un ouvert non vide n'étant jamais négligeable), et sa limite uniforme est continue et tend vers $0$ ; inversement, une telle fonction est limite uniforme de ses produits par des fonctions plateaux.
 - id: "l3-in-09-17"
   feuille: "f-l3-in-09"
   numero: 17
@@ -414,7 +454,7 @@
   notions: [noyau-regularisant, espace-Lp]
   source: "Exo7 (fic00149), exercice 1"
   page_enonce: 4
-  page_corrige: 7
+  page_corrige: 8
   enonce: |
     *$L^{p}(\mathbb{R}^{n})$ est séparable pour $1 \leqslant p < +\infty$.* Pour $j \geqslant 1$ et $m \in \mathbb{Z}^{n}$, soit $\Gamma_{j, m} = \mathop{\displaystyle \prod_{i}}]2^{-j}m_{i}, 2^{-j}(m_{i} + 1)]$, et $\mathcal{F}_{j}$ l'ensemble des combinaisons $\mathop{\displaystyle \sum_{m}}c_{m}\chi_{\Gamma_{j, m}}$ à coefficients rationnels presque tous nuls.
 
@@ -440,13 +480,20 @@
   notions: [noyau-regularisant, espace-Lp]
   source: "Exo7 (fic00149), exercice 11"
   page_enonce: 4
-  page_corrige: 7
+  page_corrige: 8
   enonce: |
     **1.** Montrer que $\lVert \tau_{h}f - f \rVert_{\infty}$ ne tend pas vers $0$ quand $h \to 0$ pour $f = \chi_{[0, 1]}$. Pour quelles $f \in L^{\infty}$ a-t-on $\lVert \tau_{h}f - f \rVert_{\infty} \to 0$ ?
 
     **2.** Soit $f \in L^{p}$ et $g \in L^{q}$, $p$, $q$ conjugués, $1 < p < +\infty$. Retrouver, à l'aide de la proposition 1 du cours, que $f * g$ est uniformément continue.
   corrige: |
-    **1.** $\tau_{h}\chi_{[0, 1]} - \chi_{[0, 1]}$ vaut $\pm 1$ sur une partie de mesure $2|h| > 0$ (pour $0 < |h| < 1$) : $\lVert \tau_{h}f - f \rVert_{\infty} = 1$. On a $\lVert \tau_{h}f - f \rVert_{\infty} \to 0$ si et seulement si $f$ est égale presque partout à une fonction bornée uniformément continue. La condition est suffisante, par définition. Inversement, $f * \rho_{\varepsilon}$ est uniformément continue, et $\lVert f * \rho_{\varepsilon} - f \rVert_{\infty} \leqslant \mathop{\displaystyle \sup_{|y| \leqslant \varepsilon}}\lVert \tau_{y}f - f \rVert_{\infty} \to 0$ ; une limite uniforme presque partout de fonctions uniformément continues coïncide presque partout avec une fonction uniformément continue (même argument qu'à l'exercice 16).
+    **1.** $\tau_{h}\chi_{[0, 1]} - \chi_{[0, 1]}$ vaut $\pm 1$ sur une partie de mesure $2|h| > 0$ (pour $0 < |h| < 1$) : $\lVert \tau_{h}f - f \rVert_{\infty} = 1$. On a $\lVert \tau_{h}f - f \rVert_{\infty} \to 0$ si et seulement si $f$ est égale presque partout à une fonction bornée uniformément continue.
+
+    $\triangleright$ *Condition suffisante.* Si $f = g$ presque partout, avec $g$ bornée et uniformément continue, alors $\lVert \tau_{h}f - f \rVert_{\infty} = \lVert \tau_{h}g - g \rVert_{\infty} \leqslant \mathop{\displaystyle \sup_{x}}|g(x - h) - g(x)| \to 0$, par uniforme continuité.
+
+    $\triangleright$ *Condition nécessaire : régularisation.* Supposons $\lVert \tau_{h}f - f \rVert_{\infty} \to 0$, et posons $g_{k} = f * \rho_{1/k}$. Chaque $g_{k}$ est bornée et uniformément continue, puisque $|g_{k}(x) - g_{k}(x')| \leqslant \lVert f \rVert_{\infty}\lVert \tau_{x - x'}\rho_{1/k} - \rho_{1/k} \rVert_{1}$, et 
+    $$\lVert g_{k} - f \rVert_{\infty} \leqslant \sup_{|y| \leqslant 1/k}\lVert \tau_{y}f - f \rVert_{\infty} \xrightarrow[k \to +\infty]{} 0.$$
+
+    $\triangleright$ *Condition nécessaire : passage à la limite.* Pour chaque $k$, $|g_{k} - f| \leqslant \lVert g_{k} - f \rVert_{\infty}$ hors d'une partie négligeable $N_{k}$ ; la réunion $N$ des $N_{k}$ est négligeable, donc d'intérieur vide, et son complémentaire est dense. Pour $x \notin N$, $|g_{k}(x) - g_{l}(x)| \leqslant \lVert g_{k} - f \rVert_{\infty} + \lVert g_{l} - f \rVert_{\infty}$, et, $g_{k} - g_{l}$ étant continue, cette inégalité s'étend à tout $x$ par densité. La suite $(g_{k})$ est donc uniformément de Cauchy sur $\mathbb{R}^{n}$ : elle converge uniformément vers une fonction $g$ bornée, uniformément continue comme limite uniforme de fonctions uniformément continues, et égale à $f$ hors de $N$.
 
     **2.** $f * g(x + h) - f * g(x) = \mathop{\displaystyle \int}(\tau_{-h}f - f)(x - y)g(y)\,\mathrm{d} y$, de module $\leqslant \lVert \tau_{-h}f - f \rVert_{p}\lVert g \rVert_{q}$, qui tend vers $0$ indépendamment de $x$ (prop. 1).
 - id: "l3-in-09-19"
@@ -460,7 +507,7 @@
   notions: [noyau-regularisant, espace-Lp]
   source: "Exo7 (fic00149), exercice 12"
   page_enonce: 5
-  page_corrige: 7
+  page_corrige: 9
   enonce: |
     *Approximations de l'unité de signe quelconque.* Soit $(\varphi_{k})$ une suite de fonctions intégrables sur $\mathbb{R}^{n}$ telles que $\mathop{\displaystyle \int}\varphi_{k} = 1$, $\mathop{\displaystyle \int}|\varphi_{k}| \leqslant K$ pour une constante $K$, et $\mathop{\displaystyle \int_{|x| > \varepsilon}}|\varphi_{k}| \to 0$ pour tout $\varepsilon > 0$. Soit $f \in L^{p}$, $1 \leqslant p < +\infty$.
 
@@ -485,7 +532,7 @@
   notions: [noyau-regularisant, espace-Lp]
   source: "Exo7 (fic00147), exercice 5 ; Bibmath, exercice 28"
   page_enonce: 5
-  page_corrige: 7
+  page_corrige: 9
   enonce: |
     *Noyau de la chaleur.* Pour $t > 0$ et $x \in \mathbb{R}^{d}$, soit $G(t, x) = (4\pi t)^{-d/2}\mathrm{e}^{-|x|^{2}/(4t)}$.
 
@@ -507,7 +554,7 @@
 
     ![Figure](documents/figures/0127a2393c3e72d2.svg)
 
-    Les noyaux de la chaleur $G(t, \cdot)$ sur $\mathbb{R}$ pour $t = 0{,}5$, $0{,}1$ et $0{,}02$ (ocre, de plus en plus épais), d'intégrale $1$ : la chaleur initialement concentrée en $0$ se diffuse, sa hauteur décroissant comme $\dfrac{1}{\sqrt{4\pi t}}$ et sa largeur croissant comme $\sqrt{t}$. Lire la figure du plus épais au plus fin revient à remonter le temps vers la masse de Dirac.
+    Les noyaux de la chaleur $G(t, \cdot)$ sur $\mathbb{R}$ pour $t = 0{,}5$, $0{,}1$ et $0{,}02$ (ocre, de plus en plus épais), d'intégrale $1$ : la chaleur initialement concentrée en $0$ se diffuse, sa hauteur décroissant comme $\dfrac{1}{\sqrt{4\pi t}}$ et sa largeur croissant comme $\sqrt{t}$. Lire la figure du plus fin au plus épais revient à remonter le temps vers la masse de Dirac.
 - id: "l3-in-09-21"
   feuille: "f-l3-in-09"
   numero: 21
@@ -519,7 +566,7 @@
   notions: [noyau-regularisant, espace-Lp]
   source: "Bibmath, exercice 26"
   page_enonce: 5
-  page_corrige: 8
+  page_corrige: 10
   enonce: |
     *Théorème de Weierstrass, par les noyaux de Landau.* Pour $n \geqslant 1$, soit $a_{n} = \mathop{\displaystyle \int_{-1}^{1}}(1 - t^{2})^{n}\,\mathrm{d} t$ et $p_{n}(t) = \dfrac{(1 - t^{2})^{n}}{a_{n}}$ si $|t| \leqslant 1$, $p_{n}(t) = 0$ sinon.
 
@@ -533,7 +580,7 @@
 
     **2.** Pour $x \in I$, $p_{n} * f(x) = \mathop{\displaystyle \int_{I}}p_{n}(x - t)f(t)\,\mathrm{d} t$, et $|x - t| \leqslant 1$ pour $x$, $t \in I$ : $p_{n}(x - t) = \dfrac{(1 - (x - t)^{2})^{n}}{a_{n}}$ est un polynôme en $(x, t)$, et $p_{n} * f$ est un polynôme en $x$ sur $I$. Comme $f$ est continue à support compact, donc bornée et uniformément continue, $p_{n} * f \to f$ uniformément sur $\mathbb{R}$ (th. 2).
 
-    **3.** Par une bijection affine, on envoie $J$ sur $[-\dfrac{1}{4}, \dfrac{1}{4}]$ ; on prolonge la fonction obtenue en une fonction continue sur $\mathbb{R}$, affine sur $[-\dfrac{1}{2}, -\dfrac{1}{4}]$ et sur $[\dfrac{1}{4}, \dfrac{1}{2}]$, nulle hors de $I$. La question 2 et la bijection affine inverse, qui transforme les polynômes en polynômes, concluent.
+    **3.** Soit $J$ un segment et $f$ continue sur $J$. Par une bijection affine, on envoie $J$ sur $[-\dfrac{1}{4}, \dfrac{1}{4}]$ ; on prolonge la fonction obtenue en une fonction continue sur $\mathbb{R}$, affine sur $[-\dfrac{1}{2}, -\dfrac{1}{4}]$ et sur $[\dfrac{1}{4}, \dfrac{1}{2}]$, nulle hors de $I$. La question 2 et la bijection affine inverse, qui transforme les polynômes en polynômes, concluent.
 - id: "l3-in-09-22"
   feuille: "f-l3-in-09"
   numero: 22
@@ -545,7 +592,7 @@
   notions: [produit-convolution]
   source: "Lyon 1 (TD07 2020), exercice 27 ; Bibmath, exercice 18"
   page_enonce: 5
-  page_corrige: 8
+  page_corrige: 10
   enonce: |
     *Théorème de Steinhaus.* Soit $A$, $B$ des parties mesurables de $\mathbb{R}^{n}$ de mesures strictement positives. On veut montrer que $A + B = \{a + b ; a \in A, b \in B\}$ contient une boule ouverte non vide.
 
@@ -571,7 +618,7 @@
   notions: [produit-convolution]
   source: "Lyon 1 (TD07 2020), exercice 30"
   page_enonce: 6
-  page_corrige: 9
+  page_corrige: 10
   enonce: |
     *Équations de Cauchy.* On considère les équations fonctionnelles 
     $$f : \mathbb{R} \to \mathbb{R}, \quad f(x + y) = f(x) + f(y), \qquad g : \mathbb{R} \to \mathbb{U} = \{|z| = 1\}, \quad g(x + y) = g(x)g(y).$$
@@ -605,7 +652,7 @@
   notions: [produit-convolution, coefficient-binomial]
   source: "Lyon 1 (TD07 2020), exercices 28 et 29 ; Féjoz (exosIntegration), exercice 4.14 (b)-(c) ; Bibmath, exercice 29"
   page_enonce: 6
-  page_corrige: 9
+  page_corrige: 11
   enonce: |
     *Convolution des mesures.* Soit $\mu$, $\nu$ des mesures boréliennes $\sigma$-finies sur $\mathbb{R}^{n}$. Pour $E$ borélien, on pose $F(E) = \{(x, y) ; x + y \in E\}$ et $\mu * \nu(E) = \mu \otimes \nu(F(E))$.
 
@@ -621,7 +668,16 @@
 
     **5.** Soit $f$ borélienne et $\mu$ borélienne sur $\mathbb{R}^{n}$, et $f * \mu(x) = \mathop{\displaystyle \int} f(x - y)\,\mathrm{d}\mu(y)$ lorsque cela a un sens. Si $f$ est intégrable et $\mu$ finie, montrer que $f * \mu$ est définie presque partout et intégrable. Si $f \in C_{c}^{k}$ et $\mu$ est finie sur les compacts, montrer que $f * \mu$ est définie partout et de classe $C^{k}$.
   corrige: |
-    **1.** $F(E) = s^{-1}(E)$, où $s(x, y) = x + y$ est continue : $F(E)$ est borélien, et $\mu * \nu = s_{*}(\mu \otimes \nu)$ est la mesure image (chapitre 1, prop. 14). La formule de transfert (chapitre 3, prop. 15) donne $\mathop{\displaystyle \int}\varphi\,\mathrm{d}(\mu * \nu) = \mathop{\displaystyle \int}\mathop{\displaystyle \int}\varphi(x + y)\,\mathrm{d}\mu(x)\,\mathrm{d}\nu(y)$ pour $\varphi \geqslant 0$. La commutativité vient de la symétrie $(x, y) \mapsto (y, x)$, et l'associativité, pour des mesures finies, de ce que les deux convolées sont les images de $\mu \otimes \nu \otimes \eta$ par $(x, y, z) \mapsto x + y + z$. Enfin $\mu * \delta_{a}(E) = \mathop{\displaystyle \int}\chi_{E}(x + a)\,\mathrm{d}\mu(x) = \mu(E - a)$ : c'est l'image de $\mu$ par la translation de $a$, et $\mu * \delta_{0} = \mu$.
+    **1.** $\triangleright$ *Borélien.* $F(E) = s^{-1}(E)$, où $s(x, y) = x + y$ est continue : $F(E)$ est borélien.
+
+    $\triangleright$ *Mesure image.* $\mu * \nu = s_{*}(\mu \otimes \nu)$ est la mesure image (chapitre 1, prop. 14), et la formule de transfert (chapitre 3, prop. 15) donne, pour $\varphi \geqslant 0$ borélienne, 
+    $$\int\varphi\,\mathrm{d}(\mu * \nu) = \int\!\!\int\varphi(x + y)\,\mathrm{d}\mu(x)\,\mathrm{d}\nu(y).$$
+
+    $\triangleright$ *Commutativité.* Elle vient de la symétrie $(x, y) \mapsto (y, x)$, qui échange $\mu \otimes \nu$ et $\nu \otimes \mu$ et laisse $s$ invariante.
+
+    $\triangleright$ *Associativité.* Pour des mesures finies, les deux convolées $(\mu * \nu) * \eta$ et $\mu * (\nu * \eta)$ sont les images de $\mu \otimes \nu \otimes \eta$ par $(x, y, z) \mapsto x + y + z$.
+
+    $\triangleright$ *Convolution par $\delta_{a}$.* Enfin $\mu * \delta_{a}(E) = \mathop{\displaystyle \int}\chi_{E}(x + a)\,\mathrm{d}\mu(x) = \mu(E - a)$ : c'est l'image de $\mu$ par la translation de $a$, et $\mu * \delta_{0} = \mu$.
 
     **2.** Par Tonelli et le changement de variable $z = x + y$ en $x$ à $y$ fixé, 
     $$\mu * \nu(E) = \int\int\chi_{E}(x + y)f(x)g(y)\,\mathrm{d} x\,\mathrm{d} y = \int\chi_{E}(z)\Big(\int f(z - y)g(y)\,\mathrm{d} y\Big)\mathrm{d} z = \int_{E}f * g,$$
@@ -645,7 +701,7 @@
   notions: [produit-convolution, transformee-fourier]
   source: "Exo7 (fic00147), exercice 6"
   page_enonce: 6
-  page_corrige: 10
+  page_corrige: 11
   enonce: |
     Soit $f$, $g \in L^{1}(\mathbb{R}^{n})$. Montrer que $\mathop{\displaystyle \int}\widehat{f}g = \mathop{\displaystyle \int} f\widehat{g}$ et que $\widehat{f * g} = \widehat{f}\,\widehat{g}$.
   corrige: |
@@ -663,7 +719,7 @@
   notions: [produit-convolution]
   source: "Bibmath, exercice 27"
   page_enonce: 7
-  page_corrige: 10
+  page_corrige: 12
   enonce: |
     *Théorème de Fejér.* Soit $f$ continue sur $\mathbb{T}$, $e_{k}(t) = \mathrm{e}^{\mathrm{i} kt}$, $S_{n} = \mathop{\displaystyle \sum_{|k| \leqslant n}}e_{k}$ et $C_{n} = \dfrac{S_{0} + \dots + S_{n}}{n + 1}$.
 
@@ -701,17 +757,17 @@
   notions: [produit-convolution]
   source: "Féjoz (exosIntegration), exercice 5.4"
   page_enonce: 7
-  page_corrige: 11
+  page_corrige: 13
   enonce: |
     **1.** Soit $\phi$ de classe $C^{\infty}$ sur $\mathbb{T}$. Montrer, par deux intégrations par parties, que $|c_{k}(\phi)| \leqslant \dfrac{C}{k^{2}}$, et en déduire que la série de Fourier de $\phi$ converge uniformément.
 
-    **2.** Montrer que $S_{N}\phi(t) = \dfrac{1}{2\pi}\mathop{\displaystyle \int_{0}^{2\pi}}\phi(\theta)D_{N}(t - \theta)\,\mathrm{d}\theta$, avec $D_{N}(x) = \dfrac{\sin((N + \frac{1}{2})x)}{\sin(x/2)}$, et en déduire, à l'aide de l'exercice 26, que $S_{N}\phi \to \phi$ uniformément.
+    **2.** Montrer que $S_{N}\phi(t) = \dfrac{1}{2\pi}\mathop{\displaystyle \int_{0}^{2\pi}}\phi(\theta)D_{N}(t - \theta)\,\mathrm{d}\theta$, avec $D_{N}(x) = \dfrac{\sin((N + \frac{1}{2})x)}{\sin(x/2)}$, et en déduire, à l'aide du théorème de Fejér (si $\phi$ est continue sur $\mathbb{T}$, les moyennes de Cesàro de ses sommes de Fourier convergent uniformément vers $\phi$), que $S_{N}\phi \to \phi$ uniformément.
 
     **3.** Soit $\alpha \in \mathbb{R}$ et $g \in L^{2}(\mathbb{T})$. On cherche $f \in L^{2}(\mathbb{T})$ telle que $f(t + 2\pi\alpha) - f(t) = g(t)$. Exprimer les $c_{k}(f)$ en fonction des $c_{k}(g)$. Montrer que, si $\alpha$ est rationnel, l'équation n'a pas de solution en général, et donner un exemple avec $\alpha \notin \mathbb{Q}$ où elle admet une solution non constante.
   corrige: |
     **1.** Deux intégrations par parties, sans termes de bord par périodicité, donnent $c_{k}(\phi) = \dfrac{c_{k}(\phi'')}{(\mathrm{i} k)^{2}}$ pour $k \neq 0$, d'où $|c_{k}(\phi)| \leqslant \dfrac{\lVert \phi'' \rVert_{\infty}}{k^{2}}$. La série $\mathop{\displaystyle \sum} c_{k}(\phi)e_{k}$ converge normalement, donc uniformément, vers une fonction continue $\psi$.
 
-    **2.** Par l'exercice 26, $S_{N}\phi = \phi * S_{N}$, avec $S_{N} = D_{N}$. Pour chaque $t$, la suite $S_{N}\phi(t)$ converge vers $\psi(t)$, donc ses moyennes de Cesàro aussi ; or ces moyennes, $\phi * C_{N}(t)$, tendent vers $\phi(t)$ par l'exercice 26. Donc $\psi = \phi$, et $S_{N}\phi \to \phi$ uniformément.
+    **2.** La somme partielle de Fourier est la convolée $S_{N}\phi = \phi * S_{N}$, avec $S_{N} = D_{N}$. Pour chaque $t$, la suite $S_{N}\phi(t)$ converge vers $\psi(t)$, donc ses moyennes de Cesàro aussi ; or ces moyennes, $\phi * C_{N}(t)$, tendent vers $\phi(t)$ par le théorème de Fejér. Donc $\psi = \phi$, et $S_{N}\phi \to \phi$ uniformément.
 
     **3.** $c_{k}(f(\cdot + 2\pi\alpha)) = \mathrm{e}^{2\mathrm{i}\pi k\alpha}c_{k}(f)$ : l'équation équivaut, par l'injectivité des coefficients (th. 4), à $(\mathrm{e}^{2\mathrm{i}\pi k\alpha} - 1)c_{k}(f) = c_{k}(g)$ pour tout $k$. Si $\alpha = \dfrac{p}{q}$, avec $q \geqslant 1$, le facteur s'annule pour $k = q$ : il faut $c_{q}(g) = 0$, et $g = e_{q}$ n'a pas de solution. Si $\alpha \notin \mathbb{Q}$, $f = e_{1}$ est solution, non constante, pour $g = (\mathrm{e}^{2\mathrm{i}\pi\alpha} - 1)e_{1}$. Plus généralement, une solution est déterminée à une constante près, et elle existe si et seulement si $c_{0}(g) = 0$ et $\mathop{\displaystyle \sum_{k \neq 0}}\dfrac{|c_{k}(g)|^{2}}{|\mathrm{e}^{2\mathrm{i}\pi k\alpha} - 1|^{2}} < +\infty$ (Parseval), condition qui dépend des propriétés arithmétiques de $\alpha$.
 - id: "l3-in-09-28"
@@ -725,7 +781,7 @@
   notions: [produit-convolution]
   source: "Féjoz (exosIntegration), exercice 6.9"
   page_enonce: 7
-  page_corrige: 11
+  page_corrige: 13
   enonce: |
     *Rotations irrationnelles.* Soit $\alpha \in \mathbb{R}$ et $R(t) = t + 2\pi\alpha$ sur $\mathbb{T}$. Une fonction borélienne $\varphi$ est *presque invariante* si $\varphi \circ R = \varphi$ presque partout.
 
@@ -739,5 +795,5 @@
 
     **2.** Le changement de variable $u = t + 2\pi\alpha$ donne $\boxed{c_{k}(\varphi \circ R) = \mathrm{e}^{2\mathrm{i}\pi k\alpha}c_{k}(\varphi)}$.
 
-    **3.** Si $\varphi \circ R = \varphi$ presque partout, $(\mathrm{e}^{2\mathrm{i}\pi k\alpha} - 1)c_{k}(\varphi) = 0$ ; pour $\alpha$ irrationnel, le facteur ne s'annule que pour $k = 0$. Ainsi $\varphi - c_{0}(\varphi)$ a tous ses coefficients nuls, et $\varphi = c_{0}(\varphi)$ presque partout (th. 4). Pour $\varphi$ borélienne quelconque, on applique ce résultat à $\arctan\varphi$, bornée. Si $A$ est presque invariante, $\chi_{A}$ est presque partout constante, égale à $0$ ou à $1$ : $\lambda(A) = 0$ ou $\lambda(\mathbb{T} \setminus A) = 0$. On ne peut pas découper le cercle en deux parties de mesures positives que la rotation conserverait chacune : la dynamique est indécomposable, au sens de la mesure, et presque toute orbite visite toute partie de mesure positive.
+    **3.** Si $\varphi \circ R = \varphi$ presque partout, $(\mathrm{e}^{2\mathrm{i}\pi k\alpha} - 1)c_{k}(\varphi) = 0$ ; pour $\alpha$ irrationnel, le facteur ne s'annule que pour $k = 0$. Ainsi $\varphi - c_{0}(\varphi)$ a tous ses coefficients nuls, et $\varphi = c_{0}(\varphi)$ presque partout (th. 4). Pour $\varphi$ borélienne quelconque, on applique ce résultat à $\arctan\varphi$, bornée. Si $A$ est presque invariante, $\chi_{A}$ est presque partout constante, égale à $0$ ou à $1$ : $\lambda(A) = 0$ ou $\lambda(\mathbb{T} \setminus A) = 0$. On ne peut pas découper le cercle en deux parties de mesures positives que la rotation conserverait chacune : la dynamique est indécomposable, au sens de la mesure, et, pour toute partie $A$ de mesure positive, presque toute orbite visite $A$.
 

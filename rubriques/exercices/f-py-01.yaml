@@ -68,7 +68,7 @@
 
     Pour **e**, il n'y a pas de correction *syntaxique* : il faut décider ce que le programme doit faire lorsque `b` vaut $0$, par exemple afficher un message.
 
-    **À retenir.** Les trois premières erreurs sont détectées à des moments différents : `SyntaxError` avant même l'exécution, les deux autres pendant. C'est pourquoi le programme **b** affiche parfois quelque chose avant de s'arrêter.
+    **À retenir.** Les trois premières erreurs sont détectées à des moments différents : `SyntaxError` avant même l'exécution, les deux autres pendant. C'est pourquoi un programme dont l'erreur se produit à l'exécution peut afficher quelque chose avant de s'arrêter, alors qu'une `SyntaxError` empêche tout affichage.
 - id: "py-01-02"
   feuille: "f-py-01"
   numero: 2
@@ -238,7 +238,7 @@
   corrige: |
     ```tableau
     **Ligne** ¦ **Instruction** ¦ **a** ¦ **b**
-    1 ¦ `a = 5` ¦ $5$ ¦ ---
+    1 ¦ `a = 5` ¦ $5$ ¦ —
     2 ¦ `b = 3` ¦ $5$ ¦ $3$
     3 ¦ `a = a + b` ¦ $8$ ¦ $3$
     4 ¦ `b = a - b` ¦ $8$ ¦ $5$
@@ -340,7 +340,7 @@
 
     **Deux pièges.**
 
-    • `int(7 / 2)` vaut $3$ et `round(7 / 2)` vaut $4$ : `int` *tronque* vers zéro, `round` *arrondit*. Ils diffèrent dès que la partie décimale atteint $0{,}5$.
+    • `int(7 / 2)` vaut $3$ et `round(7 / 2)` vaut $4$ : `int` *tronque* vers zéro, `round` *arrondit* à l'entier le plus proche, et au pair en cas d'égalité : `round(2.5)` vaut $2$, mais `round(3.5)` vaut $4$.
 
     • `str(12) + "3"` donne `"123"` et non `"15"` : une fois convertis en texte, les nombres se collent au lieu de s'ajouter.
 - id: "py-01-08"
@@ -397,7 +397,7 @@
     1 h 2 min 5 s
     ```
 
-    *Vérification :* $3\,725=1\times 3600+2\times 60+5$ ✓
+    *Vérification :* $3\,725=1\times 3600+2\times 60+5$.
 - id: "py-01-09"
   feuille: "f-py-01"
   numero: 9
@@ -418,6 +418,8 @@
 
     **4.** Tester avec $A(1\,;2)$ et $B(4\,;6)$ : la distance doit valoir $5$.
   corrige: |
+    **1.** On importe la fonction `sqrt` du module `math` :
+
     ```python
     from math import sqrt
 
@@ -427,10 +429,26 @@
     yb = float(input("yB : "))
 
     distance = sqrt((xb - xa) ** 2 + (yb - ya) ** 2)
+    print("AB =", distance)
+    ```
 
+    On utilise `float` et non `int` : les coordonnées peuvent être décimales. **Attention** à ne pas écrire `sqrt(xb - xa ** 2 + ...)` : les parenthèses sont indispensables, car `**` est prioritaire sur la soustraction.
+
+    **2.** On remplace la dernière ligne par :
+
+    ```python
     print("AB =", round(distance, 2))
+    ```
+
+    La fonction `round(x, 2)` arrondit à deux décimales, mais n'écrit pas les zéros inutiles : une distance de $5$ s'affiche `5.0`, et non `5.00`.
+
+    **3.** On ajoute à la fin :
+
+    ```python
     print("Milieu :", (xa + xb) / 2, ";", (ya + yb) / 2)
     ```
+
+    **4.** Avec $A(1\,;2)$ et $B(4\,;6)$, le programme complet affiche :
 
     ```sortie
     xA : 1
@@ -441,9 +459,7 @@
     Milieu : 2.5 ; 4.0
     ```
 
-    On utilise `float` et non `int` : les coordonnées peuvent être décimales. La fonction `round(x, 2)` arrondit à deux décimales.
-
-    **Attention** à ne pas écrire `sqrt(xb - xa ** 2 + ...)` : les parenthèses sont indispensables, car `**` est prioritaire sur la soustraction.
+    La distance vaut bien $\sqrt{3^{2} + 4^{2}} = 5$.
 - id: "py-01-10"
   feuille: "f-py-01"
   numero: 10
@@ -454,7 +470,7 @@
   noeuds: [z-division]
   notions: [division-euclidienne]
   page_enonce: 3
-  page_corrige: 4
+  page_corrige: 5
   enonce: |
     Un commerçant applique deux remises successives sur un article : d'abord $20\,\%$, puis $10\,\%$ sur le prix déjà réduit.
 
@@ -492,7 +508,15 @@
 
     **3.** Non, le pourcentage global ne dépend pas du prix initial : on obtient $28\,\%$ pour $100$ euros comme pour $45{,}90$ euros. En effet, le prix final vaut : 
     $$p \times 0{,}8 \times 0{,}9 = 0{,}72\,p$$
-     Le prix initial $p$ se simplifie dans le calcul de la remise, qui vaut donc toujours $1-0{,}72=0{,}28$. 
+     Le prix initial $p$ se simplifie dans le calcul de la remise, qui vaut donc toujours $1-0{,}72=0{,}28$. Le programme le confirme pour $45{,}90$ euros :
+
+    ```sortie
+    Prix initial : 45.90
+    Prix final : 33.05
+    Remise globale : 28.0 %
+    ```
+
+
     $$\boxed{\text{Deux remises de } 20\,\% \text{ et } 10\,\% \text{ équivalent à une seule remise de } 28\,\%.}$$
      Les pourcentages de remise ne s'additionnent pas : ils se *composent*, par multiplication des coefficients.
 
@@ -563,8 +587,8 @@
   mots_cles: [tests et conditions, division euclidienne]
   noeuds: [l-connecteurs, z-division]
   notions: [division-euclidienne]
-  page_enonce: 4
-  page_corrige: 6
+  page_enonce: 3
+  page_corrige: 7
   enonce: |
     **1.** Écrire un programme qui demande un nombre à l'utilisateur et affiche s'il est positif, négatif ou nul.
 
@@ -624,9 +648,9 @@
   noeuds: [l-connecteurs, l-syntaxe]
   notions: []
   page_enonce: 4
-  page_corrige: 6
+  page_corrige: 7
   enonce: |
-    Le programme suivant devrait afficher la mention obtenue au baccalauréat, mais il comporte *quatre* erreurs.
+    Le programme suivant devrait afficher la mention obtenue au baccalauréat, mais il comporte *trois* erreurs qui l'empêchent de fonctionner, ainsi qu'un défaut de conception.
 
     ```python
     note = input("Votre note : ")
@@ -640,7 +664,7 @@
         print("Pas de mention")
     ```
 
-    **1.** Repérer les quatre erreurs et préciser, pour chacune, le message que Python afficherait.
+    **1.** Repérer les trois erreurs et préciser, pour chacune, le message que Python afficherait. Quel est le défaut de conception ?
 
     **2.** Écrire la version corrigée.
 
@@ -648,17 +672,19 @@
 
     **4.** Ajouter un test qui refuse les notes hors de l'intervalle $[0\,;20]$.
   corrige: |
-    **1.** Les quatre erreurs :
+    **1.** Les trois erreurs, puis le défaut de conception :
 
     ```tableau
     **Ligne** ¦ **Erreur** ¦ **Message**
     1 ¦ `input` renvoie du texte ¦ `TypeError` à la comparaison
     2 ¦ deux-points manquants ¦ `SyntaxError`
     5 ¦ `print` non indenté ¦ `IndentationError`
-    --- ¦ aucun contrôle de validité ¦ pas d'erreur, mais un résultat faux
+    — ¦ aucun contrôle de validité ¦ pas d'erreur, mais un résultat faux
     ```
 
-    **2.** 
+    Python ne signale ces erreurs qu'une à la fois. Il lit d'abord tout le programme : la `SyntaxError` de la ligne 2 est annoncée seule ; une fois corrigée, c'est l'`IndentationError` de la ligne 5. Ce n'est qu'ensuite que le programme s'exécute, et la `TypeError` apparaît au premier test, `note >= 16`, qui compare un texte à un nombre. Le défaut de conception, enfin, ne produit aucun message : il faut le repérer en testant.
+
+    **2.** Dans cette version, comme dans tous les programmes de ce corrigé, les chaînes de caractères sont écrites sans accents (`"Mention tres bien"`) : Python 3 accepte les accents, mais certaines consoles les affichent mal, et l'on a préféré les éviter.
 
     ```python
     note = float(input("Votre note : "))
@@ -703,7 +729,7 @@
   noeuds: [l-connecteurs]
   notions: []
   page_enonce: 4
-  page_corrige: 7
+  page_corrige: 8
   enonce: |
     **1.** Écrire un programme qui demande trois longueurs et indique si elles peuvent être celles des côtés d'un triangle. On rappelle que c'est le cas lorsque chaque longueur est inférieure à la somme des deux autres.
 
@@ -713,6 +739,8 @@
 
     **4.** Tester avec $(3\,;4\,;5)$, $(2\,;2\,;2)$, $(1\,;1\,;5)$ et $(5\,;5\,;7)$.
   corrige: |
+    **1.** On teste les trois inégalités triangulaires :
+
     ```python
     a = float(input("Premier cote : "))
     b = float(input("Deuxieme cote : "))
@@ -720,19 +748,27 @@
 
     if a < b + c and b < a + c and c < a + b:
         print("Ces longueurs forment un triangle.")
+    else:
+        print("Ces longueurs ne forment pas un triangle.")
+    ```
 
-        # triangle rectangle : reciproque de Pythagore
+    **2.** Dans le cas où les longueurs forment un triangle, on ajoute, juste après le premier `print`, le test de la réciproque du théorème de Pythagore, en essayant chacun des trois côtés comme hypoténuse :
+
+    ```python
         if a**2 == b**2 + c**2 or b**2 == a**2 + c**2 or c**2 == a**2 + b**2:
             print("Il est rectangle.")
+    ```
 
-        # cas particuliers
+    **3.** On ajoute encore, au même niveau d'indentation :
+
+    ```python
         if a == b and b == c:
             print("Il est equilateral.")
         elif a == b or b == c or a == c:
             print("Il est isocele.")
-    else:
-        print("Ces longueurs ne forment pas un triangle.")
     ```
+
+    **4.** Le programme complet donne :
 
     $$\begin{array}{|c|l|} \hline \text{Test} & \text{Réponse} \\ \hline (3\,;4\,;5) & \text{triangle, rectangle} \\ \hline (2\,;2\,;2) & \text{triangle, équilatéral} \\ \hline (1\,;1\,;5) & \text{pas un triangle, car }5 > 1+1 \\ \hline (5\,;5\,;7) & \text{triangle, isocèle} \\ \hline \end{array}$$
 
@@ -747,7 +783,7 @@
   noeuds: [l-connecteurs, z-division]
   notions: [division-euclidienne, suite]
   page_enonce: 4
-  page_corrige: 7
+  page_corrige: 9
   enonce: |
     Une année est bissextile lorsqu'elle est divisible par $4$, *sauf* si elle est divisible par $100$ sans l'être par $400$.
 
@@ -787,12 +823,19 @@
 
     La condition traduit mot pour mot la règle : « divisible par $4$ mais pas par $100$ », *ou bien* « divisible par $400$ ».
 
-    **4.** Les deux versions donnent les mêmes réponses sur $1900$, $2000$, $2023$ et $2024$, ainsi que sur toutes les années de $1890$ à $1910$. On peut le vérifier automatiquement :
+    **4.** Les deux versions donnent les mêmes réponses sur $1900$, $2000$, $2023$ et $2024$, ainsi que sur toutes les années de $1890$ à $1910$. On peut le vérifier automatiquement, à l'aide d'une boucle `for` (chapitre suivant) qui calcule les deux réponses pour chaque année :
 
     ```python
     for annee in range(1890, 1911):
-        v1 = version_1(annee)
-        v2 = version_2(annee)
+        if annee % 400 == 0:            # version de la question 2
+            v1 = True
+        elif annee % 100 == 0:
+            v1 = False
+        elif annee % 4 == 0:
+            v1 = True
+        else:
+            v1 = False
+        v2 = (annee % 4 == 0 and annee % 100 != 0) or annee % 400 == 0
         if v1 != v2:
             print("Desaccord en", annee)
     print("Verification terminee")
@@ -802,14 +845,14 @@
 - id: "py-01-16"
   feuille: "f-py-01"
   numero: 16
-  partie: "Chapitre 4 - Les boucles"
+  partie: "Chapitres 4 et 5 - Les boucles"
   etoiles: 1
   types: [Algorithmique]
   mots_cles: [boucles]
   noeuds: [n-recdef]
   notions: [suite]
   page_enonce: 5
-  page_corrige: 8
+  page_corrige: 9
   enonce: |
     Prédire ce qu'affiche chacune des boucles suivantes, puis vérifier à la machine.
 
@@ -850,20 +893,20 @@
     ```
 
     **Trois points à retenir.** La borne de départ vaut $0$ par défaut ; la borne d'arrivée est toujours *exclue* ; un pas négatif permet de compter à rebours, mais il faut alors que le départ soit supérieur à l'arrivée. 
-    $$\boxed{\texttt{range(a, b)} \text{ produit } b-a \text{ valeurs, de } a \text{ à } b-1.}$$
+    $$\boxed{\texttt{range(a, b)} \text{ produit } b-a \text{ valeurs, de } a \text{ à } b-1 \text{ (si } a \leqslant b \text{ ; aucune sinon).}}$$
 
     C'est la source d'erreur la plus fréquente : pour parcourir $1$ à $10$, il faut écrire `range(1, 11)`.
 - id: "py-01-17"
   feuille: "f-py-01"
   numero: 17
-  partie: "Chapitre 4 - Les boucles"
+  partie: "Chapitres 4 et 5 - Les boucles"
   etoiles: 1
   types: [Algorithmique]
   mots_cles: [boucles]
   noeuds: [n-recdef]
   notions: [suite]
   page_enonce: 5
-  page_corrige: 8
+  page_corrige: 10
   enonce: |
     **1.** Écrire un programme qui affiche la table de multiplication de $7$, de $7\times 1$ à $7\times 10$.
 
@@ -918,14 +961,14 @@
 - id: "py-01-18"
   feuille: "f-py-01"
   numero: 18
-  partie: "Chapitre 4 - Les boucles"
+  partie: "Chapitres 4 et 5 - Les boucles"
   etoiles: 2
   types: [Algorithmique, Calcul]
   mots_cles: [boucles, suites récurrentes]
   noeuds: [n-recdef]
   notions: [suite]
   page_enonce: 5
-  page_corrige: 9
+  page_corrige: 10
   enonce: |
     On considère la suite définie par $u_0=3$ et, pour tout entier $n$, $u_{n+1}=2u_n-5$.
 
@@ -971,14 +1014,14 @@
 - id: "py-01-19"
   feuille: "f-py-01"
   numero: 19
-  partie: "Chapitre 4 - Les boucles"
+  partie: "Chapitres 4 et 5 - Les boucles"
   etoiles: 2
   types: [Algorithmique]
   mots_cles: [boucles]
   noeuds: [n-recdef]
   notions: [suite]
   page_enonce: 5
-  page_corrige: 9
+  page_corrige: 11
   enonce: |
     **1.** Écrire un programme qui affiche le motif suivant, à l'aide de deux boucles imbriquées : 
 
@@ -1042,14 +1085,14 @@
 - id: "py-01-20"
   feuille: "f-py-01"
   numero: 20
-  partie: "Chapitre 4 - Les boucles"
+  partie: "Chapitres 4 et 5 - Les boucles"
   etoiles: 2
   types: [Algorithmique]
   mots_cles: [boucles]
   noeuds: [n-recdef]
   notions: [suite]
   page_enonce: 6
-  page_corrige: 10
+  page_corrige: 11
   enonce: |
     **1.** Écrire un programme qui, à l'aide d'une boucle `while`, détermine le plus petit entier $n$ tel que $2^n > 1\,000\,000$.
 
@@ -1081,6 +1124,18 @@
         capital = capital * 1.03
         annees = annees + 1
     print("Il faut", annees, "annees")
+    ```
+
+    ```sortie
+    Il faut 24 annees
+    ```
+
+    **3.** Non : une boucle `for` exige de connaître *à l'avance* le nombre de répétitions. Or c'est précisément ce nombre que l'on cherche. 
+    $$\boxed{\text{On utilise } \texttt{while} \text{ quand la condition d'arrêt porte sur le résultat, non sur un compteur.}}$$
+
+    **4.** On ajoute, après la boucle, l'affichage du capital arrondi au centime par `round(capital, 2)` :
+
+    ```python
     print("Capital :", round(capital, 2), "euros")
     ```
 
@@ -1088,22 +1143,17 @@
     Il faut 24 annees
     Capital : 2032.79 euros
     ```
-
-    **3.** Non : une boucle `for` exige de connaître *à l'avance* le nombre de répétitions. Or c'est précisément ce nombre que l'on cherche. 
-    $$\boxed{\text{On utilise } \texttt{while} \text{ quand la condition d'arrêt porte sur le résultat, non sur un compteur.}}$$
-
-    **4.** C'est déjà fait dans le programme ci-dessus, grâce à `round(capital, 2)`.
 - id: "py-01-21"
   feuille: "f-py-01"
   numero: 21
-  partie: "Chapitre 4 - Les boucles"
+  partie: "Chapitres 4 et 5 - Les boucles"
   etoiles: 2
   types: [Algorithmique, Démonstration]
   mots_cles: [boucles]
   noeuds: [n-recdef]
   notions: [suite]
   page_enonce: 6
-  page_corrige: 10
+  page_corrige: 12
   enonce: |
     Le programme suivant ne s'arrête jamais.
 
@@ -1148,18 +1198,18 @@
 
     $$\boxed{\text{La boucle s'exécute } 7 \text{ fois, et le programme affiche } 7.}$$
 
-    **4.** Avec `x > 0`, la boucle deviendrait presque infinie : en divisant par $2$, on n'atteint jamais $0$ exactement en mathématiques. En pratique, les flottants finissent par valoir exactement $0$ après environ mille itérations, par limitation du codage machine — mais c'est un accident, pas une intention.
+    **4.** Avec `x > 0`, la boucle tournerait très longtemps : en divisant par $2$, on n'atteint jamais $0$ exactement en mathématiques. En pratique, les flottants finissent par valoir exactement $0$, après $1\,082$ tours, par limitation du codage machine ; la boucle ne s'arrête donc que par un accident du codage des flottants, pas par une intention du programmeur.
 - id: "py-01-22"
   feuille: "f-py-01"
   numero: 22
-  partie: "Chapitre 4 - Les boucles"
+  partie: "Chapitres 4 et 5 - Les boucles"
   etoiles: 3
   types: [Algorithmique, Démonstration]
   mots_cles: [boucles, nombres premiers]
   noeuds: [n-recdef, z-premiers]
   notions: [suite, nombre-premier]
   page_enonce: 6
-  page_corrige: 11
+  page_corrige: 13
   enonce: |
     **1.** Écrire un programme qui demande un entier $n \geqslant 2$ et affiche tous ses diviseurs.
 
@@ -1174,7 +1224,7 @@
     **1.** 
 
     ```python
-    n = int(input("Un entier superieur a 2 : "))
+    n = int(input("Un entier superieur ou egal a 2 : "))
     for d in range(1, n + 1):
         if n % d == 0:
             print(d, "divise", n)
@@ -1206,11 +1256,17 @@
 
     *Pourquoi $\sqrt{n}$ suffit.* Si $n=a\times b$ avec $a \leqslant b$, alors $a^2 \leqslant ab=n$, donc $a \leqslant \sqrt{n}$. Tout diviseur non trivial va donc par paire avec un autre, et le plus petit des deux est inférieur à $\sqrt{n}$ : s'il n'y a rien jusqu'à $\sqrt{n}$, il n'y a rien du tout.
 
-    **4.** 
+    **4.** On place le test de la question 3 dans une boucle sur $n$ :
 
     ```python
     for n in range(2, 100):
-        if est_premier(n):
+        est_premier = True
+        d = 2
+        while d * d <= n and est_premier:
+            if n % d == 0:
+                est_premier = False
+            d = d + 1
+        if est_premier:
             print(n, end=" ")
     ```
 
@@ -1228,14 +1284,14 @@
 - id: "py-01-23"
   feuille: "f-py-01"
   numero: 23
-  partie: "Chapitre 5 - Les fonctions"
+  partie: "Chapitre 6 - Les fonctions"
   etoiles: 1
   types: [Calcul]
   mots_cles: [fonctions]
   noeuds: [r-application]
   notions: [application]
   page_enonce: 6
-  page_corrige: 11
+  page_corrige: 13
   enonce: |
     **1.** Écrire une fonction `aire_rectangle(L, l)` qui renvoie l'aire d'un rectangle.
 
@@ -1245,42 +1301,53 @@
 
     **4.** Tester les trois fonctions, puis les utiliser dans un petit programme qui dialogue avec l'utilisateur.
   corrige: |
+    **1.** 
+
+    ```python
+    def aire_rectangle(L, l):
+        return L * l
+    ```
+
+    **2.** On importe la constante `pi` du module `math` :
+
     ```python
     from math import pi
 
-    def aire_rectangle(L, l):
-        return L * l
-
     def perimetre_cercle(r):
         return 2 * pi * r
+    ```
 
+    **3.** 
+
+    ```python
     def celsius_vers_fahrenheit(c):
         return 9 * c / 5 + 32
     ```
 
-    Un programme qui les utilise :
+    **4.** *Tests :* `aire_rectangle(3, 4)` vaut $12$, `perimetre_cercle(1)` vaut environ $6{,}283$, et `celsius_vers_fahrenheit(100)` vaut $212$. Un programme qui dialogue avec l'utilisateur et emploie les trois fonctions :
 
     ```python
     longueur = float(input("Longueur : "))
     largeur = float(input("Largeur : "))
     print("Aire :", aire_rectangle(longueur, largeur))
 
+    rayon = float(input("Rayon du cercle : "))
+    print("Perimetre :", perimetre_cercle(rayon))
+
     temperature = float(input("Temperature en degres Celsius : "))
     print("Soit", celsius_vers_fahrenheit(temperature), "degres Fahrenheit")
     ```
-
-    *Vérifications :* `aire_rectangle(3, 4)` vaut $12$, `perimetre_cercle(1)` vaut environ $6{,}283$, et `celsius_vers_fahrenheit(100)` vaut $212$.
 - id: "py-01-24"
   feuille: "f-py-01"
   numero: 24
-  partie: "Chapitre 5 - Les fonctions"
+  partie: "Chapitre 6 - Les fonctions"
   etoiles: 1
   types: [Algorithmique]
   mots_cles: [fonctions]
   noeuds: [r-application]
   notions: [application]
-  page_enonce: 7
-  page_corrige: 12
+  page_enonce: 6
+  page_corrige: 14
   enonce: |
     On considère les deux fonctions suivantes.
 
@@ -1322,14 +1389,14 @@
 - id: "py-01-25"
   feuille: "f-py-01"
   numero: 25
-  partie: "Chapitre 5 - Les fonctions"
+  partie: "Chapitre 6 - Les fonctions"
   etoiles: 2
   types: [Algorithmique]
   mots_cles: [fonctions]
   noeuds: [r-application]
   notions: [application]
   page_enonce: 7
-  page_corrige: 12
+  page_corrige: 14
   enonce: |
     Prédire l'affichage de chacun de ces programmes, *sans machine*, puis vérifier.
 
@@ -1391,14 +1458,14 @@
 - id: "py-01-26"
   feuille: "f-py-01"
   numero: 26
-  partie: "Chapitre 5 - Les fonctions"
+  partie: "Chapitre 6 - Les fonctions"
   etoiles: 2
   types: [Calcul]
   mots_cles: [fonctions, division euclidienne, connecteurs logiques]
   noeuds: [r-application, z-division, l-connecteurs]
   notions: [application, division-euclidienne]
   page_enonce: 7
-  page_corrige: 12
+  page_corrige: 15
   enonce: |
     **1.** Écrire une fonction `est_pair(n)` qui renvoie `True` ou `False`.
 
@@ -1408,24 +1475,32 @@
 
     **4.** Vérifier sur les entiers de $1$ à $50$ que cette fonction donne le même résultat que le test `n % 3 == 0`.
   corrige: |
+    **1.** La comparaison `n % 2 == 0` produit déjà un booléen : il suffit de le renvoyer. Écrire `if ... : return True else: return False` serait redondant.
+
     ```python
     def est_pair(n):
         return n % 2 == 0
+    ```
 
+    **2.** On isole le chiffre des unités par `n % 10`, puis on le supprime par `n // 10` :
+
+    ```python
     def somme_chiffres(n):
         somme = 0
         while n > 0:
             somme = somme + n % 10     # le chiffre des unites
             n = n // 10                # on supprime ce chiffre
         return somme
-
-    def est_divisible_par_3(n):
-        return somme_chiffres(n) % 3 == 0
     ```
 
     *Vérification :* `somme_chiffres(1234)` vaut $10$, puisque $1+2+3+4=10$.
 
-    On notera que `est_pair` s'écrit en une ligne : la comparaison `n % 2 == 0` produit déjà un booléen, il suffit de le renvoyer. Écrire `if ... : return True else: return False` serait redondant.
+    **3.** Un entier est divisible par $3$ si et seulement si la somme de ses chiffres l'est :
+
+    ```python
+    def est_divisible_par_3(n):
+        return somme_chiffres(n) % 3 == 0
+    ```
 
     **4.** 
 
@@ -1440,14 +1515,14 @@
 - id: "py-01-27"
   feuille: "f-py-01"
   numero: 27
-  partie: "Chapitre 5 - Les fonctions"
+  partie: "Chapitre 6 - Les fonctions"
   etoiles: 3
   types: [Calcul]
   mots_cles: [fonctions, PGCD]
   noeuds: [r-application, z-bezout]
   notions: [application, pgcd]
   page_enonce: 8
-  page_corrige: 13
+  page_corrige: 15
   enonce: |
     **1.** Écrire une fonction `pgcd(a, b)` renvoyant le PGCD de deux entiers positifs, en appliquant l'algorithme d'Euclide.
 
@@ -1503,18 +1578,18 @@
         return pgcd(a, b) == 1
     ```
 
-    **L'intérêt des fonctions apparaît ici.** Les quatre dernières s'appuient toutes sur `pgcd`, écrite une seule fois. Si l'on découvrait une erreur dans l'algorithme d'Euclide, une seule correction suffirait à réparer l'ensemble.
+    **L'intérêt des fonctions apparaît ici.** Les trois autres fonctions s'appuient toutes sur `pgcd`, écrite une seule fois. Si l'on découvrait une erreur dans l'algorithme d'Euclide, une seule correction suffirait à réparer l'ensemble.
 - id: "py-01-28"
   feuille: "f-py-01"
   numero: 28
-  partie: "Chapitre 6 - Les listes"
+  partie: "Chapitre 7 - Les listes"
   etoiles: 1
   types: [Calcul]
   mots_cles: [listes]
   noeuds: [r-familles]
   notions: []
   page_enonce: 8
-  page_corrige: 13
+  page_corrige: 16
   enonce: |
     On pose `notes = [12, 8, 15, 6, 17, 9]`.
 
@@ -1549,14 +1624,14 @@
 - id: "py-01-29"
   feuille: "f-py-01"
   numero: 29
-  partie: "Chapitre 6 - Les listes"
+  partie: "Chapitre 7 - Les listes"
   etoiles: 1
   types: [Algorithmique]
   mots_cles: [listes, division euclidienne, suites récurrentes]
   noeuds: [r-familles, z-division, n-recdef]
   notions: [division-euclidienne, suite]
   page_enonce: 8
-  page_corrige: 14
+  page_corrige: 16
   enonce: |
     **1.** Écrire un programme qui construit, à l'aide d'une boucle, la liste des carrés des entiers de $1$ à $20$.
 
@@ -1615,14 +1690,14 @@
 - id: "py-01-30"
   feuille: "f-py-01"
   numero: 30
-  partie: "Chapitre 6 - Les listes"
+  partie: "Chapitre 7 - Les listes"
   etoiles: 2
   types: [Algorithmique]
   mots_cles: [listes]
   noeuds: [r-familles]
   notions: []
   page_enonce: 8
-  page_corrige: 14
+  page_corrige: 16
   enonce: |
     Les deux boucles suivantes parcourent la même liste.
 
@@ -1646,11 +1721,11 @@
   corrige: |
     **1.** Oui, les deux boucles affichent exactement la même chose.
 
-    **2.** Il faut la seconde, car le numéro de la note est l'*indice* :
+    **2.** Il faut la seconde, car le numéro de la note se déduit de l'*indice*, en ajoutant $1$ puisque les indices commencent à $0$ :
 
     ```python
     for i in range(len(notes)):
-        print("La note numero", i, "vaut", notes[i])
+        print("La note numero", i + 1, "vaut", notes[i])
     ```
 
     **3.** Il faut également la seconde : pour *modifier* la liste, il faut désigner la case à changer.
@@ -1667,14 +1742,14 @@
 - id: "py-01-31"
   feuille: "f-py-01"
   numero: 31
-  partie: "Chapitre 6 - Les listes"
+  partie: "Chapitre 7 - Les listes"
   etoiles: 2
   types: [Algorithmique]
   mots_cles: [listes]
   noeuds: [r-familles]
   notions: []
-  page_enonce: 9
-  page_corrige: 15
+  page_enonce: 8
+  page_corrige: 18
   enonce: |
     On exécute le programme suivant.
 
@@ -1725,14 +1800,14 @@
 - id: "py-01-32"
   feuille: "f-py-01"
   numero: 32
-  partie: "Chapitre 6 - Les listes"
+  partie: "Chapitre 7 - Les listes"
   etoiles: 2
   types: [Calcul]
   mots_cles: [listes, tri et recherche]
   noeuds: [r-familles, z-ordre]
   notions: []
   page_enonce: 9
-  page_corrige: 15
+  page_corrige: 18
   enonce: |
     Écrire, sans utiliser les fonctions `sum`, `max`, `min` ni `len`, les fonctions suivantes, chacune prenant une liste de nombres en paramètre.
 
@@ -1748,36 +1823,58 @@
 
     **6.** `inverse(L)`, qui renvoie une *nouvelle* liste contenant les éléments de `L` dans l'ordre inverse.
   corrige: |
+    **1.** 
+
     ```python
     def somme(L):
         s = 0
         for x in L:
             s = s + x
         return s
+    ```
 
+    **2.** 
+
+    ```python
     def longueur(L):
         n = 0
         for x in L:
             n = n + 1
         return n
+    ```
 
+    **3.** 
+
+    ```python
     def moyenne(L):
         return somme(L) / longueur(L)
+    ```
 
+    **4.** On initialise avec le premier élément, et non avec $0$ : une liste peut ne contenir que des nombres négatifs.
+
+    ```python
     def minimum(L):
         m = L[0]
         for x in L:
             if x < m:
                 m = x
         return m
+    ```
 
+    **5.** 
+
+    ```python
     def compte(L, x):
         c = 0
         for element in L:
             if element == x:
                 c = c + 1
         return c
+    ```
 
+    **6.** On parcourt les indices de la fin vers le début, et l'on construit une *nouvelle* liste, conformément à l'énoncé : la liste de départ n'est pas touchée.
+
+    ```python
     def inverse(L):
         resultat = []
         for i in range(longueur(L) - 1, -1, -1):
@@ -1786,19 +1883,17 @@
     ```
 
     *Vérification sur* `[3, 7, 3, 1, 9]` : somme $23$, longueur $5$, moyenne $4{,}6$, minimum $1$, `compte(L, 3)` vaut $2$, et `inverse(L)` vaut `[9, 1, 3, 7, 3]`.
-
-    **Deux remarques.** Dans `minimum`, on initialise avec `L[0]` et non avec $0$ : une liste peut ne contenir que des nombres négatifs. Et `inverse` construit une *nouvelle* liste, conformément à l'énoncé : la liste de départ n'est pas touchée.
 - id: "py-01-33"
   feuille: "f-py-01"
   numero: 33
-  partie: "Chapitre 6 - Les listes"
+  partie: "Chapitre 7 - Les listes"
   etoiles: 3
   types: [Démonstration]
   mots_cles: [listes, tri et recherche]
   noeuds: [r-familles, z-ordre]
   notions: []
   page_enonce: 9
-  page_corrige: 16
+  page_corrige: 19
   enonce: |
     Un professeur dispose des notes d'une classe dans une liste.
 
@@ -1836,9 +1931,15 @@
             return (triee[n // 2 - 1] + triee[n // 2]) / 2
     ```
 
-    **3.** 
+    **3.** On écrit d'abord une fonction qui calcule la moyenne, puis on compte les notes qui la dépassent :
 
     ```python
+    def moyenne(notes):
+        s = 0
+        for n in notes:
+            s = s + n
+        return s / len(notes)
+
     def au_dessus(notes):
         m = moyenne(notes)
         c = 0
@@ -1848,7 +1949,17 @@
         return c
     ```
 
-    **4.** Sur la liste proposée :
+    **4.** Sur la liste proposée, le programme
+
+    ```python
+    notes = [12, 8, 15, 6, 17, 9, 11, 14, 5, 13]
+    print("Liste triee :", sorted(notes))
+    print("Moyenne :", moyenne(notes))
+    print("Mediane :", mediane(notes))
+    print("Au-dessus de la moyenne :", au_dessus(notes), "eleves sur", len(notes))
+    ```
+
+    affiche :
 
     ```sortie
     Liste triee : [5, 6, 8, 9, 11, 12, 13, 14, 15, 17]
@@ -1859,18 +1970,18 @@
 
     **5.** Oui, c'est possible. Il suffit qu'une valeur très basse tire la moyenne vers le bas : avec `[0, 10, 10, 10, 10]`, la moyenne vaut $8$ et *quatre* élèves sur cinq sont au-dessus. 
     $$\boxed{\text{La moyenne n'est pas la médiane : elle est sensible aux valeurs extrêmes.}}$$
-     C'est exactement ce que mesure la médiane, qui coupe l'effectif en deux parts égales par construction.
+     La médiane, elle, coupe l'effectif en deux parts égales par construction : au plus la moitié des élèves sont strictement au-dessus d'elle.
 - id: "py-01-34"
   feuille: "f-py-01"
   numero: 34
-  partie: "Chapitre 7 - Quelques algorithmes classiques"
+  partie: "Chapitre 8 - Quelques algorithmes classiques"
   etoiles: 2
   types: [Calcul]
   mots_cles: [algorithmes classiques, tri et recherche]
   noeuds: [z-ordre]
   notions: []
   page_enonce: 10
-  page_corrige: 16
+  page_corrige: 20
   enonce: |
     **1.** Écrire une fonction `maximum(L)` qui renvoie le plus grand élément d'une liste non vide.
 
@@ -1906,7 +2017,7 @@
     $$\boxed{\text{La fonction renvoie l'indice de la \emph{première} occurrence du maximum.}}$$
      Avec `>=`, elle renverrait celui de la dernière. Ce choix doit être explicite : c'est exactement le genre de détail qui provoque des désaccords entre deux programmes pourtant tous deux « corrects ».
 
-    **4.** On maintient deux variables, mises à jour dans le bon ordre :
+    **4.** On suppose que la liste a au moins deux éléments, sans quoi la question n'a pas de sens. On maintient deux variables, mises à jour dans le bon ordre :
 
     ```python
     def deux_plus_grands(L):
@@ -1929,14 +2040,14 @@
 - id: "py-01-35"
   feuille: "f-py-01"
   numero: 35
-  partie: "Chapitre 7 - Quelques algorithmes classiques"
+  partie: "Chapitre 8 - Quelques algorithmes classiques"
   etoiles: 2
   types: [Algorithmique]
   mots_cles: [algorithmes classiques, résolution approchée]
   noeuds: [c-tvi]
   notions: []
   page_enonce: 10
-  page_corrige: 17
+  page_corrige: 20
   enonce: |
     On cherche une valeur approchée de la solution de $x^3+x-1=0$ sur l'intervalle $[0\,;1]$.
 
@@ -1948,7 +2059,7 @@
 
     **4.** Combien d'itérations le balayage effectue-t-il pour obtenir un encadrement d'amplitude $10^{-6}$ ?
   corrige: |
-    **1.** La fonction $f : x \mapsto x^3+x-1$ est une somme de fonctions croissantes sur $[0\,;1]$. De plus $f(0)=-1<0$ et $f(1)=1>0$ : la solution est donc unique et située dans $]0\,;1[$.
+    **1.** La fonction $f : x \mapsto x^3+x-1$ est continue et strictement croissante sur $[0\,;1]$, somme de fonctions strictement croissantes. De plus $f(0)=-1<0$ et $f(1)=1>0$ : par le théorème des valeurs intermédiaires, l'équation a une solution, unique par stricte croissance, située dans $]0\,;1[$.
 
     **2.** 
 
@@ -1981,20 +2092,20 @@
 - id: "py-01-36"
   feuille: "f-py-01"
   numero: 36
-  partie: "Chapitre 7 - Quelques algorithmes classiques"
+  partie: "Chapitre 8 - Quelques algorithmes classiques"
   etoiles: 3
   types: [Calcul]
   mots_cles: [algorithmes classiques, résolution approchée]
   noeuds: [c-tvi]
   notions: []
   page_enonce: 10
-  page_corrige: 17
+  page_corrige: 21
   enonce: |
     On reprend l'équation $x^3+x-1=0$ sur $[0\,;1]$, cette fois par dichotomie.
 
     **1.** Écrire une fonction `dichotomie(a, b, precision)` qui renvoie un encadrement de la solution d'amplitude inférieure à `precision`.
 
-    **2.** Combien d'étapes sont nécessaires pour une précision de $10^{-6}$ ? Comparer avec le nombre d'itérations du balayage de l'exercice 35.
+    **2.** Combien d'étapes sont nécessaires pour une précision de $10^{-6}$ ? Comparer avec le nombre d'itérations d'un balayage à pas constant de même précision.
 
     **3.** Modifier la fonction pour qu'elle affiche également le nombre d'étapes effectuées.
 
@@ -2017,7 +2128,7 @@
 
     ```sortie
     >>> dichotomie(0, 1, 1e-6)
-    (0.6823273, 0.6823282)
+    (0.6823272705078125, 0.6823282241821289)
     ```
 
     Le programme effectue $20$ étapes, contre $682\,300$ itérations pour le balayage. 
@@ -2041,20 +2152,20 @@
 
     **4.** L'amplitude vaut $1$ au départ et se divise par $2$ à chaque étape : après $n$ étapes, elle vaut $\dfrac{1}{2^n}$. On cherche donc le plus petit $n$ tel que : 
     $$\frac{1}{2^n} < 10^{-6} \qquad\text{soit}\qquad 2^n > 10^{6}$$
-     L'exercice 20 a établi que le plus petit tel $n$ vaut $20$, ce que le programme confirme.
+     Comme $2^{19} = 524\,288 < 10^{6} < 1\,048\,576 = 2^{20}$, le plus petit tel $n$ vaut $20$, ce que le programme confirme.
 
     **L'intérêt de la dichotomie** tient à cette division par $2$ : gagner une décimale supplémentaire coûte trois ou quatre étapes, alors que le balayage doit multiplier ses itérations par dix.
 - id: "py-01-37"
   feuille: "f-py-01"
   numero: 37
-  partie: "Chapitre 7 - Quelques algorithmes classiques"
+  partie: "Chapitre 8 - Quelques algorithmes classiques"
   etoiles: 3
   types: [Calcul]
   mots_cles: [algorithmes classiques, tri et recherche]
   noeuds: [z-ordre]
   notions: []
   page_enonce: 10
-  page_corrige: 18
+  page_corrige: 21
   enonce: |
     **1.** Écrire, selon l'algorithme du tri par sélection, une fonction `tri_selection(L)` qui trie une liste par ordre croissant.
 
@@ -2096,22 +2207,29 @@
 
     Ce nombre ne dépend pas de la liste : le tri par sélection effectue toujours le même nombre de comparaisons, que la liste soit déjà triée ou non.
 
-    **4.** Il suffit d'inverser le test, en cherchant le maximum au lieu du minimum :
+    **4.** Il suffit d'inverser le test, en cherchant le maximum au lieu du minimum ; on renomme la variable `imin` en `imax` pour que le programme reste lisible :
 
     ```python
-    if L[j] > L[imax]:
+    def tri_selection_decroissant(L):
+        for i in range(len(L) - 1):
+            imax = i
+            for j in range(i + 1, len(L)):
+                if L[j] > L[imax]:
+                    imax = j
+            L[i], L[imax] = L[imax], L[i]
+        return L
     ```
 - id: "py-01-38"
   feuille: "f-py-01"
   numero: 38
-  partie: "Chapitre 7 - Quelques algorithmes classiques"
+  partie: "Chapitre 8 - Quelques algorithmes classiques"
   etoiles: 2
   types: [Algorithmique]
   mots_cles: [algorithmes classiques, simulation]
   noeuds: [p-loi-faible]
   notions: []
   page_enonce: 10
-  page_corrige: 19
+  page_corrige: 22
   enonce: |
     **1.** Écrire un programme qui simule $1\,000$ lancers d'un dé à six faces et affiche la fréquence d'apparition de chaque face. On utilisera `from random import randint`.
 
@@ -2172,7 +2290,7 @@
   noeuds: [c-tvi, p-loi-faible]
   notions: []
   page_enonce: 11
-  page_corrige: 19
+  page_corrige: 23
   enonce: |
     **Le nombre mystère.** L'ordinateur choisit au hasard un entier compris entre $1$ et $100$, et l'utilisateur doit le deviner.
 
@@ -2253,7 +2371,7 @@
 
     **5.** À chaque question, le nombre de candidats est divisé par deux. En partant de $100$ candidats : 
     $$100 \to 50 \to 25 \to 13 \to 7 \to 4 \to 2 \to 1$$
-     Il faut donc au plus sept questions. On peut aussi raisonner par les puissances de $2$ : 
+     Avec la convention du programme, où la réponse « trouvé » compte comme une question, il faut au plus sept questions. On peut aussi raisonner par les puissances de $2$ : 
     $$2^6=64<100 \leqslant 128=2^7$$
 
     $$\boxed{\text{Sept questions suffisent, et six ne suffiraient pas toujours.}}$$
@@ -2268,7 +2386,7 @@
   noeuds: [z-zn]
   notions: []
   page_enonce: 11
-  page_corrige: 20
+  page_corrige: 24
   enonce: |
     **Le chiffre de César.** Pour chiffrer un message, on décale chaque lettre de $k$ rangs dans l'alphabet, en revenant au début après `z`.
 
@@ -2353,7 +2471,7 @@
   noeuds: [z-division, n-recdef]
   notions: [division-euclidienne, suite, nombre-premier]
   page_enonce: 11
-  page_corrige: 21
+  page_corrige: 25
   enonce: |
     **La suite de Syracuse.** On part d'un entier $u_0 \geqslant 1$, puis : si $u_n$ est pair, on pose $u_{n+1}=\dfrac{u_n}{2}$ ; sinon $u_{n+1}=3u_n+1$. On admet que la suite finit toujours par atteindre $1$.
 
@@ -2386,7 +2504,7 @@
         return termes
     ```
 
-    On utilise `//` et non `/` : la division exacte produirait des flottants, et le test `n != 1` finirait par comparer $1.0$ à $1$.
+    On utilise `//` et non `/` : la division exacte produirait des flottants, et la liste contiendrait des flottants, inexacts au-delà de $2^{53}$.
 
     **3.** 
 
@@ -2435,8 +2553,8 @@
   mots_cles: [simulation]
   noeuds: [p-loi-faible]
   notions: [somme-riemann]
-  page_enonce: 12
-  page_corrige: 22
+  page_enonce: 11
+  page_corrige: 26
   enonce: |
     **Estimer $\pi$ par la méthode de Monte-Carlo.** On tire au hasard des points dans le carré $[0\,;1]\times[0\,;1]$, et l'on compte ceux qui tombent dans le quart de disque de centre l'origine et de rayon $1$.
 
@@ -2479,7 +2597,7 @@
     **4.** Non, trois exécutions avec $n=10\,000$ donnent par exemple $3{,}1292$, $3{,}1608$ et $3{,}1568$. Le résultat change à chaque fois, puisque les tirages sont aléatoires. 
     $$\boxed{\text{Une méthode probabiliste ne donne pas un résultat, mais une estimation.}}$$
 
-    **5.** Pour gagner une décimale, il faut environ multiplier $n$ par $100$ : obtenir $\pi$ à $10^{-3}$ près demanderait de l'ordre de cent millions de tirages, sans aucune garantie. 
+    **5.** Pour gagner une décimale, il faut environ multiplier $n$ par $100$ : l'écart type de l'estimation vaut $4\sqrt{p(1 - p)/n} \approx \frac{1{,}64}{\sqrt{n}}$, avec $p = \frac{\pi}{4}$, et obtenir $\pi$ à $10^{-3}$ près avec une probabilité de $95\,\%$ demande de l'ordre de dix millions de tirages, sans aucune garantie. 
     $$\boxed{\text{La méthode est très inefficace pour calculer } \pi.}$$
      La méthode des rectangles du cours atteint la même précision en quelques milliers d'itérations, et surtout elle est *déterministe* : elle donne toujours la même réponse, et l'on sait majorer l'erreur. L'intérêt de Monte-Carlo est ailleurs : elle s'applique encore quand le domaine est trop compliqué pour être découpé en rectangles.
 - id: "py-01-43"
@@ -2492,7 +2610,7 @@
   noeuds: [z-premiers]
   notions: [division-euclidienne, suite, nombre-premier]
   page_enonce: 12
-  page_corrige: 23
+  page_corrige: 26
   enonce: |
     **Le crible d'Ératosthène.** Pour trouver tous les nombres premiers inférieurs à $N$, on écrit la liste des entiers de $2$ à $N$, puis on barre les multiples de $2$, puis ceux de $3$, et ainsi de suite.
 
@@ -2502,7 +2620,7 @@
 
     **3.** Vérifier que `crible(100)` renvoie $25$ nombres. Combien y en a-t-il jusqu'à $1\,000$ ?
 
-    **4.** Comparer le temps d'exécution du crible et celui du test de primalité de l'exercice 22, appliqué à chaque entier, pour $N=10\,000$.
+    **4.** Comparer le temps d'exécution du crible et celui d'un test de primalité par divisions successives, appliqué à chaque entier, pour $N=10\,000$.
 
     **5.** *Conjecture de Goldbach.* Tout entier pair supérieur à $2$ semble être la somme de deux nombres premiers. Écrire une fonction `goldbach(n)` qui renvoie un tel couple.
 

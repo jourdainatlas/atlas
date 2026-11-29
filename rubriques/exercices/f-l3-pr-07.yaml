@@ -23,8 +23,6 @@
     $$\iint f = a\int_{0}^{1}y^{2}(1 - y)^{2}\,\mathrm{d} y = a\,\mathrm{B}(3, 3) = \frac{a}{30}, \qquad \text{d'où} \quad \boxed{a = 30}.$$
      Les variables ne sont pas indépendantes : la densité est nulle sur $[\dfrac{1}{2}, 1] \times [\dfrac{1}{2}, 1]$, rectangle hors de $\mathcal{D}$, alors que $\mathbb{P}(X \geqslant \dfrac{1}{2}) > 0$ et $\mathbb{P}(Y \geqslant \dfrac{1}{2}) > 0$.
 
-    1.5em
-
     ![Figure](documents/figures/58406d1ebfd718bf.svg)
 
     Le domaine $\mathcal{D}$ (en bleu) n'est pas un produit d'intervalles : le carré rouge $[\dfrac{1}{2}, 1]^{2}$ en est exclu, ce qui interdit l'indépendance.
@@ -64,9 +62,22 @@
 
     **2.** L'application $(x, y) \mapsto (s, d) = (x + 2y, x - y)$ a pour déterminant $-3$, d'où 
     $$f_{S, D}(s, d) = \frac{1}{3} \cdot \frac{3}{4}\mathrm{e}^{-|s| - |d|} = \boxed{\frac{1}{2}\mathrm{e}^{-|s|} \cdot \frac{1}{2}\mathrm{e}^{-|d|}} :$$
-     $S = X + 2Y$ et $D = X - Y$ sont indépendantes, de loi de Laplace de paramètre $1$. On revient à $X = \dfrac{S + 2D}{3}$ et $Y = \dfrac{S - D}{3}$ par le théorème 2. La convolution de deux densités de Laplace donne $f_{S - D}(z) = f_{S + D}(z) = \dfrac{1}{4}(1 + |z|)\mathrm{e}^{-|z|}$ ; celle de $S$ et de $2D$ (densité $\dfrac{1}{4}\mathrm{e}^{-|w|/2}$) donne $f_{S + 2D}(z) = \dfrac{1}{3}\mathrm{e}^{-|z|/2} - \dfrac{1}{6}\mathrm{e}^{-|z|}$, en découpant l'intégrale en $w < 0$, $0 < w < z$ et $w > z$ pour $z > 0$. Par la prop. 9 du chapitre 4, 
+     $S = X + 2Y$ et $D = X - Y$ sont indépendantes, de loi de Laplace de paramètre $1$. On revient à $X = \dfrac{S + 2D}{3}$ et $Y = \dfrac{S - D}{3}$ par le théorème 2, en calculant les densités de $S - D$ et de $S + 2D$, $S$ et $D$ étant indépendantes, de densité $g(t) = \dfrac{1}{2}\mathrm{e}^{-|t|}$.
+
+    $\triangleright$ *Densité de $S - D$.* Comme $-D$ a la même loi que $D$, $S - D$ a pour densité $g * g$. Pour $z \geqslant 0$, en découpant en $w < 0$, $0 < w < z$ et $w > z$, 
+    $$g * g(z) = \frac{1}{4}\Big(\int_{-\infty}^{0}\mathrm{e}^{w}\mathrm{e}^{-(z - w)}\,\mathrm{d} w + \int_{0}^{z}\mathrm{e}^{-w}\mathrm{e}^{-(z - w)}\,\mathrm{d} w + \int_{z}^{+\infty}\mathrm{e}^{-w}\mathrm{e}^{-(w - z)}\,\mathrm{d} w\Big) = \frac{1}{4}\Big(\frac{\mathrm{e}^{-z}}{2} + z\mathrm{e}^{-z} + \frac{\mathrm{e}^{-z}}{2}\Big),$$
+     et, par parité, 
+    $$f_{S - D}(z) = \frac{1}{4}(1 + |z|)\mathrm{e}^{-|z|}.$$
+
+    $\triangleright$ *Densité de $S + 2D$.* $2D$ a pour densité $h(w) = \dfrac{1}{4}\mathrm{e}^{-|w|/2}$. Pour $z \geqslant 0$, avec le même découpage, 
+    $$g * h(z) = \frac{1}{8}\Big(\mathrm{e}^{-z}\int_{-\infty}^{0}\mathrm{e}^{3w/2}\,\mathrm{d} w + \mathrm{e}^{-z}\int_{0}^{z}\mathrm{e}^{w/2}\,\mathrm{d} w + \mathrm{e}^{z}\int_{z}^{+\infty}\mathrm{e}^{-3w/2}\,\mathrm{d} w\Big) = \frac{\mathrm{e}^{-z}}{12} + \frac{\mathrm{e}^{-z/2} - \mathrm{e}^{-z}}{4} + \frac{\mathrm{e}^{-z/2}}{12},$$
+     et, par parité, 
+    $$f_{S + 2D}(z) = \frac{1}{3}\mathrm{e}^{-|z|/2} - \frac{1}{6}\mathrm{e}^{-|z|}$$
+     (les deux convolutions sont vérifiées avec sympy).
+
+    $\triangleright$ *Densités de $X$ et de $Y$.* Par la prop. 9 du chapitre 4, $f_{X}(x) = 3f_{S + 2D}(3x)$ et $f_{Y}(y) = 3f_{S - D}(3y)$ : 
     $$\boxed{f_{X}(x) = \mathrm{e}^{-3|x|/2} - \frac{1}{2}\mathrm{e}^{-3|x|}}, \qquad \boxed{f_{Y}(y) = \frac{3}{4}(1 + 3|y|)\,\mathrm{e}^{-3|y|}}.$$
-     Chacune est d'intégrale $1$ ($2(\dfrac{2}{3} - \dfrac{1}{6}) = 1$ et $\dfrac{3}{2}(\dfrac{1}{3} + \dfrac{1}{3}) = 1$), et les valeurs ont été vérifiées par intégration numérique de $f$ en $x = 0{,}3$, $x = -1{,}1$ et $y = 0{,}4$.
+     Chacune est d'intégrale $1$ : $2\big(\dfrac{2}{3} - \dfrac{1}{6}\big) = 1$ et $\dfrac{3}{2}\big(\dfrac{1}{3} + \dfrac{1}{3}\big) = 1$.
 - id: "l3-pr-07-03"
   feuille: "f-l3-pr-07"
   numero: 3
@@ -88,7 +99,9 @@
 
     Dans chaque cas, $X$ et $Y$ sont-elles indépendantes ?
   corrige: |
-    **1.** Pour $x$ fixé, avec $c = 1 + x^{2}$, $\mathop{\displaystyle \int_{\mathbb{R}}}\dfrac{\mathrm{d} y}{1 + c^{2}y^{2}} = \dfrac{\pi}{c}$, donc $\boxed{f_{X}(x) = \dfrac{1}{\pi(1 + x^{2})}}$ : $X$ suit la loi de Cauchy. La loi de $Y$ n'a pas d'expression simple. Les variables ne sont pas indépendantes : sinon la densité, continue, serait égale au produit des marginales en tout point, et l'on aurait $f(x, y)f(0, 0) = f(x, 0)f(0, y)$ ; or $f(x, 0) = f(0, 0) = \dfrac{1}{\pi^{2}}$, et cela imposerait $f(x, y) = f(0, y)$, ce qui est faux pour $x, y \neq 0$.
+    **1.** Pour $x$ fixé, avec $c = 1 + x^{2}$, $\mathop{\displaystyle \int_{\mathbb{R}}}\dfrac{\mathrm{d} y}{1 + c^{2}y^{2}} = \dfrac{\pi}{c}$, donc $\boxed{f_{X}(x) = \dfrac{1}{\pi(1 + x^{2})}}$ : $X$ suit la loi de Cauchy. La loi de $Y$ n'a pas d'expression simple. Les variables ne sont pas indépendantes. Sinon, pour presque tout $y$, l'égalité $f(x, y) = f_{X}(x)f_{Y}(y)$ aurait lieu pour presque tout $x$, donc pour tout $x$ par continuité en $x$, et le quotient 
+    $$\frac{f(x, y)}{f_{X}(x)} = \frac{1 + x^{2}}{\pi\big(1 + (1 + x^{2})^{2}y^{2}\big)}$$
+     ne dépendrait pas de $x$ ; c'est faux pour $y \neq 0$, puisqu'il vaut $\dfrac{1}{\pi(1 + y^{2})}$ en $x = 0$ et tend vers $0$ quand $|x| \to +\infty$.
 
     **2.** Pour $x > 0$, le changement de variable $u = y\sqrt{x}$ donne 
     $$f_{X}(x) = \frac{2}{\pi}\mathrm{e}^{-x}\int_{0}^{+\infty}\mathrm{e}^{-xy^{2}}\,\mathrm{d} y = \frac{2}{\pi}\mathrm{e}^{-x}\frac{\sqrt{\pi}}{2\sqrt{x}} = \boxed{\frac{\mathrm{e}^{-x}}{\sqrt{\pi x}}},$$
@@ -120,7 +133,7 @@
   corrige: |
     **1.** L'aire de $D_{\phi}$ est $I$, et $(X, Y)$ a la densité $\dfrac{1}{I}\mathbf{1}_{D_{\phi}}$. Par la prop. 2, $f_{X}(x) = \dfrac{1}{I}\mathop{\displaystyle \int_{0}^{\phi(x)}}\mathrm{d} y = \boxed{\dfrac{\phi(x)}{I}}$.
 
-    Si $\phi = c\,\mathbf{1}_{A}$, avec $c > 0$ et $\lambda(A) \in \,]0, +\infty[$, $D_{\phi} = A \times [0, c]$ et $(X, Y)$ est uniforme sur un produit : $X$ et $Y$ sont indépendantes (prop. 4). Si $\phi(x) = \mathrm{e}^{-x}\mathbf{1}_{x > 0}$, $X \sim \mathcal{E}(1)$, et $\mathbb{P}(X > 1, Y > \dfrac{1}{2}) = 0$ (car $\mathrm{e}^{-x} < \dfrac{1}{2}$ pour $x > 1$), alors que les deux probabilités sont positives : pas d'indépendance. Plus généralement, l'indépendance n'a lieu que si $D_{\phi}$ est un produit, c'est-à-dire si $\phi$ est une constante fois une indicatrice.
+    Si $\phi = c\,\mathbf{1}_{A}$, avec $c > 0$ et $\lambda(A) \in \,]0, +\infty[$, $D_{\phi} = A \times [0, c]$ et $(X, Y)$ est uniforme sur un produit : $X$ et $Y$ sont indépendantes (prop. 4). Si $\phi(x) = \mathrm{e}^{-x}\mathbf{1}_{x > 0}$, $X \sim \mathcal{E}(1)$, et $\mathbb{P}(X > 1, Y > \dfrac{1}{2}) = 0$ (car $\mathrm{e}^{-x} < \dfrac{1}{2}$ pour $x > 1$), alors que les deux probabilités sont positives : pas d'indépendance. Plus généralement, on peut montrer, ce que l'on admet ici, que l'indépendance n'a lieu que si $D_{\phi}$ est un produit, à un ensemble négligeable près, c'est-à-dire si $\phi$ est presque partout une constante fois une indicatrice.
 
     **2.** Sachant $W = w$, la variable $U\phi(W)$ est uniforme sur $[0, \phi(w)]$. Plus précisément, pour $h \geqslant 0$ borélienne, par indépendance et Fubini, 
     $$\mathbb{E}\big[h(W, U\phi(W))\big] = \int_{\mathbb{R}}\frac{\phi(w)}{I}\int_{0}^{1}h(w, u\phi(w))\,\mathrm{d} u\,\mathrm{d} w = \int_{\mathbb{R}}\frac{1}{I}\int_{0}^{\phi(w)}h(w, v)\,\mathrm{d} v\,\mathrm{d} w,$$
@@ -188,10 +201,8 @@
     **2.** Soit $\theta \in [0, 2\pi[$ l'angle $\widehat{AOB}$, uniforme. Alors $L = 2\big|\sin\dfrac{\theta}{2}\big|$, et l'inégalité $L \leqslant u$ équivaut à $\dfrac{\theta}{2} \in [0, \arcsin\dfrac{u}{2}] \cup [\pi - \arcsin\dfrac{u}{2}, \pi[$ : 
     $$F_{L}(u) = \frac{2}{\pi}\arcsin\frac{u}{2}, \qquad \boxed{f_{L}(u) = \frac{2}{\pi\sqrt{4 - u^{2}}}}, \qquad \mathbb{P}(L \geqslant \sqrt{3}) = 1 - \frac{2}{\pi} \cdot \frac{\pi}{3} = \boxed{\frac{1}{3}}.$$
 
-    **3.** La distance de $M$ au centre a pour fonction de répartition $r^{2}$ (exercice 5), donc 
+    **3.** La distance de $M$ au centre a pour fonction de répartition $r^{2}$, donc 
     $$F_{L}(u) = 1 - \Big(1 - \frac{u^{2}}{4}\Big) = \frac{u^{2}}{4}, \qquad \boxed{f_{L}(u) = \frac{u}{2}} \ \text{sur } [0, 2], \qquad \mathbb{P}(L \geqslant \sqrt{3}) = 1 - \frac{3}{4} = \boxed{\frac{1}{4}}.$$
-
-    1.5em
 
     ![Figure](documents/figures/3dbdb1b3890328d4.svg)
 
@@ -228,13 +239,11 @@
     $$\mathbb{P}(U \leqslant t) = \frac{9}{16} + t^{2} - \Big(t - \frac{1}{4}\Big)^{2} = \frac{9}{16} + \frac{t}{2} - \frac{1}{16} = \boxed{\frac{1 + t}{2}}.$$
      Les évènements ne sont pas indépendants : pour $t \in \,]0, \dfrac{1}{4}]$, $\mathbb{P}(\mathop{\displaystyle \max}(X, Y) \leqslant t,\ |X - Y| \leqslant \dfrac{1}{4}) = t^{2} \neq \dfrac{7}{16}t^{2}$. Savoir qu'ils arrivent tous deux tôt garantit qu'ils se croisent.
 
-    1.5em
-
     ![Figure](documents/figures/4891aefbb7b21072.svg)
 
     La fonction de répartition de $U$ : un saut de $\dfrac{9}{16}$ en $0$ (ils ne se croisent pas), un arc de parabole sur $[0, \dfrac{1}{4}]$, puis un segment de pente $\dfrac{1}{2}$ jusqu'à $1$.
 
-    Le saut en $0$ montre que $\mathbb{P}(U = 0) = \dfrac{9}{16}$ : $\boxed{U \text{ n'a pas de densité}}$. Sa loi mélange une masse de Dirac et une partie à densité ($2t$ sur $[0, \dfrac{1}{4}]$, $\dfrac{1}{2}$ sur $[\dfrac{1}{4}, 1]$), comme à l'exercice 1 de la feuille 4.
+    Le saut en $0$ montre que $\mathbb{P}(U = 0) = \dfrac{9}{16}$ : $\boxed{U \text{ n'a pas de densité}}$. Sa loi mélange une masse de Dirac et une partie à densité ($2t$ sur $[0, \dfrac{1}{4}]$, $\dfrac{1}{2}$ sur $[\dfrac{1}{4}, 1]$).
 
     **3.** $\mathbb{P}(|T - X| \leqslant \dfrac{1}{4})$ est la longueur de $[T - \dfrac{1}{4}, T + \dfrac{1}{4}] \cap [0, 1]$ : elle vaut $T + \dfrac{1}{4}$ si $T \leqslant \dfrac{1}{4}$, $\dfrac{1}{2}$ si $\dfrac{1}{4} \leqslant T \leqslant \dfrac{3}{4}$, et $\dfrac{5}{4} - T$ si $T \geqslant \dfrac{3}{4}$. Elle est maximale, égale à $\dfrac{1}{2}$, pour $\boxed{T \in [\tfrac{1}{4}, \tfrac{3}{4}]}$ : en arrivant à heure fixe au milieu de la plage, Pécuchet fait mieux ($\dfrac{1}{2}$) qu'en arrivant au hasard ($\dfrac{7}{16}$).
 - id: "l3-pr-07-08"
@@ -301,7 +310,7 @@
 
     **4.(a)** La durée entre le premier et le dixième appel est la somme de $9$ durées indépendantes de loi $\mathcal{E}(0{,}5)$ : elle suit $\boxed{\Gamma(9\,;\,0{,}5)}$, d'espérance $18$ minutes.
 
-    **(b)** Avec $n$ piles, la durée de fonctionnement est $S_{n} \sim \Gamma(n, \dfrac{1}{3})$. L'exercice 14 montre que $\mathbb{P}(S_{n} \leqslant t) = \mathbb{P}(N(t) \geqslant n)$, où $N(t) \sim \mathcal{P}(\dfrac{t}{3})$ ; pour $t = 9$, $N(9) \sim \mathcal{P}(3)$. On cherche le plus petit $n$ tel que $\mathbb{P}(N(9) \geqslant n) < 0{,}05$ : $\mathbb{P}(N(9) \geqslant 6) \approx 0{,}084$ et $\mathbb{P}(N(9) \geqslant 7) \approx 0{,}034$. Il faut $\boxed{7 \text{ piles}}$, alors que trois piles couvrent neuf heures « en moyenne ».
+    **(b)** Avec $n$ piles, la durée de fonctionnement est $S_{n} \sim \Gamma(n, \dfrac{1}{3})$. On a $\mathbb{P}(S_{n} \leqslant t) = \mathbb{P}(N(t) \geqslant n)$, où $N(t)$, nombre d'arrivées avant l'instant $t$ d'un processus de Poisson d'intensité $\dfrac{1}{3}$, suit la loi $\mathcal{P}(\dfrac{t}{3})$ ; pour $t = 9$, $N(9) \sim \mathcal{P}(3)$. On cherche le plus petit $n$ tel que $\mathbb{P}(N(9) \geqslant n) < 0{,}05$ : $\mathbb{P}(N(9) \geqslant 6) \approx 0{,}084$ et $\mathbb{P}(N(9) \geqslant 7) \approx 0{,}034$. Il faut $\boxed{7 \text{ piles}}$, alors que trois piles couvrent neuf heures « en moyenne ».
 - id: "l3-pr-07-10"
   feuille: "f-l3-pr-07"
   numero: 10
@@ -358,7 +367,7 @@
 
     Enfin $|X - Y| = M - m$ : 
     $$\boxed{|X - Y| \sim \mathcal{E}(\alpha)}.$$
-     L'écart entre deux durées exponentielles indépendantes de moyenne $t = \dfrac{1}{\alpha}$ a donc la même loi que chacune d'elles.
+     L'écart entre deux durées exponentielles indépendantes de moyenne $\dfrac{1}{\alpha}$ a donc la même loi que chacune d'elles.
 - id: "l3-pr-07-12"
   feuille: "f-l3-pr-07"
   numero: 12
@@ -406,15 +415,13 @@
   corrige: |
     **1.** $-Z$ a la densité $\lambda\mathrm{e}^{\lambda z}\mathbf{1}_{z < 0}$. Par le théorème 2, pour $x \in \mathbb{R}$, 
     $$f_{Y - Z}(x) = \int_{\mathbb{R}}\lambda\mathrm{e}^{-\lambda y}\mathbf{1}_{y > 0}\,\lambda\mathrm{e}^{\lambda(x - y)}\mathbf{1}_{x - y < 0}\,\mathrm{d} y = \lambda^{2}\mathrm{e}^{\lambda x}\int_{\max(0, x)}^{+\infty}\mathrm{e}^{-2\lambda y}\,\mathrm{d} y = \frac{\lambda}{2}\mathrm{e}^{\lambda x - 2\lambda\max(0, x)},$$
-     soit $\boxed{f_{Y - Z}(x) = \dfrac{\lambda}{2}\mathrm{e}^{-\lambda|x|}}$ : c'est la loi de Laplace, qui est aussi celle de $\varepsilon Y$, $\varepsilon$ de Rademacher indépendante de $Y$ (feuille 4, exercice 8).
+     soit $\boxed{f_{Y - Z}(x) = \dfrac{\lambda}{2}\mathrm{e}^{-\lambda|x|}}$ : c'est la loi de Laplace, qui est aussi celle de $\varepsilon Y$, $\varepsilon$ de Rademacher indépendante de $Y$ .
 
     **2.** Par la formule des probabilités totales selon $\varepsilon$, et par indépendance de $\varepsilon$ et $(X, Y)$, 
     $$F_{T}(t) = \frac{1}{2}\mathbb{P}(X \leqslant t) + \frac{1}{2}\mathbb{P}(X + Y \leqslant t).$$
      La somme $X + Y$ a la densité triangulaire du cours, d'où 
     $$\boxed{F_{T}(t) = \frac{t}{2} + \frac{t^{2}}{4}} \ \text{sur } [0, 1], \qquad \boxed{F_{T}(t) = 1 - \frac{(2 - t)^{2}}{4}} \ \text{sur } [1, 2],$$
      et la densité est $\boxed{f_{T}(t) = \dfrac{1 + t}{2}}$ sur $[0, 1[$, $\boxed{f_{T}(t) = \dfrac{2 - t}{2}}$ sur $]1, 2]$ : la moyenne du créneau et du triangle. Elle vaut $1$ à gauche de $1$ et $\dfrac{1}{2}$ à droite, car le créneau s'arrête en $1$.
-
-    1.5em
 
     ![Figure](documents/figures/cfac88dc85b706f8.svg)
 
@@ -505,8 +512,8 @@
     **4.** Montrer que les *espacements* $U_{(i)} - U_{(i - 1)}$, $2 \leqslant i \leqslant n$, ont tous la même loi, que l'on déterminera.
   corrige: |
     **1.** Chaque point tombe dans l'intervalle $i$ avec probabilité $\dfrac{1}{r}$, indépendamment des autres : $(X_{1}, \dots, X_{r})$ suit la 
-    $$\boxed{\text{loi multinomiale de paramètres } n \text{ et } (\tfrac{1}{r}, \dots, \tfrac{1}{r})}$$
-     (feuille 5, exercice 19). Donc $\operatorname{Var}(X_{i}) = \dfrac{n}{r}\big(1 - \dfrac{1}{r}\big)$ et $\boxed{\operatorname{Cov}(X_{i}, X_{j}) = -\dfrac{n}{r^{2}}}$ pour $i \neq j$. Lorsque $\dfrac{n}{r} \to a$, la feuille 5 (exercice 19 (5)) montre que $(X_{1}, \dots, X_{k})$ converge en loi vers 
+    $$\boxed{\text{loi multinomiale de paramètres } n \text{ et } (\tfrac{1}{r}, \dots, \tfrac{1}{r})}.$$
+     Donc $\operatorname{Var}(X_{i}) = \dfrac{n}{r}\big(1 - \dfrac{1}{r}\big)$ et $\boxed{\operatorname{Cov}(X_{i}, X_{j}) = -\dfrac{n}{r^{2}}}$ pour $i \neq j$. Lorsque $\dfrac{n}{r} \to a$, un passage à la limite dans les probabilités multinomiales, en regroupant les $r - k$ autres intervalles en une seule catégorie, montre que $(X_{1}, \dots, X_{k})$ converge en loi vers 
     $$\boxed{k \text{ variables indépendantes de loi } \mathcal{P}(a)}:$$
      c'est la répartition « poissonienne » de points jetés au hasard.
 
@@ -518,10 +525,8 @@
 
     **3.** Soit $C = \{0 \leqslant x_{1} < \dots < x_{n} \leqslant 1\}$ et $B \subset C$ borélien. Par la question 2, 
     $$\mathbb{P}\big((U_{(1)}, \dots, U_{(n)}) \in B\big) = \sum_{\tau \in \mathfrak{S}_{n}}\mathbb{P}\big((U_{\tau(1)}, \dots, U_{\tau(n)}) \in B\big) = n!\,\lambda(B),$$
-     d'où la densité $\boxed{n!\,\mathbf{1}_{C}}$. La densité de $U_{(i)}$ s'obtient en intégrant les autres variables : pour $x \in [0, 1]$, les $i - 1$ premières décrivent un simplexe de volume $\dfrac{x^{i - 1}}{(i - 1)!}$ et les $n - i$ dernières un simplexe de volume $\dfrac{(1 - x)^{n - i}}{(n - i)!}$. Donc 
+     d'où la densité $\boxed{n!\,\mathbf{1}_{C}}$. La densité de $U_{(i)}$ s'obtient en intégrant les autres variables : pour $x \in [0, 1]$, les $i - 1$ premières décrivent un simplexe de volume $\dfrac{x^{i - 1}}{(i - 1)!}$ et les $n - i$ dernières un simplexe de volume $\dfrac{(1 - x)^{n - i}}{(n - i)!}$. En effet, les $k!$ parties $\{x_{\tau(1)} < \dots < x_{\tau(k)}\}$, $\tau \in \mathfrak{S}_{k}$, de $[0, x]^{k}$ sont disjointes, se déduisent l'une de l'autre par permutation des coordonnées, ce qui conserve le volume, et recouvrent $[0, x]^{k}$ à un ensemble négligeable près : chacune a pour volume $\dfrac{x^{k}}{k!}$ ; de même sur $[x, 1]^{k}$, avec $(1 - x)^{k}$. Donc 
     $$\boxed{f_{U_{(i)}}(x) = \frac{n!}{(i - 1)!\,(n - i)!}\,x^{i - 1}(1 - x)^{n - i}}, \qquad U_{(i)} \sim \beta(i, n - i + 1), \qquad \mathbb{E}[U_{(i)}] = \frac{i}{n + 1}.$$
-
-    1.5em
 
     ![Figure](documents/figures/b8c882064b78d986.svg)
 
@@ -529,5 +534,5 @@
 
     **4.** L'application linéaire $(x_{1}, \dots, x_{n}) \mapsto (y_{1}, \dots, y_{n}) = (x_{1}, x_{2} - x_{1}, \dots, x_{n} - x_{n - 1})$ est triangulaire de déterminant $1$, et elle envoie $C$ sur le simplexe $\{y_{k} \geqslant 0,\ y_{1} + \dots + y_{n} \leqslant 1\}$ (aux bords près). Par le théorème 1, $(U_{(1)}, U_{(2)} - U_{(1)}, \dots, U_{(n)} - U_{(n - 1)})$ a la densité $n!$ sur ce simplexe, qui est invariant par permutation des coordonnées. Toutes les coordonnées ont donc la même loi, celle de la première, $U_{(1)}$ : 
     $$\boxed{\text{chaque espacement suit } \beta(1, n), \text{ de densité } n(1 - x)^{n - 1}},$$
-     d'espérance $\dfrac{1}{n + 1}$. Les $n$ points découpent $[0, 1]$ en $n + 1$ morceaux qui ont tous la même loi, y compris le premier et le dernier.
+     d'espérance $\dfrac{1}{n + 1}$. Le dernier morceau, $1 - U_{(n)}$, a lui aussi cette loi, puisque la symétrie $x \mapsto 1 - x$ échange $U_{(1)}$ et $1 - U_{(n)}$ : les $n$ points découpent $[0, 1]$ en $n + 1$ morceaux qui ont tous la même loi.
 

@@ -16,7 +16,7 @@ def lire(p):
     m = re.search(r'^\\begin\{document\}', s, re.M)
     if m:
         i = m.start()
-        corps = re.sub(r'\\par\s*\\needspace\{[^{}]*\}\s*\\(exo|partie)orig\{', r'\\\1{', s[i:])
+        corps = re.sub(r'\\par\s*\\[Nn]eedspace\*?\{[^{}]*\}\s*\\(exo|partie)orig\{', r'\\\1{', s[i:])
         corps = re.sub(r'\\(exo|partie)orig\{', r'\\\1{', corps)
         s = s[:i] + corps
         # Variables de boucle \foreach d'une figure qui portent le nom d'une macro du préambule (\foreach \R in …,
@@ -207,6 +207,9 @@ def compiler_figure(code, pre):
         r = subprocess.run(['pdflatex', '-interaction=nonstopmode', 'f.tex'], cwd=d, capture_output=True, text=True, errors='replace')
         if not os.path.exists(f'{d}/f.pdf'):
             sys.stderr.write('ÉCHEC figure :\n' + r.stdout[-1500:] + '\n'); return None
+        if re.search(r'^! ', r.stdout, re.M):   # erreur LaTeX : la figure est produite mais peut être fausse (29 nov.)
+            err = re.search(r'^! .*(?:\n.*){0,3}', r.stdout, re.M).group(0)
+            sys.stderr.write(f'figure {h} : erreur LaTeX : {err}\n')
         subprocess.run(['pdftocairo', '-svg', 'f.pdf', os.path.abspath(cible)], cwd=d, check=True)
     return cible
 
@@ -300,6 +303,9 @@ class Conv:
     def tableau(s, spec, corps):
         spec = re.sub(r'>\{[^}]*\}', '', spec); spec = re.sub(r'[pmb]\{[^}]*\}', 'l', spec)
         spec = spec.replace('Q', 'c').replace('@{}', '')
+        # case colorée qui a un sens (ap-05-11 : inversibles en ocre, diviseurs de zéro en pétrole ; 29 nov.) : encadrée
+        # dans la couleur de base ; les fonds d'en-tête (cfond) et les rangées colorées restent sans couleur
+        corps = re.sub(r'\\cellcolor\{(?!cfond\b)(\w+)(?:![\d.]+)?\}', lambda m: '\\CASETEINTE{%s}' % m.group(1), corps)
         corps = re.sub(r'\\(rowcolor|cellcolor)(\[[^]]*\])?\{[^}]*\}', '', corps)
         corps = re.sub(r'\\(renewcommand|arraystretch)[^\n]*', '', corps)
         corps = re.sub(r'\\cline\{[^}]*\}', '', corps)        # filets partiels : inconnus de KaTeX
@@ -394,6 +400,18 @@ class Conv:
 
     def cellule(s, c):
         c = c.strip().replace('\\hline', '')
+        mt = re.match(r'\\CASETEINTE\{(\w+)\}\s*', c)
+        if mt:
+            r = s.cellule(c[mt.end():])
+            C = {}
+            for m in re.finditer(r'\\definecolor\{(\w+)\}\{(RGB|rgb|HTML)\}\{([^}]*)\}', s.pre):
+                nom, mod, v = m.groups()
+                if mod == 'HTML': C[nom] = '#' + v.strip().lower()
+                else:
+                    x = [float(y) for y in v.split(',')]
+                    if mod == 'rgb': x = [round(255 * y) for y in x]
+                    C[nom] = '#%02x%02x%02x' % tuple(int(y) for y in x)
+            return '\\textcolor{%s}{\\boxed{%s}}' % (C.get(mt.group(1), mt.group(1)), r) if r else r
         # \textcolor{rouge}{$x$} : la couleur passe dans la formule (KaTeX connaît \textcolor en mode math)
         c = re.sub(r'\\textcolor\{(\w+)\}\{\s*\$([^$]*)\$\s*\}', r'$\\textcolor{\1}{\2}$', c)
         c = re.sub(r'\\textcolor\{\w+\}\{([^{}$]*)\}', r'\1', c)
@@ -427,8 +445,10 @@ class Conv:
         def rempl_env(t, nom, f):
             motif = re.compile(r'\\begin\{' + re.escape(nom) + r'\}')
             while True:
-                m = motif.search(t)
-                if not m: return t
+                # environnements imbriqués (tabular dans un tabular, f-p-05) : le plus intérieur d'abord
+                ms = list(motif.finditer(t))
+                if not ms: return t
+                m = ms[-1]
                 fin = t.index('\\end{%s}' % nom, m.end())
                 t = t[:m.start()] + f(t[m.end():fin], t[m.start():fin + len('\\end{%s}' % nom)]) + t[fin + len('\\end{%s}' % nom):]
         t = rempl_env(t, 'lstlisting', lambda c, tout: s.jeton('SORT' if c.startswith('[sortie]') else 'CODE', re.sub(r'^\[[^]]*\]', '', c).strip('\n')))
@@ -436,6 +456,10 @@ class Conv:
         t = re.sub(r'\\includegraphics(\[[^\]]*\])?\{([^}]*)\}', lambda m: s.jeton('IMG', (m.group(2).strip(), m.group(1) or '')), t)
         def tab(c, tout):
             spec, j = arg(c, 0)
+            # tableau de mise en page qui contient d'autres tableaux (titre « Loi 1 » au-dessus de chacun) : ses rangées
+            # deviennent des paragraphes
+            if re.search(r'@@TABH?\d+@@', c[j:]):
+                return '\n\n' + '\n\n'.join(x.replace('\\hline', '').strip() for x in s.couper_lignes(c[j:]) if x.replace('\\hline', '').strip()) + '\n\n'
             if s.tableau_texte(spec, c[j:]): return s.jeton('TABH', s.tableau_html(c[j:]))
             return s.jeton('TAB', s.tableau(spec, c[j:]))
         t = rempl_env(t, 'tabular', tab)
@@ -509,6 +533,13 @@ class Conv:
         return re.sub(r'\s+', ' ', m).strip()
 
     def listes(s, t):
+        def compteur(genre, n):
+            if genre == 'arabic': return str(n)
+            if genre in ('alph', 'Alph'): c = chr(96 + n); return c.upper() if genre == 'Alph' else c
+            r, v = '', n
+            for k, x in ((10, 'x'), (9, 'ix'), (5, 'v'), (4, 'iv'), (1, 'i')):
+                while v >= k: r += x; v -= k
+            return r.upper() if genre == 'Roman' else r
         """Remplace enumerate/itemize par des paragraphes étiquetés."""
         jet = re.compile(r'\\begin\{(enumerate|itemize)\}(\[[^\]]*\])?|\\end\{(enumerate|itemize)\}|\\item(\[[^\]]*\])?')
         pile, out, i, dernier = [], [], 0, {}
@@ -520,6 +551,13 @@ class Conv:
                 style = 'puce'
                 if m.group(1) == 'enumerate':
                     style = 'alpha)' if re.search(r'label\s*=\s*\\alph\*\)', opts) else ('(alpha)' if (niveau >= 2 or re.search(r'\(\\alph', opts)) else 'num')
+                    # étiquette d'origine gardée (29 nov.) : label=(\Alph*), (\roman*), \arabic*), \textbf{\arabic*.}…
+                    ml = re.search(r'label\s*=\s*(\{(?:[^{}]|\{[^{}]*\})*\}|[^,\]]*)', opts)
+                    if ml:
+                        modele = ml.group(1).strip()
+                        if modele.startswith('{') and modele.endswith('}'): modele = modele[1:-1]
+                        modele = re.sub(r'\\(textbf|textit|emph|textup|upshape|bfseries|itshape)\b\s*', '', modele).replace('{', '').replace('}', '').strip()
+                        if re.fullmatch(r'[^\\]*\\(alph|Alph|roman|Roman|arabic)\*[^\\]*', modele): style = ('modele', modele)
                 c = 0
                 ms = re.search(r'start\s*=\s*(\d+)', opts)
                 if ms: c = int(ms.group(1)) - 1
@@ -535,9 +573,12 @@ class Conv:
                 if m.group(4):
                     lab = m.group(4)[1:-1].strip()
                     if 'bullet' in lab: lab = '•'
-                    else: lab = re.sub(r'\\textbf\{([^}]*)\}', r'\1', lab)
+                    else:
+                        for _ in range(3): lab = re.sub(r'\\textbf\{([^{}]*)\}', r'\1', lab)
                     out.append('\n\n' + (lab + ' ' if lab == '•' else f'**{lab}** '))
                 elif p['type'] == 'itemize': out.append('\n\n• ')
+                elif isinstance(p['style'], tuple):
+                    out.append('\n\n**' + re.sub(r'\\(alph|Alph|roman|Roman|arabic)\*', lambda mm: compteur(mm.group(1), p['c']), p['style'][1]) + '** ')
                 elif p['style'] == 'num': out.append(f'\n\n**{p["c"]}.** ')
                 elif p['style'] == 'alpha)': out.append(f'\n\n**{chr(96 + p["c"])})** ')
                 else: out.append(f'\n\n**({chr(96 + p["c"])})** ')
@@ -548,6 +589,25 @@ class Conv:
         return r
 
     def texte(s, t):
+        # \fbox{…} (cartes de ma-01-02) : boîte KaTeX ; les étais \rule et les espaces de réglage sont retirés
+        while True:
+            mm = re.search(r'\\fbox\s*\{', t)
+            if not mm: break
+            f = accolade(t, mm.end() - 1)
+            c = re.sub(r'\\rule(\[[^\]]*\])?\{[^{}]*\}\{[^{}]*\}', '', t[mm.end():f - 1])
+            c = re.sub(r'\\text(sf|rm|bf|tt)\{([^{}]*)\}', r'\2', c)
+            c = re.sub(r'\\[ ,;]|~', ' ', c).strip()
+            if re.search(r'\\begin\{|\\item\b|\n\s*\n', c):   # boîte autour d'un bloc (liste, minipage) : le bloc seul
+                t = t[:mm.start()] + t[mm.end():f - 1] + t[f:]
+            elif '@@' in c:   # boîte qui contient une formule : \boxed (formule et texte), comme le PDF l'encadre
+                parts = re.split(r'(@@MI\d+@@)', c)
+                if all(re.fullmatch(r'@@MI\d+@@', x) or '@@' not in x for x in parts):
+                    m_ = ''.join(s.ph[x][1] if re.fullmatch(r'@@MI\d+@@', x) else ('\\text{%s}' % x if x.strip() else x) for x in parts)
+                    # longue, la boîte ne se coupe pas : formule centrée, ponctuation finale comprise (règle des \boxed)
+                    longue = len(re.sub(r'\\[A-Za-z]+|[{}\s]', '', m_)) > 24
+                    t = t[:mm.start()] + s.jeton('MD' if longue else 'MI', '\\boxed{%s}' % m_.strip()) + t[f:]
+                else: t = t[:mm.start()] + c + t[f:]
+            else: t = t[:mm.start()] + s.jeton('MI', '\\fbox{%s}' % c) + t[f:]
         # Raisonnement d'élève à analyser (environnement redaction des feuilles MPSI) : paragraphe cité « > … »
         t = re.sub(r'\\begin\{redaction\}(.*?)\\end\{redaction\}', lambda m: '\n\n> ' + re.sub(r'\s*\n\s*', ' ', m.group(1)).strip() + '\n\n', t, flags=re.S)
         t = s.listes(t)
@@ -558,8 +618,8 @@ class Conv:
                (r'\\textsuperscript\{(e|ème|eme)\}', 'ᵉ'), (r'\\textsuperscript\{(ère|re)\}', 'ʳᵉ'),
                (r'\\textsuperscript\{([^}]*)\}', r'\1'), (r'\\underline\{([^{}]*)\}', r'\1'),
                (r'\\textcolor\{[^}]*\}\{([^{}]*)\}', r'\1'), (r'\\texttt\{([^{}]*)\}', r'`\1`'),
-               (r'\\textbf\{([^{}]*)\}', r'**\1**'), (r'\\(emph|textit)\{([^{}]*)\}', r'*\2*'),
-               (r'\\(phantom|hspace|vspace|needspace)\{[^{}]*\}', ''), (r'\\renewcommand\{\\arraystretch\}\{[^}]*\}', ''),
+               (r'\\textbf\{([^{}]*)\}', lambda m: '**' + re.sub(r'\*\*([^*]*)\*\*', r'\1', m.group(1)) + '**'), (r'\\(emph|textit)\{([^{}]*)\}', r'*\2*'),
+               (r'\\(phantom|hspace|vspace|needspace|Needspace)\*?\{[^{}]*\}', ''), (r'\\[A-Za-z]+\s*=\s*-?[\d.]+\s*(em|pt|ex|cm|mm|in|bp)?', ''), (r'\\(setlength|addtolength)\s*\{?\\[A-Za-z]+\}?\s*\{[^{}]*\}', ''), (r'\\renewcommand\{\\arraystretch\}\{[^}]*\}', ''),
                (r'\\(medskip|smallskip|bigskip|medbreak|noindent|newpage|centering|hfill|par|raggedright|Large|large|small)\b', ' '),
                (r'\\begin\{minipage\}(\[[^\]]*\])?\{[^{}]*\}', '\n\n'), (r'\\end\{minipage\}', '\n\n'),
                (r'\\begin\{(center|quote|multicols|flushleft|flushright|tcolorbox)\}(\{\d+\})?(\[[^\]]*\])?', '\n\n'), (r'\\end\{(center|quote|multicols|flushleft|flushright|tcolorbox)\}', '\n\n'),
@@ -575,7 +635,9 @@ class Conv:
             try: f = accolade(t, mm.end() - 1)
             except ValueError: t = t[:mm.start()] + t[mm.end():]; continue
             marque = '**' if mm.group(1) == 'textbf' else '*'
-            t = t[:mm.start()] + marque + t[mm.end():f - 1].strip() + marque + t[f:]
+            dedans = t[mm.end():f - 1].strip()
+            if marque == '**': dedans = re.sub(r'\*\*([^*]*)\*\*', r'\1', dedans)   # gras déjà converti à l'intérieur
+            t = t[:mm.start()] + marque + dedans + marque + t[f:]
         t = re.sub(r'\\[A-Za-z]+(?=\{)', '', t)          # commande inconnue suivie d'un groupe : on garde le contenu
         t = re.sub(r'(?<!\\)[{}]', '', t)
         t = re.sub(r'\\[A-Za-z]+\*?', '', t)               # commandes résiduelles (mise en page)
@@ -603,6 +665,8 @@ class Conv:
             p = re.sub(r'@@IMG\d+@@', img, p)
             p = re.sub(r'\n{3,}', '\n\n', p).strip()
             p = re.sub(r'^\s*\n', '', p)
+            # formule centrée suivie d'un numéro de question : la question ouvre un paragraphe (29 nov.)
+            p = re.sub(r'\$\$\n[ \t]*(?=\*\*\(?[0-9A-Za-z]{1,4}[.)]\)?\*\*)', '$$\n\n', p)
             out.append(p)
         return '\n\n'.join(x for x in out if x.strip())
 
@@ -622,6 +686,9 @@ def typographie(t):
         x = re.sub(r'(?<=\S)[ \t\u00a0\u202f]+([;?!])', '\u202f\\1', x)
         x = re.sub(r'«[ \t\u00a0]+(?=\S)', '«\u202f', x)
         x = re.sub(r'(?<=\S)[ \t\u00a0]+»', '\u202f»', x)
+        # tirets de LaTeX hors formules et hors code (29 nov.) : « --- » cadratin, « -- » demi-cadratin
+        x = re.sub(r'(?<![-!<])---(?![->])', '—', x)
+        x = re.sub(r'(?<![-!<])--(?![->])', '–', x)
         return x
     # les parties protégées sont remplacées par un jeton (sans espace) le temps de la retouche : une formule
     # suivie de « : » compte comme un mot, et les jetons gardent les sauts de ligne de ce qu'ils cachent
@@ -715,7 +782,7 @@ def sources(t_brut):
     # pour les autres listes de la feuille
     m = re.search(r'%\s*(?:Sources?|Inspiré de)\s*:.*?\b(?:liste|feuille) \d+ \(([^()]*\d{4})\)', t_brut)
     if m: attrib['__liste__'] = m.group(1).strip()
-    tete = r'(?:(?:\\par\s*)?\\needspace\{[^}]*\}\s*)?(?:\\exo(?:orig)?\{|\\noindent\s*\\textbf\{\s*\\underline\{\s*Exercice\s+)(\d+)'
+    tete = r'(?:(?:\\par\s*)?\\[Nn]eedspace\*?\{[^}]*\}\s*)?(?:\\exo(?:orig)?\{|\\noindent\s*\\textbf\{\s*\\underline\{\s*Exercice\s+)(\d+)'
     for m in re.finditer(r'%\s*(Sources?|Inspiré de)\s*:\s*(.*)\n(?:%[^\n]*\n|\s*\n|\\newpage\s*\n)*' + tete, t_brut):
         texte = m.group(2).strip()
         # Source écrite sur plusieurs lignes de commentaire (feuilles de Structures algébriques, nov. 2026) : une ligne
@@ -844,6 +911,14 @@ def feuille(tex):
     for m in list(re.finditer(r'\\(?:re)?newcommand\*?\s*\{?\\(?!arraystretch)[A-Za-z]+\}?\s*(?:\[\d\])?\s*\{', corps_sc))[::-1]:
         f = accolade(corps_sc, m.end() - 1)
         defs.insert(0, corps_sc[m.start():f]); corps_sc = corps_sc[:m.start()] + corps_sc[f:]
+    # \tikzset{…}, \tikzstyle et \colorlet placés après \begin{document} (styles des graphes de f-me-09, 29 nov.) :
+    # sans eux, les figures compilées à part perdaient leurs flèches et leurs styles de nœuds
+    for m in list(re.finditer(r'\\tikzset\s*\{|\\colorlet\s*\{[^{}]*\}\s*\{', corps_sc))[::-1]:
+        f = accolade(corps_sc, m.end() - 1)
+        defs.insert(0, corps_sc[m.start():f]); corps_sc = corps_sc[:m.start()] + corps_sc[f:]
+    for m in list(re.finditer(r'\\tikzstyle\s*\{[^{}]*\}\s*=\s*\[', corps_sc))[::-1]:
+        f = corps_sc.index(']', m.end()) + 1
+        defs.insert(0, corps_sc[m.start():f]); corps_sc = corps_sc[:m.start()] + corps_sc[f:]
     if defs: pre = pre + '\n' + '\n'.join(defs) + '\n'
     M = lire_macros(sans_commentaires(pre))
     corps_sc = re.sub(r'\\(?:euro|texteuro)(?:\{\})?', '€', corps_sc)
@@ -866,6 +941,16 @@ def feuille(tex):
         return '\\begin{lstlisting}' + opt + c + '\\end{lstlisting}'
     corps = re.sub(r'@@BLOCCODE(\d+)@@', remettre, corps)
     return pre, corps, sources(brut)
+
+# Exercices sans étoile dans les .tex (Vrai ou faux et QCM de fin de feuille) : difficulté donnée sur le site
+# (décision de l'auteur, 29 nov. 2026) : 1 pour une application directe du cours, 2 pour un Vrai ou faux de synthèse
+# qui demande des contre-exemples (comme ma-01-42). Ne vaut que si le .tex ne porte pas d'étoiles.
+ETOILES_SITE = {**{f'ap-0{k}-{n}': 2 for k, n in ((1, 29), (2, 23), (3, 20), (4, 18), (5, 20), (6, 19), (7, 20), (8, 19), (9, 23))},
+                'p-01-26': 1, 'p-01-27': 1, 's-11-31': 1, 's-11-32': 1, 't-10-31': 1, 't-10-32': 1}
+
+# Phrase de tête de feuille reprise sur le site (les paragraphes de notations ne le sont pas, décision de l'auteur du
+# 28 nov.) : placée en tête du premier exercice, faute de champ de description pour les feuilles.
+TETE_FEUILLE = {'f-l3-in-06': '*Les exercices de cette feuille utilisent librement le théorème de Fubini-Tonelli (chapitre 7, théorèmes 2 et 3).*'}
 
 def main():
     en_tex, co_tex, en_pdf, co_pdf, fid, pref = sys.argv[1:7]
@@ -894,7 +979,7 @@ def main():
         corrige = Conv(pre_c).convertir(c['corps']) if c else ''
         e = {'id': f"{pref}-{x['numero']:02d}", 'feuille': fid, 'numero': x['numero']}
         if x['titre']: e['titre'] = x['titre']
-        e.update({'partie': x['partie'], 'etoiles': x['etoiles']})
+        e.update({'partie': x['partie'], 'etoiles': x['etoiles'] or ETOILES_SITE.get(f"{pref}-{x['numero']:02d}", 0)})
         if meta: e.update(meta.meta(x['numero'], x['titre'], enonce, corrige, x['etoiles']))
         if meta:   # affinage d'après l'édifice actuel (outils/etiquetage.py), comme outils/reetiqueter.py
             t = {'id': e['id'], 'enonce': enonce, 'corrige': corrige, 'noeuds': e.get('noeuds', []), 'notions': e.get('notions', [])}
@@ -902,6 +987,7 @@ def main():
             etiquetage.completer(t, [])
             e['noeuds'], e['notions'] = t['noeuds'], t['notions']
         if x['numero'] in src: e['source'] = src[x['numero']]
+        if not sortie and fid in TETE_FEUILLE: enonce = TETE_FEUILLE[fid] + '\n\n' + enonce
         e.update({'page_enonce': pe.get(x['numero']), 'page_corrige': pc.get(x['numero']), 'enonce': enonce, 'corrige': corrige})
         sortie.append(e)
     print(vers_yaml(sortie))

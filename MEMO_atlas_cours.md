@@ -1553,3 +1553,57 @@ gris neutre ; barres du lecteur vidéo immersif `rgba(24, 20, 17, .93)` au lieu 
 (chapitre sans PDF) en teintes chaudes (`#e8dfcc`, `#6f5b45`, encre `#231911`, sur fond blanc) ; repli de `.puce-cours` en
 `var(--c-ana)`. Gardés volontairement : pages PDF, figures et graphiques sur fond blanc, boutons « ▶ Essayer » bleus posés
 sur le PDF, surlignage jaune et orange de la recherche dans le PDF, impression en noir sur blanc.
+
+### 90. Feuilles corrigées après l'audit des exercices ; tex2exos et rendu sur téléphone (29 nov. 2026)
+
+Archive `Exercices_corriges_28_novembre_2026.zip` (142 feuilles, .tex et PDF, 55 lots de l'annexe de l'audit traités par
+la conversation des .tex) et prompt de l'audit (§1 à §5). Décisions de l'auteur (29 nov.) : **style affiché gardé**
+(`\mathop{\displaystyle …}` en ligne, §74 : l'audit proposait l'inverse) ; étoiles des exercices à 0 notées 1 ou 2 ;
+seule l'ombre au bord droit des formules qui défilent est ajoutée (pas de réduction des marges ni des formules) ; les
+parties suivent les .tex (le rangement proposé par l'audit n'est pas appliqué à la main).
+
+**tex2exos (avant toute reconversion).**
+- `\tikzset{…}`, `\tikzstyle` et `\colorlet` placés après `\begin{document}` passent au préambule de compilation des
+  figures : sans eux, les graphes de f-me-09 perdaient flèches et styles de nœuds. Une figure compilée avec une erreur
+  LaTeX est signalée (« figure … : erreur LaTeX »). Le paquet `texlive-lang-french` (babel français) manquait dans
+  l'environnement : l'installer avant de compiler (`apt-get update && apt-get install texlive-lang-french`).
+- Retirés du texte : `\vspace*{…}`, `\Needspace{…}` (aussi devant `\exo` pour les sources), `\setlength{…}{…}`,
+  affectations `\emergencystretch=1.5em` (les « 1.5em » des feuilles de Licence).
+- `\fbox{…}` : boîte KaTeX (`$\fbox{A}$`, cartes de ma-01-02, étais `\rule` ôtés) ; avec une formule, `\boxed{…}`, centré
+  au-delà de 24 caractères ; autour d'un bloc (liste, minipage), la boîte est retirée.
+- Étiquettes de liste d'après `label=` : (A), (i), a)… (ma-01-24, ma-12, mp-08-48) ; gras dans du gras fondu (verdicts
+  « **1. Fausse.** » de ma-12-52) ; `--` et `---` en tirets hors formules et code ; ligne vide entre une formule centrée et
+  le numéro de question qui la suit ; tableaux imbriqués (le plus intérieur d'abord ; un tableau de mise en page qui en
+  contient d'autres devient des paragraphes, f-p-05) ; case colorée qui a un sens (`\cellcolor` autre que `cfond`,
+  ap-05-11) encadrée dans la couleur de base (`\textcolor{#…}{\boxed{…}}`).
+- Non fait, volontairement : protéger la virgule entre deux chiffres (`0{,}5`) ; les 110 cas restants sont des couples
+  (`(1,2)`), et l'auteur a corrigé les vrais décimaux dans les .tex.
+- `ETOILES_SITE` (1 pour p-01-26/27, s-11-31/32, t-10-31/32 ; 2 pour les Vrai ou faux de ap-01 à ap-09) et `TETE_FEUILLE`
+  (phrase sur Fubini-Tonelli en tête de l3-in-06-01) : tables de tex2exos, appliquées à chaque conversion.
+
+**Reconversion.** Les 142 feuilles, avec la même numérotation que celles en ligne. `outils/fusion_reconversion.py
+NOUVELLE.yaml > rubriques/exercices/f-….yaml` (nouveau, à employer pour toute reconversion) prend dans la conversion le
+texte, les pages, la partie, les étoiles et le titre, et garde de la feuille en ligne les types, mots-clés, nœuds, notions
+et sources (retouches de l'étiquetage, sources lisibles…) ; il refuse une feuille dont la numérotation a changé. Bilan :
+5 931 champs de texte identiques sur 9 816 ; parties nouvelles pour me-07-09 à 11 (Bézout) et py-01 (chapitres 4 et 5 à 8,
+comme le cours) ; titre nouveau pour me-04-36 ; les titres de t-01-10, 11, 31 gardés. 284 PDF remplacés (84 changent de
+nombre de pages ; 144 `page_enonce` et 1 830 `page_corrige` mis à jour), 293 figures nouvelles, 286 orphelines retirées.
+Contrôle des mots dans les deux sens : seules des coupures de mots, en-têtes, pieds de page et paragraphes de notations.
+`exercices_cours.py` relancé (4 905 exercices sur 4 908 reliés).
+**Métadonnées corrigées** : sources de me-04-32, me-09-21, me-01-29, mp-02-15, l3-in-06-05, l3-in-07-13, ma-07-34, ma-09-39,
+mp-13-24, mp-11-33 (notes de travail retirées), mp-02-01 (sans source) ; mots-clés et nœuds de ma-20-58, ma-20-44,
+ma-20-63. Les mentions « question N ajoutée pour la feuille » des sources MPSI restent (informations sur l'adaptation).
+
+**Gabarit (validé par l'auteur).** Sur téléphone : arrivé sur une feuille ou un exercice précis, le panneau des filtres est
+replié derrière une barre « Rechercher et filtrer » (`.filtres.replie`, `etatExo.filtresOuverts`, bouton
+`data-filtres-bascule`) ; le bouton flottant « Rechercher et filtrer ↑ » est masqué quand le panneau est à l'écran ;
+« Partager » réduit à son icône. Boutons de difficulté plus contrastés en sombre. `ExoFormulesDefilantes` marque les
+formules centrées qui défilent (`.defile`, ombre intérieure au bord droit, retirée en fin de défilement : `.fin`) et
+les formules en ligne insécables plus larges que la carte (`.katex-large`, qui défilent dans leur ligne) ;
+`.exo .kx` (formule pas encore composée) ne déborde plus. Le `box-sizing` des figures avait déjà été corrigé (§97 du mémo
+À propos).
+
+**Contrôle de rendu à 390 px** (Playwright, chaque exercice ouvert, corrigé déroulé en entier, scratchpad
+`rendu390.js`) : 4 908 exercices, aucune erreur KaTeX ni de console, aucune étape de corrigé cachée, aucun corrigé vide ;
+27 pages débordaient avant les deux dernières retouches (formules en ligne insécables et formules pas encore composées),
+aucune après. 14 155 des 21 083 formules centrées défilent (elles portent désormais l'ombre).
