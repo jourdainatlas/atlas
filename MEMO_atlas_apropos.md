@@ -1208,3 +1208,7 @@ Demande de l'auteur, dans la suite du §95 : donner aux bulles de l'édifice la 
 - **Miniature de l'accueil** : les bulles sont des `path.bu` tracés par `feuilleD(x, y, w, h, R, r)` (R = 20, r = 3 ; à la place des `rect rx="16"`), ainsi que la lueur de la bulle d'arrivée du fil (§82). Les règles `.acc-mini … rect` visent désormais `.bu`.
 - **Roue de l'accueil** (§69) : chaque symbole `.ro-sym` est dans une feuille (`12px 2px 12px 2px`, 10 px sur téléphone) et non plus dans un rond ; le halo du symbole courant suit. Le cadran et son tour restent ronds.
 Vérifié : édifice, un chapitre, les axiomes de ZF, miniature et roue, en clair et en sombre, ordinateur et téléphone.
+
+## 101. Parcours du jour : pastille verte une fois terminé (29 nov. 2026)
+
+Demande de l'auteur. Quand les six étapes du jour sont faites, la pastille de la barre du haut (§78) passe du rouge au vert de « Fait » (`--corrige-filet`, le même que dans les exercices et sur la page du parcours) : règle `.tete-parcours.fini { --o: var(--corrige-filet); }`, la classe `fini` étant déjà posée par `majParcours`. Anneau, coche, fond de la feuille et « terminé » (en gras) suivent ; sur téléphone, l'anneau seul. Dans le bloc des feuilles (§95), le fond de la pastille se calcule désormais sur `--o` et non plus sur `--rouge`. En cours de parcours, rien ne change ; le lendemain, la pastille redevient rouge.
