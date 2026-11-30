@@ -520,3 +520,10 @@ champ `#ann-q` à l'encre du site au lieu du bleu du navigateur.
 coupées à l'indice où le cumul des points est le plus proche de la moitié ; largeurs proportionnelles dans chaque
 ligne, cases d'au moins 26 px. Concerne MPSI, MP, PCSI, CAPES, CAPES bac+3, agrégations ; PC, PSI et le lycée
 gardent une ligne. Ordinateur inchangé.
+
+**Pastilles de la vue Programme (30 nov. 2026, signalé par l'auteur).** Les pastilles d'exercices se coupaient
+(« 20. / 1 ★ », « Géométri / e 2.1 ») : effet de `overflow-wrap: anywhere` et de `min-width: 0` posés sur `.pg-l`
+pour le téléphone. Désormais `.pg-liens .pg-ex` ne se coupe jamais (`nowrap`, `flex-shrink: 0`) ; sur téléphone,
+`.pg-cours` passe en `inline-block` (le titre de section suit le nom du chapitre au lieu d'une colonne coupée au
+milieu des mots). Abréviation de l'UE Géométrie et topologie ajoutée (`'l3-s6-gt': 'Géom. top.'`) : **à chaque UE
+nouvelle, compléter `UE_COURT_PG` et `UE_MOYEN_PG`**, sinon le premier mot du titre s'affiche.
