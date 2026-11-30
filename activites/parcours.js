@@ -18,7 +18,11 @@ export const css = cssCommun + cssFigures + cssJeux + `
 .activites-act .pc-etapes .titre { font: 600 16.5px/1.35 var(--f-ui); display: block; }
 .activites-act .pc-etapes .quoi { font: 14.5px/1.45 var(--f-ui); color: var(--encre-2); display: block; }
 .activites-act .pc-etapes .etat { font: 600 13px var(--f-ui); color: var(--encre-3); white-space: nowrap; }
-.activites-act .pc-etapes li.fait a { border-color: var(--tan); border-left-color: var(--tan); } .activites-act .pc-etapes li.fait .etat { color: var(--tan); }
+/* Étape faite (demande de l'auteur, 30 nov. 2026) : carte entièrement teintée de vert, pastille verte pleine ; le liseré de gauche garde la couleur de l'activité. */
+.activites-act .pc-etapes li.fait a { border-color: var(--tan); border-left-color: var(--t, var(--tan)); background: color-mix(in srgb, var(--tan) 17%, var(--surface)); }
+.activites-act .pc-etapes li.fait a:hover { background: color-mix(in srgb, var(--tan) 24%, var(--surface)); }
+.activites-act .pc-etapes li.fait a::before { color: var(--tan); }
+.activites-act .pc-etapes li.fait .etat { justify-self: start; padding: 4px 13px; border-radius: 999px; background: var(--tan); color: var(--surface); font-weight: 700; }
 .activites-act .pc-etapes .calcul { --t: var(--activites-calcul); } .activites-act .pc-etapes .raison { --t: var(--activites-raison); }
 @media (max-width: 520px) { .activites-act .pc-etapes a { grid-template-columns: auto minmax(0, 1fr); } .activites-act .pc-etapes .etat { grid-column: 2; } }
 `;

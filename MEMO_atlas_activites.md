@@ -1685,3 +1685,5 @@ RÈGLE : toute teinte employée pour du texte dans une activité se contrôle su
 **Leçon de méthode.** Dans un remplacement fait par script, ne jamais ajouter un commentaire `//` au milieu d'une ligne qui porte plusieurs instructions : il avale la suite (arrivé dans `jour.js`, vu par `node --check`). Employer `/* … */`.
 
 **Retouche du même jour (demande de l'auteur).** L'encadré « À retenir » (et le détail des deux sens dans « Nécessaire ou suffisant ? ») n'a plus de marge blanche ni de filet à gauche : il occupe toute la largeur du cadre, sous le bandeau du message, séparé de lui par un filet fin (`cssRaison`).
+
+**Parcours du jour, étape faite (demande de l'auteur, 30 nov. 2026).** La carte d'une étape faite est entièrement teintée de vert (17 % de `--tan` sur la surface), bordée de vert, avec une pastille verte pleine « ✓ fait » et un numéro vert ; le liseré de gauche garde la couleur de l'activité (indigo du calcul, or de Raisonner). Styles dans `parcours.js`.
