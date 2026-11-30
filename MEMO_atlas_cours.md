@@ -1617,3 +1617,11 @@ les formules en ligne insécables plus larges que la carte (`.katex-large`, qui 
 aucune après. 14 155 des 21 083 formules centrées défilent (elles portent désormais l'ombre).
 Après publication : `texSimple` (`lecture-cours.mjs`) traite aussi `\fbox`, `\mathop` et `\lVert`, `\rVert`, `\Vert`, `\lvert`,
 `\rvert` (‖, |) ; les descriptions des pages de lecture affichaient « fbox A », « lVert · rVert ».
+
+### 91. Feuille f-t-04 révisée (30 nov. 2026)
+
+Énoncé et corrigé de « Géométrie dans l'espace » renvoyés par l'auteur. Reconvertie par `tex2exos.py` puis
+`fusion_reconversion.py` (procédure du §90) : même numérotation, métadonnées et sources gardées ; corrigés de t-04-10 et
+11, énoncés de t-04-37 et 38 retouchés (le « 3 » parasite après le titre de t-04-38 a disparu) ; le corrigé passe de 34 à
+33 pages (`page_corrige` de t-04-12 à 38 décalés d'une page). Aucune figure nouvelle ni orpheline. Rendu des 38 exercices
+à 390 px et des 76 vues de la feuille : sans débordement ni erreur.
