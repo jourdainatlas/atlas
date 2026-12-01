@@ -4404,7 +4404,7 @@ function majParcours() {
   const [y, mo, d] = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-').map(Number), jour = Math.round((Date.UTC(y, mo - 1, d) - Date.UTC(2026, 0, 1)) / 864e5);
   const lire = c => { try { return JSON.parse(localStorage.getItem(c) || 'null') || {}; } catch (e) { return {}; } };
   const m = lire('atlas-parcours'), cb = lire('atlas-compte-est-bon'), niveau = m.niveau in NIV_COMPTE ? m.niveau : '';
-  const faits = ETAPES.map(id => !!niveau && (id === 'compte-est-bon' ? cb.jour === jour && !!cb.faits && (NIV_COMPTE[niveau] in cb.faits) : m.jour === jour && !!(m.faits || {})[id]));
+  const faits = ETAPES.map(id => !!niveau && m.jour === jour && !!(m.faits || {})[id]); /* Activités §171 : le compte est noté dans atlas-parcours comme les autres étapes, par classe */
   a.classList.toggle('ici', /^#activites\/parcours\b/.test(location.hash));
   const signe = d + ':' + faits.map(Number).join(''); if (a.dataset.signe === signe) return; a.dataset.signe = signe;
   const nb = faits.filter(Boolean).length, fini = nb === ETAPES.length;

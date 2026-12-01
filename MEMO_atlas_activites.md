@@ -1687,3 +1687,15 @@ RÈGLE : toute teinte employée pour du texte dans une activité se contrôle su
 **Retouche du même jour (demande de l'auteur).** L'encadré « À retenir » (et le détail des deux sens dans « Nécessaire ou suffisant ? ») n'a plus de marge blanche ni de filet à gauche : il occupe toute la largeur du cadre, sous le bandeau du message, séparé de lui par un filet fin (`cssRaison`).
 
 **Parcours du jour, étape faite (demande de l'auteur, 30 nov. 2026).** La carte d'une étape faite est entièrement teintée de vert (17 % de `--tan` sur la surface), bordée de vert, avec une pastille verte pleine « ✓ fait » et un numéro vert ; le liseré de gauche garde la couleur de l'activité (indigo du calcul, or de Raisonner). Styles dans `parcours.js`.
+
+### 171. Parcours du jour : les étapes faites sont propres à chaque classe (1er déc. 2026)
+
+Demande de l'auteur. Jusque-là, changer de classe effaçait les étapes faites, et « Le compte est bon » restait marqué « fait » d'une classe à l'autre quand le niveau du compte était le même (Terminale, Terminale + Maths expertes et Maths Sup ont le même nombre du jour, au niveau 2). Désormais chaque classe a ses marques, gardées pour la journée : en quittant une classe on les range, en y revenant on les retrouve.
+
+**Mémoire `atlas-parcours`** : `{ niveau, jour, faits, parNiveau }`. `faits` reste l'état de la classe choisie (c'est ce champ que relit la pastille de la barre du haut) ; `parNiveau` (`{ classe: faits }`) garde celui des autres classes ; tout repart de zéro le lendemain. `changerNiveau(n)` de `jour.js` fait l'échange ; `parcours.js` l'appelle.
+
+**« Le compte est bon »** est maintenant noté dans `faits['compte-est-bon']`, comme les autres étapes : `validerCompte(niv)`, appelée par l'activité quand le nombre du jour est trouvé sans avoir affiché la solution, marque l'étape si `niv` est le niveau du compte de la classe choisie (que l'activité ait été ouverte depuis le parcours ou non, comme avant). La mémoire propre du compte (`atlas-compte-est-bon`) ne sert plus au parcours, sauf une fois : une mémoire d'avant ce changement (sans `parNiveau`) reprend le compte du jour pour la classe choisie. Conséquence assumée : un élève qui passe de Maths Sup à Terminale doit refaire le même nombre pour le marquer en Terminale ; l'activité lui dit qu'il a déjà été trouvé et le laisse le refaire.
+
+**Gabarit, domaine À propos** : dans `majParcours` (pastille de la barre du haut), une modification locale d'une ligne, à signaler à ce domaine : le compte se lit dans `m.faits` comme les cinq autres étapes, et non plus dans `atlas-compte-est-bon`. Les variables `cb` et `NIV_COMPTE` y restent déclarées.
+
+Contrôle : `outils/activites_controles/parcours_classes.js` (mémoire ancienne reprise, changement de classe aller et retour, rechargement, lendemain, mémoire abîmée ; la pastille suit) ; `parcours_regles.js` repassé.

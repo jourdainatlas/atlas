@@ -2,7 +2,7 @@
 import { css as cssCommun } from './commun.js';
 import { cssFigures, suite } from './figures.js';
 import { cssJeux, ecrire } from './jeux.js';
-import { NIVEAUX_PARCOURS, aujourdhui, lireParcours, ecrireParcours, demander } from './jour.js';
+import { NIVEAUX_PARCOURS, aujourdhui, lireParcours, changerNiveau, demander } from './jour.js';
 
 export const css = cssCommun + cssFigures + cssJeux + `
 .activites-act .jeu { --activites-jeu: var(--rouge); }
@@ -44,7 +44,7 @@ export const html = `
 <section>
   <div class="col">
     <h4><span class="n">1</span>Comment cela marche</h4>
-    <p>Choisissez votre classe une fois : votre navigateur s'en souvient. Chaque étape ouvre l'activité correspondante, déjà réglée sur votre classe et sur la pièce du jour ; quand l'étape est réussie, elle est marquée « fait », et un bouton « Étape suivante » ouvre directement la prochaine étape qui reste à faire ; un lien permet aussi de revenir ici. Deux étapes ont une condition : les dix calculs ne comptent qu'à partir de 7 réponses justes sur 10, pour une série « Mélange » lancée d'ici, et la démonstration doit être remise en ordre avec au moins un intrus. À minuit, heure de Paris, le parcours change et les marques repartent de zéro.</p>
+    <p>Choisissez votre classe une fois : votre navigateur s'en souvient. Chaque étape ouvre l'activité correspondante, déjà réglée sur votre classe et sur la pièce du jour ; quand l'étape est réussie, elle est marquée « fait », et un bouton « Étape suivante » ouvre directement la prochaine étape qui reste à faire ; un lien permet aussi de revenir ici. Deux étapes ont une condition : les dix calculs ne comptent qu'à partir de 7 réponses justes sur 10, pour une série « Mélange » lancée d'ici, et la démonstration doit être remise en ordre avec au moins un intrus. À minuit, heure de Paris, le parcours change et les marques repartent de zéro. Les marques sont propres à chaque classe : si vous changez de classe, vous trouvez le parcours de cette classe tel que vous l'y avez laissé aujourd'hui, et vos marques vous attendent quand vous revenez à la vôtre.</p>
     <p>Les étapes sont indépendantes : on peut les faire dans l'ordre que l'on veut, et s'arrêter en route. La difficulté suit la classe choisie. « Le compte est bon » est au niveau 1 en Seconde et en Première, et au niveau 2 à partir de la Terminale, Maths Sup comprise (le niveau 3, plus long, reste offert aux volontaires dans l'activité elle-même) ; les dix calculs portent sur le programme de la classe ; les quatre pièces de raisonnement sont tirées parmi celles de la classe. Deux classes sont proposées en Terminale : « Terminale », qui s'en tient à l'enseignement de spécialité, et « Terminale + Maths expertes », qui y ajoute l'arithmétique, les nombres complexes, les matrices et les graphes de l'option.</p>
   </div>
 </section>
@@ -72,16 +72,14 @@ const ETAPES = [
 ];
 export function monter(racine) {
   const q = s => racine.querySelector(s); let vivant = true;
-  // « Le compte est bon » tient sa propre mémoire du jour : { jour, faits: { niveau: opérations } }.
-  function compteFait(n) { try { const m = JSON.parse(localStorage.getItem('atlas-compte-est-bon') || 'null'); return !!(m && m.jour === aujourdhui().n && m.faits && (NIV_COMPTE[n] in m.faits)); } catch (_) { return false; } }
   function rendre() { if (!vivant) return; const M = lireParcours(), J = aujourdhui();
     ecrire(q('#pc-niveaux'), '<span class="nom">Votre classe</span>' + NIVEAUX_PARCOURS.map(([id, nom]) => `<button type="button" class="chip" data-n="${id}" aria-pressed="${id === M.niveau}">${nom}</button>`).join(''), true);
     ecrire(q('#pc-date'), `Parcours du <b>${J.texte}</b>`, true); const m = q('#pc-message');
     if (!M.niveau) { ecrire(q('#pc-etapes'), '', true); m.className = 'jeu-message'; ecrire(m, 'Choisissez votre classe pour voir le parcours du jour.', true); return; }
-    const faits = ETAPES.map(([id]) => id === 'compte-est-bon' ? compteFait(M.niveau) : !!M.faits[id]), nb = faits.filter(Boolean).length;
+    const faits = ETAPES.map(([id]) => !!M.faits[id]), nb = faits.filter(Boolean).length;
     ecrire(q('#pc-etapes'), ETAPES.map(([id, teinte, titre, quoi], k) => `<li class="${teinte}${faits[k] ? ' fait' : ''}"><a href="#activites/${id}" data-etape="${id}"><span><span class="titre">${titre}</span><span class="quoi">${quoi(M.niveau)}</span></span><span class="etat">${faits[k] ? '✓ fait' : 'à faire'}</span></a></li>`).join(''), true);
     m.className = 'jeu-message' + (nb === ETAPES.length ? ' gagne' : ''); ecrire(m, nb === ETAPES.length ? '<b>Parcours du jour terminé.</b> Un nouveau parcours vous attend demain.' : nb ? `${nb} étape${nb > 1 ? 's' : ''} sur ${ETAPES.length} : il en reste ${ETAPES.length - nb}.` : 'Six étapes vous attendent. Commencez par celle que vous voulez.', true); }
-  q('#pc-niveaux').addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (!b) return; const M = lireParcours(); if (M.niveau !== b.dataset.n) { M.niveau = b.dataset.n; M.faits = {}; ecrireParcours(M); } rendre(); });
+  q('#pc-niveaux').addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (!b) return; changerNiveau(b.dataset.n); /* les étapes faites sont propres à chaque classe, et retrouvées si l'on y revient (§171) */ rendre(); });
   // Avant d'ouvrir une activité, on lui laisse la demande : classe et pièce du jour.
   q('#pc-etapes').addEventListener('click', e => { const a = e.target.closest('a[data-etape]'); if (a) demander(a.dataset.etape, lireParcours().niveau); });
   rendre(); return () => { vivant = false; };

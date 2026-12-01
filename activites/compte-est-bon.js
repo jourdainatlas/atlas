@@ -2,7 +2,7 @@
 // La banque de tirages (BANQUE) est fabriquée par outils/activites_compte.mjs.
 import { css as cssCommun, bac } from './commun.js';
 import { cssFigures, suite } from './figures.js';
-import { demande, suiteParcours } from './jour.js';
+import { demande, suiteParcours, validerCompte } from './jour.js';
 import { cssJeux, ecrire } from './jeux.js';
 
 export const css = cssCommun + cssFigures + cssJeux + `
@@ -136,7 +136,7 @@ export function monter(racine) {
     else { if (a % b === 0) r = a / b; else pourquoi = `${a} ÷ ${b} ne tombe pas juste.`; }
     if (r === null) { items[cur.b].pris = false; cur.b = -1; msg = pourquoi + ' Choisissez un autre nombre ou une autre opération.'; cl = ' bloque'; return; }
     items.push({ v: r, pris: false, plaque: false }); lignes.push({ a: cur.a, op: cur.op, b: cur.b, r: items.length - 1 }); cur = { a: -1, op: '', b: -1 }; msg = ''; cl = '';
-    if (r === pb.cible) { gagne = true; if (duJour && !vu) noterFait(lignes.length); } }
+    if (r === pb.cible) { gagne = true; if (duJour && !vu) { noterFait(lignes.length); validerCompte(niv); } } }
   function nombre(i) { if (gagne || items[i].pris) return; indice = 0; msg = ''; cl = '';
     if (cur.a < 0) cur.a = i; else if (cur.b < 0) cur.b = i; else return; items[i].pris = true; conclure(); rendre(); }
   function oter(quoi) { if (gagne) return; indice = 0; msg = ''; cl = ''; if (quoi === 'a' && cur.a >= 0) { items[cur.a].pris = false; cur.a = cur.b; cur.b = -1; } else if (quoi === 'b' && cur.b >= 0) { items[cur.b].pris = false; cur.b = -1; } else if (quoi === 'op') cur.op = ''; rendre(); }
