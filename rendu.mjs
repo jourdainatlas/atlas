@@ -401,7 +401,10 @@ for (const gid of Object.keys(D.graphes)) {
         if (i === undefined) { vus.set(k, l.length); l.push([nom, x.p, def]); }
         else if (def && !l[i][2]) l[i] = [nom, x.p, def];          // la même notion deux fois : on garde l'endroit où elle est définie
       }
-      parChapitre[c.id] = l;
+      // 2 déc. 2026 (demande de l'auteur) : double identification. Seuls les termes rouges reconnus comme définis (bloc
+      // « Définition » ou phrase qui définit, outils/cours_termes.py ; ou « + chapitre : terme ») vont sur le site :
+      // la recherche et la carte « Ce que ce chapitre définit » ne montrent plus les rouges d'insistance.
+      parChapitre[c.id] = l.filter(x => x[2]);
     }
   }
   if (Object.keys(parChapitre).length) {

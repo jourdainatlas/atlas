@@ -47,12 +47,52 @@ def nettoie(t):
     return re.sub(r"\s+(de|du|d’|d')$", '', t)
 
 
+# 2 déc. 2026 (proposition de l'auteur) : double identification. Un mot rouge hors d'un bloc « Définition » compte
+# aussi comme défini quand la phrase qui le contient le définit : « on appelle … », « … est dite … », « … s'appelle … »,
+# « f est ouverte si … ». Un rouge d'insistance (« déterminent ») ne l'est donc pas.
+def _plat(t):
+    t = unicodedata.normalize('NFKD', fixe(t).replace('’', "'"))
+    t = ''.join(c for c in t if not unicodedata.combining(c)).lower()
+    return re.sub(r'\s+', ' ', re.sub(r'(\w)-\s+(\w)', r'\1\2', t))
+
+AVANT_DEF = re.compile(r"(on (l'|les )?appelle|appel(e|ee|es|ees)|s'appellent?|on (le |la |les )?(dit|nomme|qualifie|definit)"
+                       r"|(est|sont) (alors )?(dit|dite|dits|dites|nomme|nommee|nommes|nommees|qualifie|qualifiee|qualifies|qualifiees)"
+                       r"|se di(t|sent)|on parle d[e']|par definition|on (le |la |les )?note)[^.;:]{0,100}$")
+APRES_DEF = re.compile(r"^[^.;]{0,12}\b(si|lorsque|quand|s'il|s'ils|s'elle|s'elles|des que)\b")
+COPULE = re.compile(r"\b(est|sont|soit|soient)( (un|une|des|dit|dite|dits|dites))? $")
+DEBUT = re.compile(r"(^|\b(un|une|des|le|la|les|l')) ?$")          # le terme ouvre la phrase…
+EST_UN = re.compile(r"^[^.;:]{0,30}?\b(est|sont) (alors )?(un|une|des|le|la|l'|les|de la forme|celui|celle|ceux|celles)\b")  # … « est une … »
+ATTRIBUT = re.compile(r"\b(est|sont) (alors )?(un|une|le|la|l'|les|des) $")         # « x est alors un antécédent de y »
+DEFINI_PAR = re.compile(r"^[^.;]{0,20}\bdefini(e|s|es)? (par|comme)\b")
+
+
+def phrase_definit(texte, terme):
+    t = _plat(terme)
+    if len(t) < 3:
+        return False
+    for m in re.finditer(re.escape(t), texte):
+        debut = max(texte.rfind('. ', 0, m.start()), texte.rfind('; ', 0, m.start()))
+        avant, apres = texte[debut + 1:m.start()], texte[m.end():m.end() + 60]
+        if AVANT_DEF.search(avant):
+            return True
+        if COPULE.search(avant[-30:]) and APRES_DEF.search(apres):
+            return True
+        if DEBUT.search(avant) and EST_UN.match(apres):
+            return True
+        if ATTRIBUT.search(avant[-30:]) and re.match(r"^ (de|d') ", apres):
+            return True
+        if DEFINI_PAR.match(apres):
+            return True
+    return False
+
+
 def extraire(fichier):
     import pdfplumber
     termes = []
     with pdfplumber.open(fichier) as pdf:
         for i, pg in enumerate(pdf.pages):
             intit = [(w['top'], t) for w in pg.extract_words() for t in [fixe(w['text'])] if INTITULE.match(t)]
+            texte = _plat(pg.extract_text(x_tolerance=1.2) or '')
             cur, last, y = '', None, None
 
             def pousse():
@@ -60,7 +100,8 @@ def extraire(fichier):
                 if (t and not TETE.match(t) and not BRUIT.search(t) and len(t) >= 3 and t.lower() not in STOP
                         and re.search(r'[a-zà-ÿ]{3}', t) and len(t.split()) <= 7):
                     avant = [x for x in intit if x[0] <= y + 2]
-                    termes.append({'t': t, 'p': i + 1, 'def': bool(avant) and DEFINITION.match(avant[-1][1]) is not None})
+                    bloc = bool(avant) and DEFINITION.match(avant[-1][1]) is not None
+                    termes.append({'t': t, 'p': i + 1, 'def': bloc or phrase_definit(texte, t)})
 
             for ch in pg.chars:
                 if ROUGE(ch.get('non_stroking_color')) and not ch['fontname'].split('+')[-1].startswith(MATH):
