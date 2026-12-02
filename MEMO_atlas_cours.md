@@ -1678,3 +1678,12 @@ rétablies par `+ chapitre : terme` (bloc daté du 2 déc. dans `cours-termes-ex
 d'insistance, des étiquettes de figure, des noms de théorème ou de formule, du code (« return », « import »).
 **Au dépôt d'un chapitre** : regarder aussi les termes rouges non retenus (`def: false` dans `outils/cours-termes.json`)
 et rétablir par `+` ceux qui sont vraiment définis.
+
+### 94. M1, chapitre 5 révisé (2 déc. 2026)
+
+Deux exemples remplacés par l'auteur dans « Séries de Laurent, théorème des résidus » : $\int \cos(2x)/(x^2+x+1)$ au lieu
+de $\int \cos x/(1+x^2)$, et une valeur principale ($\mathrm{vp}\int \cos x/(1-x^2) = \pi\sin 1$, deux pôles sur le contour)
+au lieu de l'intégrale de Dirichlet ; figure du contour refaite. PDF remplacé (13 → 14 pages, « Bilan » en page 14),
+`sommaire_pages` [1, 2, 4, 7, 8, 14], cours complet de l'UE refusionné (98 pages). Résumé inchangé (« pôles sur le
+contour » reste juste). Termes : « valeur principale » (nouveau) et « couronne » rétablis par `+` (définis par « on note
+… la couronne » et « on calcule sa valeur principale », que la phrase ne trahit pas).
