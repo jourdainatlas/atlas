@@ -1625,3 +1625,33 @@ Après publication : `texSimple` (`lecture-cours.mjs`) traite aussi `\fbox`, `\m
 11, énoncés de t-04-37 et 38 retouchés (le « 3 » parasite après le titre de t-04-38 a disparu) ; le corrigé passe de 34 à
 33 pages (`page_corrige` de t-04-12 à 38 décalés d'une page). Aucune figure nouvelle ni orpheline. Rendu des 38 exercices
 à 390 px et des 76 vues de la feuille : sans débordement ni erreur.
+
+### 92. Niveau Master 1 : UE « Analyse complexe » (S7) ; niveau « Autres » (2 déc. 2026)
+
+**Niveaux.** Le niveau `master` disparaît : `m1` (« Master 1 », structuré par semestre comme la L3, avec des UE) et
+`autres` (« Autres », cours dont la place dans le cursus reste à préciser). Galois (`m-galois`, feuille `f-m-galois`)
+passe en `autres` ; son PDF garde le chemin `documents/cours/master/galois.pdf`. Gabarit : `cycleDe` range `autres` dans le
+cycle Université, `MONO` lui donne « … », la recherche accepte « master » et « m1 » (pas « autres », mot courant).
+`PRECEDENT` (construire.py et outils/cours_prerequis.py) : `m1` et `autres` → ma, mp, l3.
+
+**UE `m1-s7-ac`** (« Analyse complexe », en minuscule comme les autres UE, accord de l'auteur), cours complet de 97 pages
+(fusion pypdf des sept PDF, `documents/ue/m1/`), chapitres `m1-ac-01` à `06` et l'annexe `m1-ac-07`. **Annexe** :
+`chapitre: 7` (pour l'ordre) et le champ nouveau `annexe: true`, qui fait afficher « Annexe » au lieu de « chapitre 7 »
+partout (liste, ariane, plan de l'UE « A », recherche, pages de lecture, aperçus) : fonction `chapNom(c, maj)` du gabarit,
+et le même test dans lecture-cours.mjs et rendu.mjs. Le titre ne porte plus « Annexe : ».
+Nouveautés : `construire.py` accepte désormais l'ancre `cours/ue/<id>`.
+
+**Termes de l'Index.** Aucun terme défini des PDF de M1 n'était relevé : l'intitulé « Définition » y est codé
+« DØ(cid:28)nition », et `cours_termes.py` testait l'intitulé brut. Il passe désormais par `fixe()` (la table `FIX`).
+Effet de bord voulu : neuf autres chapitres retrouvent leurs termes définis (l3-gt-01, l3-sa-01, 04, 05, l3-hf-03,
+l3-in-05, 07, l3-pr-07, 08, ma-16). Relus : 5 exclusions et 30 libellés ajoutés (indice d'un lacet, zéro isolé,
+produit infini convergent, matrice symétrique, topologie plus fine, ordre (groupe, élément)…). `index_tirage.py 202 30` propre.
+
+**Symboles validés le 2 déc.** : repris `disque` (ch. 1, comme mp-09) et `gamma` (ch. 6, comme l3-in-05) ; nouveaux
+`goursat` (triangle divisé deux fois par les milieux), `zeros` (trois zéros, chacun dans un voisinage sans autre zéro),
+`argument` (image du cercle unité par z² + z/2 : indice 2 autour de 0, vérifié, deux zéros dans le disque), `residus`
+(contour du demi-disque supérieur orienté, un pôle dedans, un dehors), `zeta` (bande critique, droite Re s = ½, trois
+premiers zéros à 14,13 ; 21,02 ; 25,01). Script : scratchpad `sym/sym.py`.
+
+**Reste dû** : relier m1-ac-01 à 07 aux programmes d'annales et relire les `annales_themes` provisoires (conversation
+Annales, message transmis par l'auteur) ; pas de feuille d'exercices M1 pour l'instant ; aucune activité concernée.
