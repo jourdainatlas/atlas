@@ -1709,3 +1709,27 @@ exercice N », « TD Bordeaux M1 2016-2017, exercice N », « DS / DST Bordeaux 
 Rendu à 390 px des 139 exercices, corrigés déroulés : aucune erreur KaTeX, aucun débordement. Figures relues en sombre.
 Signalé à l'auteur : corrigé 2, exercice 15, les étiquettes « z = (1 + i)s » et « z = A + it » se chevauchent (déjà
 dans le PDF).
+
+### 96. M1, UE Analyse, dualité et convergence (S7) (2 déc. 2026)
+
+UE `m1-s7-adc` (« Analyse, dualité et convergence », semestre 7, 101 p., sans fiches), chapitres `m1-adc-01` à `08` :
+espaces métriques et normés ; approximation et Plancherel ; compacité, dimension finie, séparabilité ; complétude et
+Banach ; dualité ; $\mathcal{C}(K)$ (Stone-Weierstrass, Arzelà-Ascoli) ; espace de Schwartz et Fourier ; distributions
+tempérées. PDF `documents/cours/m1/analyse_dualite_convergence_chapNN_<slug>.pdf` (PDF `…_apercu` reçus, renommés),
+cours complet `documents/ue/m1/analyse_dualite_convergence_cours_complet.pdf`. Mêmes conventions qu'aux §59, §92 : titres
+longs des `\chapter`, sommaires = titres longs des `\section` (plusieurs ont un titre court `\section[…]{…}`), pages relevées
+sur les titres > 13 pt (`pages_sommaire.py` ne voyait pas les sections à titre court), résumés d'après les bilans et les
+énoncés numérotés, sans l'introduction historique ; admis signalés (Hahn-Banach hors cas séparable, avec ⋆ pour Zorn ;
+$L_{p}' = L_{q}$ pour $p > 2$ ; Riesz-Kakutani ; complétude de $L_{2}$ au chapitre 2). Théories : `me-*`, `gd-normes`,
+`gd-equivalence`, `gd-point-fixe`, `f-*` (evn, opérateurs, Baire, Banach-Steinhaus, Hahn-Banach, Riesz), `lp-*`, `fc-*`,
+`ed-peano`, `fo-*`, `ds-*`, `anf-riesz-markov`. Prérequis de l'UE [mp-04, mp-05, l3-in-08] ; « À revoir avant » par chapitre
+(mp, l3). `annales_themes` provisoires (espaces-normes, topologie-evn, compacite, banach, dualite, weierstrass,
+theoreme-ascoli, transformee-fourier, distributions…), à relire par la conversation Annales. Aucune activité.
+Termes : 3 exclusions, 3 définitions rétablies (`+` : distance discrète, crochet de dualité, ordre d'une distribution),
+20 libellés d'homonymes. Nouveauté du 2 déc.
+Symboles validés le 2 déc. : repris `boules` (ch. 1), `incertitude` (ch. 2), `recouvrement` (ch. 3) ; nouveaux
+`pointfixe` (ch. 4 : itérés de x ↦ 1 − 0,6x, en spirale vers 0,625 sur la diagonale), `polaire` (ch. 5 : boules unités
+de ℓ₄, contour, et de ℓ₄/₃, aplat, polaires l'une de l'autre, vérifié numériquement), `ascoli` (ch. 6 : quatre
+sinusoïdes déphasées 0,5 + 0,32 sin(2πx + kπ/2) dans un cadre : famille bornée et équicontinue), `bosse` (ch. 7 :
+exp(−1/(1 − t²)) et son support), `echelon` (ch. 8 : Heaviside, saut en pointillés). Écartées : `hyperplan` et
+`separation` (ch. 5), `bernstein`, `tube` et `dini` (ch. 6), `dirac` et `echelondirac` (ch. 8). Générateur : scratchpad `adc/sym.py`.
