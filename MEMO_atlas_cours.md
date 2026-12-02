@@ -1655,3 +1655,8 @@ premiers zéros à 14,13 ; 21,02 ; 25,01). Script : scratchpad `sym/sym.py`.
 
 **Reste dû** : relier m1-ac-01 à 07 aux programmes d'annales et relire les `annales_themes` provisoires (conversation
 Annales, message transmis par l'auteur) ; pas de feuille d'exercices M1 pour l'instant ; aucune activité concernée.
+Le même jour (signalé par l'auteur : « déterminent », rouge d'insistance du ch. 2, paraissait dans « Définis dans les
+cours ») : termes non définis des sept PDF relus ; 15 exclusions par chapitre (déterminent, rectangle, centre du carré,
+point, zéros, premier, non triviaux, fragments « réciproque : chapitre 2 », « zéros : les seuls minima », « point oø »,
+« comptés avec leur multiplicité », « nombre de zéros », « Conjecture : Hypothèse de Riemann (1859 ») et 6 libellés
+(fonction entière, ordre et multiplicité d'un zéro, ordre d'un pôle, application ouverte, ouvert symétrique par rapport à ℝ).
