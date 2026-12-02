@@ -112,6 +112,9 @@ const CSS = `
   .atelier.cote .at-variables { grid-column: 2; grid-row: 2; }
   .atelier.cote .at-sortie { flex: 1 1 0; height: 0; min-height: 240px; max-height: none; }
   .atelier.cote .at-vars { max-height: 220px; overflow-y: auto; }
+  /* Une hauteur fixée à la poignée (gardée pour tous les ateliers) devient ici une hauteur de départ : le code et l'affichage
+     de la console s'étirent toujours jusqu'au bas de leur cadre, sans laisser de vide (Activités §172). */
+  .atelier.cote .at-zone, .atelier.cote .at-sortie { flex: 1 1 auto !important; }
 }
 `;
 
