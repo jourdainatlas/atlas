@@ -182,10 +182,14 @@ def cmd_notes():
     C, cours = charger_cours(); fe, ex = charger_exercices()
     niv = {n['id']: n['titre'] for n in C['niveaux']}; ue = {u['id']: u['titre'] for u in C.get('ues', [])}
     def nomniv(c): return niv.get(c['niveau'], c['niveau']) + (f" – {ue[c['ue']]}" if c.get('ue') in ue else '')
-    def lieu(c): return f"{nomniv(c)}, ch. {c['chapitre']}" if c.get('chapitre') else f"{nomniv(c)} – {c['titre']}"
+    # cours hors UE et sans numéro (niveau « Autres ») : son titre seul ; annexe d'une UE : « …, annexe »
+    def lieu(c):
+        if not c.get('ue') and not c.get('chapitre'): return c['titre']
+        return f"{nomniv(c)}, annexe" if c.get('annexe') else f"{nomniv(c)}, ch. {c['chapitre']}" if c.get('chapitre') else f"{nomniv(c)} – {c['titre']}"
     def lab_ex(i):
         e = ex[i]; f = fe.get(e['feuille'], {}); c = cours.get(f.get('cours'), {'niveau': f.get('niveau')})
-        if not f.get('chapitre'): return f"exercice {e['numero']} de la feuille « {f.get('titre', '')} » ({nomniv(c)})"
+        if not f.get('chapitre'): return f"exercice {e['numero']} de la feuille « {f.get('titre', '')} »" + ('' if c.get('niveau') == 'autres' else f" ({nomniv(c)})")
+        if f.get('annexe'): return f"exercice A.{e['numero']} ({nomniv(c)})"
         return f"exercice {f['chapitre']}.{e['numero']}" + (f" ({nomniv(c)})" if f.get('niveau') not in ('ma', 'mp') else '')
     alt = lambda ids: '|'.join(map(re.escape, sorted(ids, key=len, reverse=True)))
     RX_EX = re.compile(r"(?:l'exercice |exercice )?\b(" + alt(ex) + r")\b")
