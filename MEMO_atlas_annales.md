@@ -527,3 +527,25 @@ pour le téléphone. Désormais `.pg-liens .pg-ex` ne se coupe jamais (`nowrap`,
 `.pg-cours` passe en `inline-block` (le titre de section suit le nom du chapitre au lieu d'une colonne coupée au
 milieu des mots). Abréviation de l'UE Géométrie et topologie ajoutée (`'l3-s6-gt': 'Géom. top.'`) : **à chaque UE
 nouvelle, compléter `UE_COURT_PG` et `UE_MOYEN_PG`**, sinon le premier mot du titre s'affiche.
+
+**Master 1 : Analyse complexe, Analyse, dualité et convergence ; m-galois en « Autres » (2 déc. 2026).** Deux
+lots, chacun un agent de liaison puis une relecture indépendante (outils du dépôt). *Analyse complexe*
+(`m1-ac-01` à `07`, 139 exercices `f-m1-ac`) : agrég. externe §6 (indices internes 5-6), interne §8 ; 24 + 7
+points ; « à venir » de l'analyse complexe 10 → 0, sans exercice 12 → 0 ; relecture : ordre de 3 points,
+6 exercices et 2 sections ajoutés, une note fausse corrigée ; CAPES inchangés (Weierstrass, Montel hors niveau).
+*Analyse, dualité et convergence* (`m1-adc-01` à `08`, cours seuls) : agrég. externe §7 et §9, interne §9 ; 17 +
+16 points ; espace de Schwartz relié (« à venir » 1 → 0) ; relecture : 18 corrections (Minkowski pour tout $p$,
+dimension finie, Riesz-Fischer, Riesz-Fréchet…) ; Plancherel laissé aux cours de L3 qui le démontrent ; le
+critère de Cauchy pour une limite en un point (interne 9/4/2) reste « à venir » : aucun cours ne l'énonce.
+Bilan : agrég. externe 8 « à venir », 17 sans exercice ; interne 14 et 21. Synonymes ajoutés (relus ; refusés
+car homonymes : « théorème de Cauchy », « inégalités de Cauchy », « application ouverte », « principe de
+réflexion », « Baire » seul, « convergence faible », « espace séparable » sous `densite`) : une trentaine pour
+`analyse-complexe`, Baire, borne uniforme, bidual topologique (`banach`), Schwartz, ℓp, Riesz-Fischer
+(`espaces-fonctionnels`), précompacité, lemme de Riesz (`compacite`), formule des sauts (`distributions`)…
+*m-galois* passé au niveau « Autres », sans UE ni numéro : la vue Programme et `notes` le nomment par son
+titre (« Théorie de Galois ») au lieu de « Master » ; notes réécrites (« le cours « Théorie de Galois »,
+section 1 »). Une annexe d'UE s'affiche « …, annexe » (cours) et « A.n » (exercices, déjà dans le gabarit).
+Libellés `UE_COURT_PG` / `UE_MOYEN_PG` : `m1-s7-ac` « An. compl. », `m1-s7-adc` « An. dual. ». *Veille* :
+sommaires de Première et Seconde refondus (me-, p-, s-) ; un seul lien faussé, `p-06:3` → `p-06:4`
+(« Cosinus et sinus d'un réel » passé au rang 4). `notes` fusionne désormais « les exercices X (UE) et
+l'exercice Y (UE) ».

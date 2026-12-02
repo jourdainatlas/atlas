@@ -203,7 +203,9 @@ def cmd_notes():
     GRAM = [(r" (au|le) (Maths |Python |Licence|Master|Première|Terminale|Seconde)", r" dans \2"),
             (r" (de|dans|à|et) exercice (\d)", r" \1 l'exercice \2"), (r"les exercices exercice ", "les exercices "),
             (r"([:;]) exercice (\d)", r"\1 l'exercice \2"), (r"^exercice (\d)", r"L'exercice \1"),
-            (r"((?:Licence 3 – [^,()]+|Maths S[a-zé]+ – [A-Z]+|Master[^,()]*), ch\. \d+), section (\d+),? (?:et )?\1, section (\d+)", r"\1, sections \2 et \3")]
+            (r"((?:Licence 3 – [^,()]+|Maths S[a-zé]+ – [A-Z]+|Master[^,()]*), ch\. \d+), section (\d+),? (?:et )?\1, section (\d+)", r"\1, sections \2 et \3"),
+            # « les exercices 5.14 (UE) et l'exercice 5.16 (UE) » → « les exercices 5.14 et 5.16 (UE) »
+            (r"exercices ([\d.A]+) \(([^()]+)\) et (?:l'exercice )?([\d.A]+) \(\2\)", r"exercices \1 et \3 (\2)")]
     def fix(t):
         t = RX_EX.sub(lambda m: ("l'" if m.group(0).startswith("l'") else '') + lab_ex(m.group(1)), t)
         t = RX_SEC.sub(lambda m: f"{lieu(cours[m.group(1)])}, section {m.group(2)}", t)
