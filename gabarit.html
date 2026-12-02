@@ -4904,7 +4904,7 @@ function vueFeuillesCartes(toutes) {
   const couleurs = ['var(--c-ana)', 'var(--c-nb)', 'var(--c-geo)', 'var(--rouge)'];
   for (const f of toutes) {
     const c = (R.cours?.cours || []).find(x => x.id === f.cours);
-    h += `<article class="feuille carte"><p class="sur-titre">${esc(niveauDe(f.niveau).titre)}${f.chapitre ? ` · chapitre ${f.chapitre}` : ''}</p><h3>${c ? symboleChapitre(c) : ''}<span>${f.titre}</span></h3>`;   // symbole du chapitre (page Cours) devant le titre
+    h += `<article class="feuille carte"><p class="sur-titre">${esc(niveauDe(f.niveau).titre)}${f.chapitre ? ` · ${f.annexe ? 'annexe' : 'chapitre ' + f.chapitre}` : ''}</p><h3>${c ? symboleChapitre(c) : ''}<span>${f.titre}</span></h3>`;   // symbole du chapitre (page Cours) devant le titre
     if (f.etoiles) {
       const tot = f.etoiles.reduce((a, b) => a + b, 0);
       h += `<div><div class="repartition" title="Répartition par difficulté">${f.etoiles.map((k, i) => k ? `<span style="width:${100 * k / tot}%;background:${couleurs[i]}"></span>` : '').join('')}</div>`;
@@ -5038,8 +5038,8 @@ function vueExercices(E, enChargement) {
 }
 function carteExercice(e, enChargement) {
   const f = feuilleDe(e.feuille);
-  let h = `<article class="exo carte" id="ex-${e.id}"${suiviDe(e.id) ? ` data-suivi="${suiviDe(e.id)}"` : ''}><div class="exo-tete"><h3><a class="lien-exo" href="#exercices/ex/${e.id}" title="Lien vers cet exercice">Exercice ${e.numero}</a>${e.titre ? ` <span class="exo-titre">${e.titre}</span>` : ''}</h3>${e.etoiles ? difficulte(e.etoiles) : ''}${(e.types || []).map(t => `<span class="etiquette-type">${esc(t)}</span>`).join('')}${aProposSignalBouton(`Exercice ${e.numero} (${e.id}) — ${niveauDe(f.niveau).titre}${f.chapitre ? `, chapitre ${f.chapitre}` : ''}, ${f.titre}`, `${ADRESSE_SITE}exercices/${e.id}/`)}${pjBouton(e)}${partageExoBouton(e)}</div>`;
-  h += `<div class="exo-meta">${esc(niveauDe(f.niveau).titre)}${f.chapitre ? `, chapitre ${f.chapitre}` : ''} — ${f.titre}${e.partie ? ` · ${e.partie}` : ''}</div>`;
+  let h = `<article class="exo carte" id="ex-${e.id}"${suiviDe(e.id) ? ` data-suivi="${suiviDe(e.id)}"` : ''}><div class="exo-tete"><h3><a class="lien-exo" href="#exercices/ex/${e.id}" title="Lien vers cet exercice">Exercice ${e.numero}</a>${e.titre ? ` <span class="exo-titre">${e.titre}</span>` : ''}</h3>${e.etoiles ? difficulte(e.etoiles) : ''}${(e.types || []).map(t => `<span class="etiquette-type">${esc(t)}</span>`).join('')}${aProposSignalBouton(`Exercice ${e.numero} (${e.id}) — ${niveauDe(f.niveau).titre}${f.chapitre ? `, ${f.annexe ? 'annexe' : 'chapitre ' + f.chapitre}` : ''}, ${f.titre}`, `${ADRESSE_SITE}exercices/${e.id}/`)}${pjBouton(e)}${partageExoBouton(e)}</div>`;
+  h += `<div class="exo-meta">${esc(niveauDe(f.niveau).titre)}${f.chapitre ? `, ${f.annexe ? 'annexe' : 'chapitre ' + f.chapitre}` : ''} — ${f.titre}${e.partie ? ` · ${e.partie}` : ''}</div>`;
   h += e.enonce ? `<div class="exo-enonce">${e.enonce}</div>` : `<p class="vide-note">${enChargement ? 'Chargement de l\'énoncé…' : ''}</p>`;
   if (e.source) h += `<p class="source-exo">Source : ${esc(e.source)}</p>`;
   if ((f.niveau === 'python' || e.python) && e.enonce) h += `<div class="atelier-place" data-atelier-exo="${e.id}" data-nom="exo${String(e.numero).padStart(2, '0')}.py"><button type="button" class="bouton atelier-ouvrir" aria-expanded="false">▸ S'entraîner en Python</button></div>`;
@@ -5266,7 +5266,7 @@ function lienExoPg(id) {
   const f = (E.feuilles || []).find(x => x.id === e.feuille) || {};
   const ue = ((R.cours?.cours || []).find(c => c.id === f.cours) || {}).ue;
   const et = e.etoiles ? `<span class="pg-et" aria-label="difficulté ${e.etoiles} sur 4">${'★'.repeat(e.etoiles)}</span>` : '';
-  return `<a class="pg-l pg-ex" href="#exercices/ex/${e.id}" data-retour-pg title="${esc(`${niveauDe(f.niveau).titre}${ue && uePg(ue) ? ` – ${rgTexte(uePg(ue).titre)}` : ''}${f.chapitre ? `, ch. ${f.chapitre}` : ''} (${rgTexte(f.titre || '')}) — exercice ${e.numero}${e.partie ? ' : ' + rgTexte(e.partie) : ''}`)}">${ue ? `<span class="pg-ue">${esc(ueCourtPg(ue))}</span> ` : ''}${f.chapitre ? `${f.chapitre}.` : f.niveau === 'master' ? `${esc(rgTexte(f.titre || '').split(' ').pop())} ` : ''}${e.numero}${et}</a>`;
+  return `<a class="pg-l pg-ex" href="#exercices/ex/${e.id}" data-retour-pg title="${esc(`${niveauDe(f.niveau).titre}${ue && uePg(ue) ? ` – ${rgTexte(uePg(ue).titre)}` : ''}${f.chapitre ? `, ${f.annexe ? 'annexe' : 'ch. ' + f.chapitre}` : ''} (${rgTexte(f.titre || '')}) — exercice ${e.numero}${e.partie ? ' : ' + rgTexte(e.partie) : ''}`)}">${ue ? `<span class="pg-ue">${esc(ueCourtPg(ue))}</span> ` : ''}${f.chapitre ? (f.annexe ? 'A.' : `${f.chapitre}.`) : (f.niveau === 'master' || f.niveau === 'autres') ? `${esc(rgTexte(f.titre || '').split(' ').pop())} ` : ''}${e.numero}${et}</a>`;
 }
 // sigle d'un programme dans une filière (le programme de MPSI est aussi celui de MP2I : court_filiere)
 const courtPg = (p, fil) => ((p.court_filiere || {})[fil]) || p.court || p.id;
@@ -6590,8 +6590,8 @@ function repriseNoter(sorte, hash, libelle, detail) {
 function repriseDepuisAncre() {
   const h = decodeURIComponent(location.hash.slice(1)), [r, a, b] = h.split('/');
   if (r === 'cours' && a) { const c = (R.cours?.cours || []).find(x => x.id === a); if (c) repriseNoter('cours', '#' + h, rgTexte(c.titre), `Cours · ${libelleChapitre(c)}`); }
-  else if (r === 'exercices' && a === 'feuille' && b) { const f = feuilleDe(b); if (f.id) repriseNoter('exercices', '#' + h, rgTexte(f.titre), `Feuille d'exercices · ${niveauDe(f.niveau).titre}${f.chapitre ? `, chapitre ${f.chapitre}` : ''}`); }
-  else if (r === 'exercices' && a === 'ex' && b) { const e = (R.exercices?.exercices || []).find(x => x.id === b), f = e ? feuilleDe(e.feuille) : null; if (!e) { const at = chargerExercices(); if (at && chargementIndexExos) chargementIndexExos.then(() => { if (location.hash.includes(b)) repriseDepuisAncre(); }, () => {}); return; } if (e) repriseNoter('exercices', '#' + h, `Exercice ${e.numero} · ${rgTexte(f.titre)}`, `Exercices · ${niveauDe(f.niveau).titre}${f.chapitre ? `, chapitre ${f.chapitre}` : ''}`); }
+  else if (r === 'exercices' && a === 'feuille' && b) { const f = feuilleDe(b); if (f.id) repriseNoter('exercices', '#' + h, rgTexte(f.titre), `Feuille d'exercices · ${niveauDe(f.niveau).titre}${f.chapitre ? `, ${f.annexe ? 'annexe' : 'chapitre ' + f.chapitre}` : ''}`); }
+  else if (r === 'exercices' && a === 'ex' && b) { const e = (R.exercices?.exercices || []).find(x => x.id === b), f = e ? feuilleDe(e.feuille) : null; if (!e) { const at = chargerExercices(); if (at && chargementIndexExos) chargementIndexExos.then(() => { if (location.hash.includes(b)) repriseDepuisAncre(); }, () => {}); return; } if (e) repriseNoter('exercices', '#' + h, `Exercice ${e.numero} · ${rgTexte(f.titre)}`, `Exercices · ${niveauDe(f.niveau).titre}${f.chapitre ? `, ${f.annexe ? 'annexe' : 'chapitre ' + f.chapitre}` : ''}`); }
   else if (!RUBRIQUES[r] && r !== 'lexique' && h.includes('.')) { const id = h.split('.').pop(), n = D.noeuds[id]; if (n) repriseNoter('edifice', '#' + h, rgTexte(n.titre), `L'édifice · ${rgTexte(D.graphes[n.graphe].titre)}`); }
 }
 addEventListener('hashchange', repriseDepuisAncre);
@@ -7010,7 +7010,7 @@ function pjAller(k, tout = false) { PJ.etape = Math.max(0, Math.min(PJ.blocs.len
 function pjRendu() {
   const { e, etape, blocs } = PJ, f = feuilleDe(e.feuille), n = blocs.length;
   const sym = '<svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#sym-exercices"/></svg>';
-  const lieu = `${esc(niveauDe(f.niveau).titre)}${f.chapitre ? `, chapitre ${f.chapitre}` : ''} — ${f.titre}`;
+  const lieu = `${esc(niveauDe(f.niveau).titre)}${f.chapitre ? `, ${f.annexe ? 'annexe' : 'chapitre ' + f.chapitre}` : ''} — ${f.titre}`;
   const nom = etape === 0 ? 'Énoncé' : `Corrigé · étape ${etape} sur ${n}`;
   const barres = Array.from({ length: n + 1 }, (_, i) => `<i class="${i < etape ? 'f' : i === etape ? 'c' : ''}"></i>`).join('');
   const carte = cls => `<div class="pj-carte ${cls}"><div class="pj-tete">${sym}<h1>Exercice ${e.numero}</h1>${e.etoiles ? difficulte(e.etoiles) : ''}${(e.types || []).map(t => `<span class="etiquette-type">${esc(t)}</span>`).join('')}</div>`

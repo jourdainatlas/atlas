@@ -75,7 +75,7 @@ export function pagesCoursExercices(ctx) {
   const notion = id => { const t = D.lexique?.[id]; if (!t) return ''; return t.defini && D.noeuds[t.defini] ? `<a href="/edifice/${t.defini}/">${esc(t.terme)}</a>` : esc(t.terme); };
   const difficulte = k => k ? `<span class="difficulte" title="Difficulté ${k} sur 4" aria-label="Difficulté ${k} sur 4">${[1, 2, 3, 4].map(i => `<i class="${i <= k ? 'plein' : ''}"></i>`).join('')}</span>` : '';
   const puces = ids => (ids || []).filter(id => D.noeuds[id]).map(puce).join('');
-  const lieuFeuille = f => `${texteBrut(niveau(f.niveau).titre)}${f.chapitre ? `, chapitre ${f.chapitre}` : ''}`;
+  const lieuFeuille = f => `${texteBrut(niveau(f.niveau).titre)}${f.chapitre ? (f.annexe ? ', annexe' : `, chapitre ${f.chapitre}`) : ''}`;
   const ueDe = id => (R.cours?.ues || []).find(u => u.id === id);   // niveaux de Licence : le chapitre appartient à une UE
   const lieuCours = c => { const u = c.ue && ueDe(c.ue); return `${texteBrut(niveau(c.niveau).titre)}${u ? `, semestre ${u.semestre}, ${texteBrut(u.titre)}` : ''}${c.chapitre ? (c.annexe ? ', annexe' : `, chapitre ${c.chapitre}`) : ''}`; };
   const boutons = l => `<div class="l-boutons">${l.filter(Boolean).join('')}</div>`;
@@ -155,7 +155,7 @@ export function pagesCoursExercices(ctx) {
     if (!liste.length) continue;
     const filF = [FIL_E, { name: texteBrut(nv.titre), href: `/exercices/#${nv.id}` }];
     // image d'aperçu : une par feuille, que partagent la page de la feuille et celles de ses exercices
-    const apercuF = { cle: `exercices/${f.id}`, rub: 'exercices', sur: `Feuille d’exercices corrigés · ${texteBrut(nv.titre)}`, titre: texteBrut(f.titre), sous: `${liste.length} exercices${f.chapitre ? `, chapitre ${f.chapitre}` : ''}` };
+    const apercuF = { cle: `exercices/${f.id}`, rub: 'exercices', sur: `Feuille d’exercices corrigés · ${texteBrut(nv.titre)}`, titre: texteBrut(f.titre), sous: `${liste.length} exercices${f.chapitre ? (f.annexe ? ', annexe' : `, chapitre ${f.chapitre}`) : ''}` };
     // une page par exercice
     liste.forEach((e, k) => {
       let h = `<article class="fiche l-ann l-exo"><p class="sur-titre"><span class="sorte">Exercice</span><span>${esc(lieuFeuille(f))} — ${f.titre}${e.partie ? ` · ${e.partie}` : ''}</span></p>`;
@@ -203,7 +203,7 @@ export function pagesCoursExercices(ctx) {
       const fs = feuilles.filter(f => f.niveau === nv.id && exosDe(f.id).length).sort((a, b) => (a.chapitre || 0) - (b.chapitre || 0));
       if (!fs.length) continue;
       h += `<h2 class="l-sec" id="${attr(nv.id)}">${nv.titre}</h2>`;
-      h += `<ul class="l-liste">${fs.map(f => `<li>${f.chapitre ? `<span class="l-sorte">Chapitre ${f.chapitre}</span>` : ''}<a href="/exercices/feuille/${f.id}/">${f.titre}</a> <span class="l-sorte">— ${exosDe(f.id).length} exercices</span></li>`).join('')}</ul>`;
+      h += `<ul class="l-liste">${fs.map(f => `<li>${f.chapitre ? `<span class="l-sorte">${f.annexe ? 'Annexe' : 'Chapitre ' + f.chapitre}</span>` : ''}<a href="/exercices/feuille/${f.id}/">${f.titre}</a> <span class="l-sorte">— ${exosDe(f.id).length} exercices</span></li>`).join('')}</ul>`;
     }
     page({ chemin: 'exercices/', titre: 'ATLAS – Exercices', description: texteBrut(E.intro) || 'Exercices corrigés de mathématiques, du lycée au master.',
       ancre: 'exercices', fil: [{ name: 'Exercices' }], corps: h });
@@ -214,7 +214,7 @@ export function pagesCoursExercices(ctx) {
       if (!fs.length) continue;
       const T = texteBrut(nv.titre), tot = fs.reduce((s, f) => s + exosDe(f.id).length, 0), nb = `${tot} exercices corrigés, ${fs.length} feuille${fs.length > 1 ? 's' : ''}`;
       let g = `<article class="fiche"><p class="sur-titre"><span class="sorte">Exercices</span></p><h1>${nv.titre}</h1><p class="l-meta">${nb}.${coursTous.some(c => c.niveau === nv.id) ? ` Les cours du même niveau sont <a href="/cours/niveau/${nv.id}/">rangés par chapitre</a>.` : ''}</p></article>`;
-      g += `<ul class="l-liste">${fs.map(f => `<li>${f.chapitre ? `<span class="l-sorte">Chapitre ${f.chapitre}</span>` : ''}<a href="/exercices/feuille/${f.id}/">${f.titre}</a> <span class="l-sorte">— ${exosDe(f.id).length} exercices</span></li>`).join('')}</ul>`;
+      g += `<ul class="l-liste">${fs.map(f => `<li>${f.chapitre ? `<span class="l-sorte">${f.annexe ? 'Annexe' : 'Chapitre ' + f.chapitre}</span>` : ''}<a href="/exercices/feuille/${f.id}/">${f.titre}</a> <span class="l-sorte">— ${exosDe(f.id).length} exercices</span></li>`).join('')}</ul>`;
       page({ chemin: `exercices/niveau/${nv.id}/`, titre: `ATLAS – Exercices corrigés de mathématiques : ${T}`, description: `Exercices corrigés de mathématiques de ${T} : ${nb}. ${fs.slice(0, 6).map(f => texteBrut(f.titre)).join(', ')}${fs.length > 6 ? '…' : '.'}`,
         ancre: `exercices/niveau/${nv.id}`, fil: [FIL_E, { name: T }], corps: g + ALLER,
         apercu: { cle: `exercices/niveau-${nv.id}`, rub: 'exercices', sur: 'Exercices corrigés', titre: T, sous: nb } });

@@ -1689,3 +1689,23 @@ contour » reste juste). Termes : « valeur principale » (nouveau) et « couron
 … la couronne » et « on calcule sa valeur principale », que la phrase ne trahit pas).
 Le même jour, seconde version : seules les deux dernières figures du chapitre sont réduites (`x=0.85cm`) ; le PDF revient à
 13 pages (« Bilan » en page 13), `sommaire_pages` [1, 2, 4, 7, 8, 13], cours complet de l'UE refusionné (97 pages).
+
+### 95. Exercices de l'UE Analyse complexe (M1) (2 déc. 2026)
+
+Sept feuilles `f-m1-ac-01` à `f-m1-ac-07` (16, 32, 30, 11, 27, 16, 7 exercices : 139 ; 19 figures), reçues en trois
+envois (le corrigé 3 à part), converties par `tex2exos.py` avec `outils/meta_m1_ac_01.py` à `07.py` (nœuds `cx-*`,
+`cf-*`, `rs-*`, `anc-residus`, `nb-*` ; notions des chapitres), PDF `documents/exercices/m1/analyse_complexe_chapNN_<slug>_{enonce,corrige}.pdf`
+(mêmes slugs que les cours ; annexe : `analyse_complexe_annexe_hypothese_de_riemann_…`). Titres des feuilles = titres des
+chapitres. Champ `exercices` des chapitres, nouveauté du 2 déc., `exercices_cours.py` relancé, 8 images d'aperçu.
+Aucun avertissement de conversion. Le paragraphe de notations n'est pas repris (§37).
+**Feuille de l'annexe** : champ `annexe: true` dans `exercices.yaml` (comme pour le cours, §92) ; le gabarit
+(carte de feuille, méta et signalement d'un exercice, page de progression « A. ») et `lecture-cours.mjs` (liste,
+lieu, aperçu) écrivent « annexe » au lieu de « chapitre 7 ». Page de progression : un exercice de Galois, niveau
+`autres`, garde le préfixe « Galois » qu'il avait au niveau `master`.
+**Sources** : les parenthèses d'adaptation des commentaires (« (hypothèse de la question 2 rectifiée) », « (énoncé
+suivi ; k > 1 …) », « (la coupure est précisée …) »…), notes de travail au sens du §63, ont été retirées des 139
+sources ; « (fusionnés …) » l'était déjà par `source_lisible`. Restent « A. Jordan, V. Michel, Analyse complexe,
+exercice N », « TD Bordeaux M1 2016-2017, exercice N », « DS / DST Bordeaux M1, date, exercice N ».
+Rendu à 390 px des 139 exercices, corrigés déroulés : aucune erreur KaTeX, aucun débordement. Figures relues en sombre.
+Signalé à l'auteur : corrigé 2, exercice 15, les étiquettes « z = (1 + i)s » et « z = A + it » se chevauchent (déjà
+dans le PDF).
