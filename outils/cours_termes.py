@@ -30,6 +30,13 @@ DEFINITION = re.compile(r'D(?:.fi|.?.?)nition')
 INTITULE = re.compile(r'(Définition|D.?.?.?nition|Théorème|Th.or.me|Proposition|Propriété|Exemple|Remarque|Méthode|Corollaire|Lemme)')
 
 
+def fixe(t):
+    # 2 déc. 2026 : les intitulés aussi (« DØ(cid:28)nition » des PDF de M1 n'était pas reconnu : aucun terme défini)
+    for a, b in FIX.items():
+        t = t.replace(a, b)
+    return t
+
+
 def nettoie(t):
     for a, b in FIX.items():
         t = t.replace(a, b)
@@ -45,7 +52,7 @@ def extraire(fichier):
     termes = []
     with pdfplumber.open(fichier) as pdf:
         for i, pg in enumerate(pdf.pages):
-            intit = [(w['top'], w['text']) for w in pg.extract_words() if INTITULE.match(w['text'])]
+            intit = [(w['top'], t) for w in pg.extract_words() for t in [fixe(w['text'])] if INTITULE.match(t)]
             cur, last, y = '', None, None
 
             def pousse():

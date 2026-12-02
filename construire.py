@@ -1205,7 +1205,7 @@ def verifie_rubrique(nom, objet, ou):
 # « À revoir avant » (rubriques/cours-prerequis.yaml, MEMO_atlas_apropos.md §61) : chapitres existants, et du niveau
 # scolaire juste en dessous seulement (règle de l'auteur, 9 nov. 2026).
 PRECEDENT = {'premiere': ['seconde'], 'terminale': ['premiere'], 'expertes': ['premiere'], 'approfondies': ['premiere'],
-             'ma': ['terminale', 'expertes', 'approfondies'], 'mp': ['ma'], 'l3': ['ma', 'mp'], 'master': ['ma', 'mp', 'l3']}
+             'ma': ['terminale', 'expertes', 'approfondies'], 'mp': ['ma'], 'l3': ['ma', 'mp'], 'm1': ['ma', 'mp', 'l3'], 'autres': ['ma', 'mp', 'l3']}
 if 'cours-prerequis' in rubriques:
     _niv = {c['id']: c.get('niveau') for c in (rubriques.get('cours', {}).get('cours') or [])}
     for _c, _l in (rubriques['cours-prerequis'].get('a_revoir') or {}).items():
@@ -1462,6 +1462,8 @@ if 'nouveautes' in rubriques:
             elif m[0] == 'cours' and len(m) == 2:
                 if m[1] not in cours_ids: erreur(f"{ou} : cours inconnu {m[1]}")
                 couverts.add(m[1])
+            elif m[:2] == ['cours', 'ue'] and len(m) == 3:   # page d'une UE (2 déc. 2026)
+                if m[2] not in {u['id'] for u in rubriques.get('cours', {}).get('ues') or []}: erreur(f"{ou} : UE inconnue {m[2]}")
             elif m[:2] == ['exercices', 'feuille'] and len(m) == 3:
                 if m[2] not in feuil_ids: erreur(f"{ou} : feuille inconnue {m[2]}")
                 couverts.add(m[2])
