@@ -1660,3 +1660,21 @@ cours ») : termes non définis des sept PDF relus ; 15 exclusions par chapitre 
 point, zéros, premier, non triviaux, fragments « réciproque : chapitre 2 », « zéros : les seuls minima », « point oø »,
 « comptés avec leur multiplicité », « nombre de zéros », « Conjecture : Hypothèse de Riemann (1859 ») et 6 libellés
 (fonction entière, ordre et multiplicité d'un zéro, ordre d'un pôle, application ouverte, ouvert symétrique par rapport à ℝ).
+
+### 93. Termes des cours : double identification (2 déc. 2026)
+
+Proposition de l'auteur, après « déterminent » (rouge d'insistance de m1-ac-02) : un mot rouge ne compte comme terme
+défini que s'il est aussi dans un bloc « Définition » **ou** dans une phrase qui le définit. `outils/cours_termes.py`
+(`phrase_definit`, texte de la page lu par `extract_text(x_tolerance=1.2)`, sans accents) reconnaît : « on appelle »,
+« appelé(e)(s) », « s'appelle(nt) », « on dit que », « on nomme », « on note », « est dit(e)(s) », « se dit »,
+« on parle de », « par définition » avant le terme ; « est/sont [un] TERME si/lorsque… » ; « un(e)/le/la TERME … est
+un(e)/le/la… » ; « est un(e) TERME de… » ; « TERME, défini par… ». `rendu.mjs` ne garde plus sur le site que les termes
+définis : la recherche (« Définis dans les cours »), la carte « Ce que ce chapitre définit » et l'Index montrent la même
+liste. Résultat : 2 215 → 1 927 termes ; 284 définitions en paragraphe entrent, dont 29 faux positifs écartés par
+chapitre (critères « … si et seulement si », titres de théorème, figures) ; des 433 termes sortis, 173 vraies
+définitions que la phrase ne trahit pas (apposition « une norme, la norme uniforme », lois de probabilité définies
+après un titre de section, « c'est le … », « porte le nom de »…) ont été relues une à une dans la page du PDF et
+rétablies par `+ chapitre : terme` (bloc daté du 2 déc. dans `cours-termes-exclus.txt`). Les autres étaient du rouge
+d'insistance, des étiquettes de figure, des noms de théorème ou de formule, du code (« return », « import »).
+**Au dépôt d'un chapitre** : regarder aussi les termes rouges non retenus (`def: false` dans `outils/cours-termes.json`)
+et rétablir par `+` ceux qui sont vraiment définis.
