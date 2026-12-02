@@ -1687,3 +1687,5 @@ au lieu de l'intégrale de Dirichlet ; figure du contour refaite. PDF remplacé 
 `sommaire_pages` [1, 2, 4, 7, 8, 14], cours complet de l'UE refusionné (98 pages). Résumé inchangé (« pôles sur le
 contour » reste juste). Termes : « valeur principale » (nouveau) et « couronne » rétablis par `+` (définis par « on note
 … la couronne » et « on calcule sa valeur principale », que la phrase ne trahit pas).
+Le même jour, seconde version : seules les deux dernières figures du chapitre sont réduites (`x=0.85cm`) ; le PDF revient à
+13 pages (« Bilan » en page 13), `sommaire_pages` [1, 2, 4, 7, 8, 13], cours complet de l'UE refusionné (97 pages).
