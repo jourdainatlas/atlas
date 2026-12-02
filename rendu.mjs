@@ -735,7 +735,7 @@ fs.copyFileSync('identite/compteur.js', 'site/compteur.js');
         lien('Annales', 'annales/', 'sujets des concours d\'ingénieurs, de l\'enseignement et du baccalauréat, décrits partie par partie et rattachés aux théories ; moteur de recherche par thème'),
         lien('Activités', 'activites/', 'activités interactives : manipuler, conjecturer, puis lire l\'énoncé et la démonstration'),
       ].filter(Boolean), '', `- [Nouveautés](${ADRESSE}#nouveautes) : les ajouts au site, par date (fil RSS : ${ADRESSE}nouveautes.xml)`, `- [Index](${ADRESSE}#index) : les termes définis sur le site, de A à Z, avec un renvoi à leur définition`, `- [À propos – Contact](${ADRESSE}#a-propos) : l'auteur, le projet, les principes de rédaction`, `- [Plan du site](${ADRESSE}sitemap.xml)`);
-    const C = (Rb.cours?.cours || []).map(c => lien(texteBrut(c.titre), `cours/${c.id}/`, niveaux[c.niveau] ? `${niveaux[c.niveau]}${c.chapitre ? ', chapitre ' + c.chapitre : ''}` : '')).filter(Boolean);
+    const C = (Rb.cours?.cours || []).map(c => lien(texteBrut(c.titre), `cours/${c.id}/`, niveaux[c.niveau] ? `${niveaux[c.niveau]}${c.chapitre ? (c.annexe ? ', annexe' : ', chapitre ' + c.chapitre) : ''}` : '')).filter(Boolean);
     if (C.length) L.push('', '## Chapitres de cours', '', ...C);
     const A = (Rb.activites?.activites || []).map(a => lien(texteBrut(a.titre), `activites/${a.id}/`, texteBrut(a.niveau || ''))).filter(Boolean);
     if (A.length) L.push('', '## Activités', '', ...A);

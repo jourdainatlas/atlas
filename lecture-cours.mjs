@@ -77,7 +77,7 @@ export function pagesCoursExercices(ctx) {
   const puces = ids => (ids || []).filter(id => D.noeuds[id]).map(puce).join('');
   const lieuFeuille = f => `${texteBrut(niveau(f.niveau).titre)}${f.chapitre ? `, chapitre ${f.chapitre}` : ''}`;
   const ueDe = id => (R.cours?.ues || []).find(u => u.id === id);   // niveaux de Licence : le chapitre appartient à une UE
-  const lieuCours = c => { const u = c.ue && ueDe(c.ue); return `${texteBrut(niveau(c.niveau).titre)}${u ? `, semestre ${u.semestre}, ${texteBrut(u.titre)}` : ''}${c.chapitre ? `, chapitre ${c.chapitre}` : ''}`; };
+  const lieuCours = c => { const u = c.ue && ueDe(c.ue); return `${texteBrut(niveau(c.niveau).titre)}${u ? `, semestre ${u.semestre}, ${texteBrut(u.titre)}` : ''}${c.chapitre ? (c.annexe ? ', annexe' : `, chapitre ${c.chapitre}`) : ''}`; };
   const boutons = l => `<div class="l-boutons">${l.filter(Boolean).join('')}</div>`;
   const bouton = (href, texte, plein) => href ? `<a${plein ? ' class="plein"' : ''} href="${attr(href)}"${/^\/documents\//.test(href) ? ' rel="noopener"' : ''}>${texte}</a>` : '';
   const FIL_C = { name: 'Cours', href: '/cours/' }, FIL_E = { name: 'Exercices', href: '/exercices/' };
@@ -129,7 +129,7 @@ export function pagesCoursExercices(ctx) {
       const cs = coursTous.filter(c => c.niveau === nv.id).sort((a, b) => (a.chapitre || 0) - (b.chapitre || 0));
       if (!cs.length) continue;
       h += `<h2 class="l-sec" id="${attr(nv.id)}">${nv.titre}</h2>${nv.description ? `<p class="l-meta">${esc(texteBrut(nv.description))}</p>` : ''}`;
-      h += `<ul class="l-liste">${cs.map(c => `<li>${c.chapitre ? `<span class="l-sorte">Chapitre ${c.chapitre}</span>` : ''}<a href="/cours/${c.id}/">${c.titre}</a></li>`).join('')}</ul>`;
+      h += `<ul class="l-liste">${cs.map(c => `<li>${c.chapitre ? `<span class="l-sorte">${c.annexe ? 'Annexe' : 'Chapitre ' + c.chapitre}</span>` : ''}<a href="/cours/${c.id}/">${c.titre}</a></li>`).join('')}</ul>`;
     }
     page({ chemin: 'cours/', titre: 'ATLAS – Cours', description: texteBrut(R.cours?.intro) || 'Cours de mathématiques, du lycée au master, chapitre par chapitre.',
       ancre: 'cours', fil: [{ name: 'Cours' }], corps: h });
@@ -141,7 +141,7 @@ export function pagesCoursExercices(ctx) {
       if (!cs.length) continue;
       const T = texteBrut(nv.titre), nb = `${cs.length} chapitre${cs.length > 1 ? 's' : ''}`;
       let g = `<article class="fiche"><p class="sur-titre"><span class="sorte">Cours</span></p><h1>${nv.titre}</h1>${nv.description ? `<p>${esc(texteBrut(nv.description))}</p>` : ''}<p class="l-meta">${nb}.${feuilles.some(f => f.niveau === nv.id && exosDe(f.id).length) ? ` Les exercices corrigés du même niveau sont <a href="/exercices/niveau/${nv.id}/">rangés par feuille</a>.` : ''}</p></article>`;
-      g += `<ul class="l-liste">${cs.map(c => `<li>${c.chapitre ? `<span class="l-sorte">Chapitre ${c.chapitre}</span>` : ''}<a href="/cours/${c.id}/">${c.titre}</a></li>`).join('')}</ul>`;
+      g += `<ul class="l-liste">${cs.map(c => `<li>${c.chapitre ? `<span class="l-sorte">${c.annexe ? 'Annexe' : 'Chapitre ' + c.chapitre}</span>` : ''}<a href="/cours/${c.id}/">${c.titre}</a></li>`).join('')}</ul>`;
       page({ chemin: `cours/niveau/${nv.id}/`, titre: `ATLAS – Cours de mathématiques : ${T}`, description: `Cours de mathématiques de ${T} : ${nb}. ${cs.slice(0, 6).map(c => texteBrut(c.titre)).join(', ')}${cs.length > 6 ? '…' : '.'}`,
         ancre: `cours/niveau/${nv.id}`, fil: [FIL_C, { name: T }], corps: g + ALLER,
         apercu: { cle: `cours/niveau-${nv.id}`, rub: 'cours', sur: 'Cours de mathématiques', titre: T, sous: nb } });

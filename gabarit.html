@@ -1380,6 +1380,7 @@ a.acc-etape:hover { background: var(--trame); }
 }
 .chapitre:hover { background: var(--papier); }
 .chapitre .num { font-family: var(--f-titre); font-size: 24px; color: var(--encre-2); text-align: center; }
+.chapitre .num .annexe { font-family: var(--f-ui); font-size: 12.5px; letter-spacing: .03em; }   /* annexe d'une UE (2 déc. 2026) */
 .chapitre .ch-titre { font-family: var(--f-titre); font-size: 18px; font-weight: 600; display: block; }
 .chapitre .ch-resume { font-size: 13.5px; color: var(--encre-2); display: block; margin-top: 2px; }
 .chapitre .ch-theories { display: flex; flex-wrap: wrap; gap: 4px 12px; }
@@ -4483,7 +4484,7 @@ function pageAccueil() {
     const th = (c.theories || []).filter(id => D.noeuds[id] && D.noeuds[id].graphe !== D.racine).slice(0, 3);
     const thAff = th.length ? th : (c.theories || []).slice(0, 3);
     h += `<section class="acc-section"><h3>Comment les rubriques se répondent</h3><div class="carte acc-fil">`;
-    h += `<a class="acc-etape" href="#cours/${c.id}"><span class="e-sorte">Un cours · ${esc(niveauDe(c.niveau).titre)}, chapitre ${c.chapitre}</span><span class="e-titre">${c.titre}</span><span class="e-detail">${c.pages ? `${c.pages} pages` : 'PDF'} à lire en ligne</span></a>`;
+    h += `<a class="acc-etape" href="#cours/${c.id}"><span class="e-sorte">Un cours · ${esc(niveauDe(c.niveau).titre)}, ${chapNom(c)}</span><span class="e-titre">${c.titre}</span><span class="e-detail">${c.pages ? `${c.pages} pages` : 'PDF'} à lire en ligne</span></a>`;
     h += `<span class="acc-fleche" aria-hidden="true">→</span>`;
     h += `<a class="acc-etape" href="#exercices/feuille/${f.id}"><span class="e-sorte">Ses exercices</span><span class="e-titre">${pl(f.nombre || 0, 'exercice corrigé', 'exercices corrigés')}</span><span class="e-detail">${(f.parties || []).slice(0, 3).map(x => esc(String(x).replace(/<[^>]+>/g, ''))).join(' · ')}</span></a>`;
     h += `<span class="acc-fleche" aria-hidden="true">→</span>`;
@@ -4502,7 +4503,7 @@ function pageAccueil() {
 // avancer de cinq secondes, vitesse, lien YouTube, plein écran. Clavier : Espace, flèches, F, Échap. Mise au point et
 // décisions de l'auteur : MEMO_atlas_videos.md §9 et §10. Les fichiers sont servis par l'hébergement, dans /videos/.
 const coursVideoDuree = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-const coursVideoBouton = c => !c.video ? '' : `<button type="button" class="chapitre-video" data-cours-video="${c.id}" aria-haspopup="dialog" aria-label="Regarder la vidéo du chapitre ${c.chapitre || ''}, ${esc(c.titre.replace(/<[^>]+>/g, ''))} (${coursVideoDuree(c.video.duree)})" title="Regarder la vidéo du chapitre"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg>Vidéo</button>`;
+const coursVideoBouton = c => !c.video ? '' : `<button type="button" class="chapitre-video" data-cours-video="${c.id}" aria-haspopup="dialog" aria-label="Regarder la vidéo ${c.annexe ? 'de l’annexe' : `du chapitre ${c.chapitre || ''}`}, ${esc(c.titre.replace(/<[^>]+>/g, ''))} (${coursVideoDuree(c.video.duree)})" title="Regarder la vidéo du chapitre"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg>Vidéo</button>`;
 function ouvrirCoursVideo(c, declencheur) {
   const V = c.video, DUREE = V.duree, CHAP = V.reperes.map(([t, nom]) => ({ t, nom })), NB = CHAP.length - 1;   // le dernier repère est le bilan
   const base = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '/videos/' : ADRESSE_SITE + 'videos/';
@@ -4717,7 +4718,7 @@ function pageCours(chemin) {
 // Onglet replié d'un niveau dans la vue « Tous » de la page Cours, sur le modèle des UE de Licence.
 const CoursNiveauReplie = (n, liste, corps) => `<details class="ue niv-tous" data-niv="${n.id}" style="--accent: ${couleurUE({}, liste)}; --bande-ue: ${CoursBandeUE({}, liste)}"><summary class="ue-tete"><span class="ue-code"></span><span class="ue-titre">${n.titre}</span><span class="ue-info">${liste.length} ${liste.length > 1 ? 'chapitres' : 'chapitre'}</span><span class="ue-chevron" aria-hidden="true"></span></summary><div class="ue-corps">${corps}</div></details>`;
 // Ligne d'un chapitre dans les listes de la page Cours.
-const ligneChapitre = c => `<li style="--bande-ch: ${bandeChapitre(c)}"><a class="chapitre" href="#cours/${c.id}"><span class="num"><span>${c.chapitre || '·'}</span>${symboleChapitre(c)}</span><span><span class="ch-titre">${c.titre}</span>${c.resume ? `<span class="ch-resume">${c.resume.replace(/<\/?p>/g, ' ')}</span>` : ''}</span><span class="ch-theories">${(c.theories || []).map(miniTheorie).join('')}</span></a><span class="ch-etat">${statut(c.statut)}${coursVideoBouton(c)}</span></li>`;
+const ligneChapitre = c => `<li style="--bande-ch: ${bandeChapitre(c)}"><a class="chapitre" href="#cours/${c.id}"><span class="num"><span${c.annexe ? ' class="annexe"' : ''}>${c.annexe ? 'Annexe' : c.chapitre || '·'}</span>${symboleChapitre(c)}</span><span><span class="ch-titre">${c.titre}</span>${c.resume ? `<span class="ch-resume">${c.resume.replace(/<\/?p>/g, ' ')}</span>` : ''}</span><span class="ch-theories">${(c.theories || []).map(miniTheorie).join('')}</span></a><span class="ch-etat">${statut(c.statut)}${coursVideoBouton(c)}</span></li>`;
 // Niveaux de Licence : rangés par semestre, puis par UE (rubriques/cours.yaml, clé ues ; champ ue des chapitres).
 // Chaque UE est un onglet repliable, fermé au départ ; celles que l'on ouvre le restent pendant la visite.
 const coursUEOuvertes = new Set();   // UE dépliées pendant la visite (fermées au départ)
@@ -4738,7 +4739,7 @@ function coursNiveauParUE(n, liste, uesN, replie) {
 }
 function planUE(u, actif) {
   const lu = (R.cours?.cours || []).filter(c => c.ue === u.id);
-  return `<ol class="ue-plan">${lu.map(c => `<li><a href="#cours/${c.id}"${c.id === actif ? ' aria-current="page"' : ''}><span class="n">${c.chapitre}</span><span>${c.titre}</span></a></li>`).join('')}</ol>`;
+  return `<ol class="ue-plan">${lu.map(c => `<li><a href="#cours/${c.id}"${c.id === actif ? ' aria-current="page"' : ''}><span class="n${c.annexe ? ' annexe' : ''}">${c.annexe ? 'A' : c.chapitre}</span><span>${c.titre}</span></a></li>`).join('')}</ol>`;
 }
 function pageUE(u, tous) {
   const lu = tous.filter(c => c.ue === u.id);
@@ -4746,7 +4747,7 @@ function pageUE(u, tous) {
   h += `<div class="ue-actions">${lu[0] ? `<a class="bouton plein" href="#cours/${lu[0].id}">Commencer : chapitre 1 →</a>` : ''}${u.pdf_complet ? `<a class="bouton" href="${u.pdf_complet}" download>Le cours complet (PDF${u.pages ? `, ${u.pages} pages` : ''})</a>` : ''}${u.fiches ? `<a class="bouton" href="${u.fiches}" target="_blank" rel="noopener">Les fiches de synthèse (PDF, une page par chapitre)</a>` : ''}</div>`;
   h += `<div class="ue-grille"><ol class="chapitres carte">${lu.map(ligneChapitre).join('')}</ol><aside>`;
   const pre = (u.prerequis || []).map(id => tous.find(x => x.id === id)).filter(Boolean);
-  if (pre.length) h += `<div class="carte carte-avant"><h3 class="titre-bloc">À revoir avant l'UE</h3><ul class="cours-lies">${pre.map(x => `<li><a class="cours-lie" href="#cours/${x.id}"><span class="cl-lieu">${esc(niveauDe(x.niveau).titre)}${x.chapitre ? `, ch. ${x.chapitre}` : ''}</span><span class="cl-titre">${x.titre}</span></a></li>`).join('')}</ul></div>`;
+  if (pre.length) h += `<div class="carte carte-avant"><h3 class="titre-bloc">À revoir avant l'UE</h3><ul class="cours-lies">${pre.map(x => `<li><a class="cours-lie" href="#cours/${x.id}"><span class="cl-lieu">${esc(niveauDe(x.niveau).titre)}${x.chapitre ? `, ${x.annexe ? 'annexe' : 'ch. ' + x.chapitre}` : ''}</span><span class="cl-titre">${x.titre}</span></a></li>`).join('')}</ul></div>`;
   const autres = ((R.cours || {}).ues || []).filter(x => x.niveau === u.niveau && x.semestre === u.semestre && x.id !== u.id);
   if (autres.length) h += `<div class="carte"><h3 class="titre-bloc">Même semestre</h3><ul class="cours-lies">${autres.map(x => `<li><a class="cours-lie" href="#cours/ue/${x.id}"><span class="cl-lieu">${esc(x.code || '')}</span><span class="cl-titre">${x.titre}</span></a></li>`).join('')}</ul></div>`;
   h += `</aside></div><nav class="voisins"><span></span><a href="#cours">Tous les cours</a><span></span></nav>`;
@@ -4764,15 +4765,15 @@ function pageChapitre(c, tous) {
   const meme = tous.filter(x => ue ? x.ue === c.ue : x.niveau === c.niveau);
   const i = meme.indexOf(c), prec = meme[i - 1], suiv = meme[i + 1];
   const feuille = (R.exercices?.feuilles || []).find(f => f.id === c.exercices);
-  let h = tete(ue ? `${esc(niveauDe(c.niveau).titre)} · S${ue.semestre} · <a href="#cours/ue/${ue.id}" class="ue-ariane">${esc(ue.titre)}</a> · chapitre ${c.chapitre}` : `${esc(niveauDe(c.niveau).titre)}${c.chapitre ? ` · chapitre ${c.chapitre}` : ''}`, c.titre, c.resume || '<p class="vide-note">Résumé à venir.</p>');
+  let h = tete(ue ? `${esc(niveauDe(c.niveau).titre)} · S${ue.semestre} · <a href="#cours/ue/${ue.id}" class="ue-ariane">${esc(ue.titre)}</a> · ${chapNom(c)}` : `${esc(niveauDe(c.niveau).titre)}${c.chapitre ? ` · ${chapNom(c)}` : ''}`, c.titre, c.resume || '<p class="vide-note">Résumé à venir.</p>');
   if (!c.pdf) h += maquette('Le PDF de ce chapitre n\'est pas encore déposé ; il s\'affichera ici.');
   h += `<div class="lecture"><div class="lecteur carte">`;
   const actif = c.pdf ? '' : ' aria-disabled="true"';
   h += `<div class="lecteur-barre"><div class="groupe"><button type="button" class="bouton" data-pdf-pas="-1"${actif} aria-label="Page précédente">‹</button><span>page <span class="pdf-num">${c.pdf ? 1 : '—'}</span> / ${c.pages || '—'}</span><button type="button" class="bouton" data-pdf-pas="1"${actif} aria-label="Page suivante">›</button></div>`;
   if (c.pdf) h += `<div class="groupe pdf-cherche" role="search"><input type="search" class="pdf-q" placeholder="Chercher dans le PDF" aria-label="Chercher dans le PDF du chapitre" autocomplete="off" spellcheck="false"><span class="pdf-res" aria-live="polite"></span><button type="button" class="bouton" data-pdf-res="-1" aria-label="Résultat précédent" disabled>↑</button><button type="button" class="bouton" data-pdf-res="1" aria-label="Résultat suivant" disabled>↓</button></div>`;
-  h += `<div class="groupe"><a class="bouton"${c.pdf ? ` href="${c.pdf}" target="_blank" rel="noopener"` : actif}>Ouvrir le PDF</a>${c.pdf ? `<a class="bouton" href="${c.pdf}" download>Télécharger</a>` : ''}${aProposSignalBouton(`Cours › ${niveauDe(c.niveau).titre}${c.chapitre ? `, chapitre ${c.chapitre}` : ''} — ${c.titre}`, `${ADRESSE_SITE}cours/${c.id}/`)}${c.tex ? `<a class="bouton" href="${c.tex}" download>Source .tex</a>` : ''}${c.video ? `<button type="button" class="bouton chapitre-video-b" data-cours-video="${c.id}" aria-haspopup="dialog"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg>Vidéo</button>` : ''}</div></div>`;
+  h += `<div class="groupe"><a class="bouton"${c.pdf ? ` href="${c.pdf}" target="_blank" rel="noopener"` : actif}>Ouvrir le PDF</a>${c.pdf ? `<a class="bouton" href="${c.pdf}" download>Télécharger</a>` : ''}${aProposSignalBouton(`Cours › ${niveauDe(c.niveau).titre}${c.chapitre ? `, ${chapNom(c)}` : ''} — ${c.titre}`, `${ADRESSE_SITE}cours/${c.id}/`)}${c.tex ? `<a class="bouton" href="${c.tex}" download>Source .tex</a>` : ''}${c.video ? `<button type="button" class="bouton chapitre-video-b" data-cours-video="${c.id}" aria-haspopup="dialog"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg>Vidéo</button>` : ''}</div></div>`;
   h += c.pdf ? `<div class="lecteur-fond lecteur-pages" data-pdf="${c.pdf}"${c.niveau === 'python' || c.atelier ? ` data-cours-code="${c.id}"` : ''}><p class="vide-note">Chargement du PDF…</p></div>`
-    : `<div class="lecteur-fond"><div class="feuille-a4" aria-hidden="true"><div class="fa-titre">Chapitre ${c.chapitre || ''} — ${c.titre.replace(/<[^>]+>/g, '')}</div>${'<div class="fa-ligne"></div>'.repeat(4)}<div class="fa-cadre">${'<div class="fa-ligne"></div>'.repeat(3)}</div>${'<div class="fa-ligne"></div>'.repeat(6)}<div class="fa-note">Le PDF du chapitre s'affichera ici.</div></div></div>`;
+    : `<div class="lecteur-fond"><div class="feuille-a4" aria-hidden="true"><div class="fa-titre">${c.chapitre ? chapNom(c, true) : 'Chapitre'} — ${c.titre.replace(/<[^>]+>/g, '')}</div>${'<div class="fa-ligne"></div>'.repeat(4)}<div class="fa-cadre">${'<div class="fa-ligne"></div>'.repeat(3)}</div>${'<div class="fa-ligne"></div>'.repeat(6)}<div class="fa-note">Le PDF du chapitre s'affichera ici.</div></div></div>`;
   if (c.pdf) h += `<div class="lecteur-raccourci"><button type="button" data-vers-cote aria-label="Aller au sommaire, aux liens et aux exercices du chapitre">Sommaire et liens ↓</button></div>`;
   h += `</div><aside class="cote"><button type="button" class="cote-retour" data-vers-lecteur>↑ Revenir au PDF</button>`;
   h += `<div class="carte"><h3 class="titre-bloc">Sommaire</h3>${c.sommaire ? `<ol class="sommaire">${c.sommaire.map((x, i) => `<li>${c.pdf && c.sommaire_pages ? `<button type="button" class="vers-page" data-pdf-page="${c.sommaire_pages[i]}" title="Aller à la page ${c.sommaire_pages[i]} du PDF">${x}<span class="num-page">p. ${c.sommaire_pages[i]}</span></button>` : x}</li>`).join('')}</ol>` : '<p class="vide-note">Tiré du PDF une fois déposé.</p>'}</div>`;
@@ -4807,13 +4808,13 @@ function pageChapitre(c, tous) {
   const avantC = avant.map(id => tous.find(x => x.id === id)).filter(Boolean);
   if (avantC.length) {
     h += `<div class="carte carte-avant"><h3 class="titre-bloc">À revoir avant</h3><ul class="cours-lies">`;
-    for (const x of avantC) h += `<li><a class="cours-lie" href="#cours/${x.id}"><span class="cl-lieu">${esc(niveauDe(x.niveau).titre)}${x.chapitre ? `, ch. ${x.chapitre}` : ''}</span><span class="cl-titre">${x.titre}</span></a></li>`;
+    for (const x of avantC) h += `<li><a class="cours-lie" href="#cours/${x.id}"><span class="cl-lieu">${esc(niveauDe(x.niveau).titre)}${x.chapitre ? `, ${x.annexe ? 'annexe' : 'ch. ' + x.chapitre}` : ''}</span><span class="cl-titre">${x.titre}</span></a></li>`;
     h += `</ul></div>`;
   }
   const lies = coursLies(c, tous).filter(x => !avant.includes(x.id));
   if (lies.length) {
     h += `<div class="carte"><h3 class="titre-bloc">Chapitres liés</h3><ul class="cours-lies">`;
-    for (const x of lies) h += `<li><a class="cours-lie" href="#cours/${x.id}"><span class="cl-lieu">${esc(niveauDe(x.niveau).titre)}${x.chapitre ? `, ch. ${x.chapitre}` : ''}</span><span class="cl-titre">${x.titre}</span></a></li>`;
+    for (const x of lies) h += `<li><a class="cours-lie" href="#cours/${x.id}"><span class="cl-lieu">${esc(niveauDe(x.niveau).titre)}${x.chapitre ? `, ${x.annexe ? 'annexe' : 'ch. ' + x.chapitre}` : ''}</span><span class="cl-titre">${x.titre}</span></a></li>`;
     h += `</ul></div>`;
   }
   h += `<div class="carte"><h3 class="titre-bloc">Fichiers</h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${statut(c.statut)}${c.pdf ? `<a class="lien-simple" href="${c.pdf}" download style="font-size:13.5px">PDF${c.pages ? `, ${c.pages} pages` : ''}</a>` : '<span style="font-size:13px;color:var(--encre-2)">PDF</span>'}</div></div>`;
@@ -6790,6 +6791,8 @@ function CoursBandeUE(u, lu) {
   const d = lu.map(dom).filter(Boolean).filter((x, i, t) => i === 0 || x !== t[i - 1]);
   return !d.length ? 'var(--encre-2)' : d.length === 1 ? d[0] : `linear-gradient(to bottom, ${d.join(', ')})`;
 }
+// « chapitre 7 » ou « annexe » (champ annexe: true de rubriques/cours.yaml, 2 déc. 2026)
+function chapNom(c, maj) { return c.annexe ? (maj ? 'Annexe' : 'annexe') : `${maj ? 'Chapitre' : 'chapitre'} ${c.chapitre}`; }
 function symboleChapitre(c) {
   const dessin = SYM_DESSINS[SYM_CHAPITRES[c.id]];
   if (!dessin) return '';
@@ -7123,7 +7126,7 @@ function rgChercher() {
   const cours = (R.cours?.cours || []).filter(c => c.statut === 'depose').map(c => {
     const nv = niveauDe(c.niveau).titre || '';
     const det = `${nv} ${(c.sommaire || []).join(' ')} ${rgTexte(c.resume)}`;
-    return { s: rgNote(c.titre, det, mots, q), titre: rgTexte(c.titre), det: `${nv}${c.chapitre ? ` · chapitre ${c.chapitre}` : ''}`, href: `#cours/${c.id}` };
+    return { s: rgNote(c.titre, det, mots, q), titre: rgTexte(c.titre), det: `${nv}${c.chapitre ? ` · ${chapNom(c)}` : ''}`, href: `#cours/${c.id}` };
   });
   groupes.push(['cours', 'Cours', garder(cours, 4)]);
   const feuilles = (R.exercices?.feuilles || []).filter(f => f.statut === 'depose' && exosEnLigne(f)).map(f => {
@@ -7134,7 +7137,7 @@ function rgChercher() {
   const tc = [];
   for (const c of (R.cours?.cours || [])) for (const [t, pg, def] of TERMES_COURS[c.id] || []) {
     const sc = rgNote(t, '', mots, q); if (sc < 0) continue;
-    tc.push({ s: sc + (def ? 15 : 0), titre: t, det: `défini dans ${niveauDe(c.niveau).titre}${c.chapitre ? `, chapitre ${c.chapitre}` : ''} « ${rgTexte(c.titre)} », page ${pg}`, href: `#cours/${c.id}`, page: pg });
+    tc.push({ s: sc + (def ? 15 : 0), titre: t, det: `défini dans ${niveauDe(c.niveau).titre}${c.chapitre ? `, ${chapNom(c)}` : ''} « ${rgTexte(c.titre)} », page ${pg}`, href: `#cours/${c.id}`, page: pg });
   }
   groupes.push(['cours', 'Définis dans les cours', garder(tc, 5)]);
   groupes.push(['exercices', 'Feuilles d\'exercices', garder(feuilles, 4)]);
