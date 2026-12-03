@@ -549,3 +549,13 @@ Libellés `UE_COURT_PG` / `UE_MOYEN_PG` : `m1-s7-ac` « An. compl. », `m1-s7-ad
 sommaires de Première et Seconde refondus (me-, p-, s-) ; un seul lien faussé, `p-06:3` → `p-06:4`
 (« Cosinus et sinus d'un réel » passé au rang 4). `notes` fusionne désormais « les exercices X (UE) et
 l'exercice Y (UE) ».
+
+**Exercices d'Analyse, dualité et convergence (3 déc. 2026).** Les 181 exercices `f-m1-adc-01` à `08` reliés en
+deux lots, chacun relu : topologie et analyse fonctionnelle (agrég. externe §7, interne §9 : 13 + 9 points) ;
+analyse réelle, calcul intégral, Fourier (externe §5 et §9, interne §8 : 11 + 2 points). Les relectures ont
+rétabli trois exercices de prépa remplacés sans gain (ma-18-15, mp-08-57, mp-04-16 : règle, **un exercice de
+M1 ne chasse un exercice de prépa ou de L3 que s'il travaille nettement mieux le point**), retiré ceux qui se
+servent du résultat sans le travailler (série de Neumann pour le point fixe, complétude de $C_b$ admise, Baire
+hors programme de l'interne), ajouté la formule de Poisson à Fourier sur $\mathcal{S}$ et deux oublis. Sans
+exercice : agrég. externe 17 → 15 (équivalence des définitions de la compacité, espace de Schwartz) ; interne
+21 (restent le critère de Cauchy pour une limite et un point de séries de Fourier).
