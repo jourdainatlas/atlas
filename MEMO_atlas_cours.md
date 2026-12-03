@@ -1778,3 +1778,20 @@ G ⊃ D(G) ⊃ D²(G) ⊃ {1}), `racines3` (racines de X³ − 2 à 0°, 120°, 
 **3 déc., soir** : `annales_themes` de m1-tg-01 à 10 remplacés par les listes relues de la conversation Annales
 (ajouts `isometries-affines` au ch. 1, `corps-finis` au ch. 6, `corps` et `arithmetique-polynomes` au ch. 8,
 `racines-polynomes` au ch. 9, `corps` au ch. 10 ; `racines-polynomes` retiré du ch. 7).
+
+### 99. Chapitres hors programme : champ `hors_programme` (3 déc. 2026)
+
+Champ facultatif `hors_programme: "texte"` d'une entrée de `cours` dans cours.yaml. Il est employé pour mp-10 (produit
+scalaire hermitien, suites totales, polynômes orthogonaux) et mp-11 (séries de Fourier), retirés du programme de MP
+en 2021. Le texte affiché explique le retrait puis justifie la présence du chapitre : prolongement naturel du
+programme, notions souvent introduites et étudiées dans les sujets d'écrit et d'oral.
+Rendu (gabarit.html, fonctions `coursHPBadge` et `coursHPNote`, bloc CSS « Cours : chapitre hors programme ») :
+- **Liste des chapitres** (`ligneChapitre`, dans `.ch-etat`) et **cartes de feuilles** (`vueFeuillesCartes`, en fin
+  de `h3`) : bouton `.hp-badge` rond de 30 px contenant un triangle Attention (`--revoir` / `--revoir-fond`), avec une
+  bulle `.hp-bulle` au survol ou au focus. Sous 860 px, la bulle devient un bandeau fixe en bas de l'écran.
+- **Page du chapitre** (`pageChapitre`, juste après `tete(...)`) : encadré `.hp-note` en tirets ambrés.
+- **Centrage** : dans la pastille, le triangle est remonté de 2,265 px pour que le centre de son cercle circonscrit
+  (y = 14,59 dans la boîte 24) coïncide avec le centre de la pastille. Les trois sommets sont alors à 4,68 px du bord,
+  mesuré dans la page. Dans l'encadré, il n'est pas décalé.
+L'utilisateur n'a pas voulu signaler les passages hors programme internes aux autres chapitres (mp-03, 05, 12, 16).
+Non fait : les pages de lecture (lecture-cours.mjs) n'affichent pas le marqueur.
