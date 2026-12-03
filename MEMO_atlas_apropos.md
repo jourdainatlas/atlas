@@ -1252,3 +1252,5 @@ Décision de l'auteur : l'Index ne doit renvoyer qu'à des définitions. L'audit
 - **Non faits** : théorèmes nommés dans l'Index (fiches de l'édifice, intitulés des cours) ; sous-entrées pour les termes à qualificatif ; pluriel mot par mot et filtre au début des mots ; casse des initiales (« Développer »). Les définitions données dans un paragraphe, hors bloc Définition, n'ont plus de renvoi tant qu'une ligne `+ chapitre : terme` ne les rétablit pas.
 
 Retrait du 29 nov. (demande de l'auteur, le jour même) : les deux entrées « Toutes les feuilles d'exercices révisées » et « Cours relus et en partie réécrits » du §104 sont supprimées du fil. Ne pas les rétablir. La règle des révisions d'ensemble reste écrite ; l'auteur juge au cas par cas.
+
+Ajout du 3 déc. 2026 (demande et validation de l'auteur) : la section « Enseignements » de l'À propos dit que les cours de prépa et d'université s'inspirent de ceux que l'auteur a reçus pendant ses études, écrits à partir de ses notes. Les établissements ne sont pas répétés ici (ils figurent dans « Parcours ») ; aucun professeur n'est nommé.
