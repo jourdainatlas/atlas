@@ -1748,3 +1748,30 @@ suite sin(nx) est omise) », « ; les questions … sont la proposition N du cou
 retirés ; les renvois de questions sont gardés (« (questions 1 et 3) », « (d), (e), (f) », « (méthode de la question 2) »).
 Les 22 exercices de source « exercice composé » n'affichent pas de source.
 `annales` : les huit feuilles sont signalées par `construire.py` (« à relier ») pour la conversation Annales.
+
+### 98. M1, UE Théorie des groupes (S7) (3 déc. 2026)
+
+UE `m1-s7-tg` (« Théorie des groupes », semestre 7, 113 p., sans fiches), chapitres `m1-tg-01` à `10` : concepts
+fondamentaux ; homomorphismes et actions ; groupes finis et Sylow ; groupes symétriques et alternés ; résolubles et
+nilpotents ; extensions de corps ; corps de décomposition ; correspondance de Galois ; résolubilité par radicaux ;
+règle et compas. PDF `documents/cours/m1/theorie_des_groupes_chapNN_<slug>.pdf` (PDF `…_apercu` reçus, renommés),
+cours complet `documents/ue/m1/theorie_des_groupes_cours_complet.pdf`. Mêmes conventions qu'aux §59, §92, §96 (titres
+longs, sommaires = `\section`, pages relevées sur les titres de 14,3 pt, résumés d'après les bilans, sans introduction
+historique). Admis signalés : théorème de Steinitz (Zorn ⋆, ch. 6), transcendance de π (Lindemann, ch. 10). Théories :
+`a-*`, `gs-*`, `gf-*`, `jh-*`, `hu-derive`, `v-permutations`, `pol-gauss`, `pol-eisenstein`, `o-zorn`, `gc-*`,
+`h90-kummer` (l'édifice n'a pas de nœud pour les groupes nilpotents). Prérequis de l'UE [mp-01, l3-sa-01, l3-sa-07] ;
+« À revoir avant » par chapitre (ma, mp, l3). Liens vers ma-11, ma-17, mp-01, l3-sa-*, m-galois. `annales_themes`
+provisoires (groupes, groupes-cycliques, groupe-symetrique, actions-groupes, corps, galois, corps-finis,
+polynomes-cyclotomiques, racines-unite, constructibles…), à relire par la conversation Annales. Aucune activité.
+**Termes** : 8 exclusions (pour tout/tous, scindé sur, adjoignant, racines, -transitivement) ; rétablis par `+` :
+permutation impaire, action linéaire, classe de conjugaison, centralisateur, prolongement, résolvantes de Lagrange et
+cubique, et les termes coupés par une formule en tête (« $p$-groupe » lu « -groupe »), qui n'entrent qu'avec `+` **et**
+un libellé : p-groupe, p-sous-groupe (de Sylow), p-Sylow, k-cycle, (n − 2)-transitif, k-plongement, K-automorphisme,
+racines n-ièmes de l'unité. 53 libellés d'homonymes (mêmes libellés que l3-sa-01 et m-galois pour ordre, cycle,
+longueur, support, paire, conjugué, degré, finie, radicale). Nouveauté du 3 déc.
+Symboles validés le 3 déc. (toutes variantes A) : repris `permutation` (ch. 4) et `tour` (ch. 6) ; nouveaux `classes`
+(quatre classes de même taille, H en f1), `rotationtri` (triangle équilatéral et rotation d'un tiers de tour, flèche
+tangente calculée), `sylow` (trois ellipses conjuguées par rotation de 120° passant par le neutre), `emboites` (suite
+G ⊃ D(G) ⊃ D²(G) ⊃ {1}), `racines3` (racines de X³ − 2 à 0°, 120°, 240°), `treillis` (corps intermédiaires de
+ℚ(√2, √3)), `radical` (signe √, sujet du chapitre) et `compas` (Euclide I.1 : A, B, cercles de rayon AB, C calculé).
+Écartées : `loi`, `morphisme`, `cycles`, `unite`. Générateur : scratchpad `tg/sym/sym.py`.
