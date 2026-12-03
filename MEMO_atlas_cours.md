@@ -1733,3 +1733,18 @@ de ℓ₄, contour, et de ℓ₄/₃, aplat, polaires l'une de l'autre, vérifi�
 sinusoïdes déphasées 0,5 + 0,32 sin(2πx + kπ/2) dans un cadre : famille bornée et équicontinue), `bosse` (ch. 7 :
 exp(−1/(1 − t²)) et son support), `echelon` (ch. 8 : Heaviside, saut en pointillés). Écartées : `hyperplan` et
 `separation` (ch. 5), `bernstein`, `tube` et `dini` (ch. 6), `dirac` et `echelondirac` (ch. 8). Générateur : scratchpad `adc/sym.py`.
+
+### 97. Exercices de l'UE Analyse, dualité et convergence (M1) (3 déc. 2026)
+
+Huit feuilles `f-m1-adc-01` à `f-m1-adc-08` (40, 15, 15, 28, 33, 17, 15, 18 exercices : 181 ; 16 figures), reçues en deux
+envois (chapitres 1 à 5, puis 6 à 8), converties par `tex2exos.py` avec `outils/meta_m1_adc_01.py` à `08.py` (nœuds
+`me-*`, `gd-*`, `f-*`, `lp-*`, `fc-*`, `fo-*`, `ds-*` ; notions des chapitres et du lexique), PDF
+`documents/exercices/m1/analyse_dualite_convergence_chapNN_<slug>_{enonce,corrige}.pdf` (PDF `…_apercu` reçus, renommés ;
+mêmes slugs que les cours). Titres des feuilles = titres des chapitres. Champ `exercices` des chapitres `m1-adc-0N`,
+nouveauté du 3 déc., `exercices_cours.py` relancé, 8 images d'aperçu. Aucun avertissement de conversion ; le paragraphe
+de notations n'est pas repris (§37).
+**Sources** : comme au §95, les parenthèses et compléments d'adaptation (« (énoncé complété) », « (… admis) », « (la
+suite sin(nx) est omise) », « ; les questions … sont la proposition N du cours », « (indices harmonisés …) »…) ont été
+retirés ; les renvois de questions sont gardés (« (questions 1 et 3) », « (d), (e), (f) », « (méthode de la question 2) »).
+Les 22 exercices de source « exercice composé » n'affichent pas de source.
+`annales` : les huit feuilles sont signalées par `construire.py` (« à relier ») pour la conversation Annales.
