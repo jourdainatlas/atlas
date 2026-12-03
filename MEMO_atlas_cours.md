@@ -1775,3 +1775,6 @@ tangente calculée), `sylow` (trois ellipses conjuguées par rotation de 120° p
 G ⊃ D(G) ⊃ D²(G) ⊃ {1}), `racines3` (racines de X³ − 2 à 0°, 120°, 240°), `treillis` (corps intermédiaires de
 ℚ(√2, √3)), `radical` (signe √, sujet du chapitre) et `compas` (Euclide I.1 : A, B, cercles de rayon AB, C calculé).
 Écartées : `loi`, `morphisme`, `cycles`, `unite`. Générateur : scratchpad `tg/sym/sym.py`.
+**3 déc., soir** : `annales_themes` de m1-tg-01 à 10 remplacés par les listes relues de la conversation Annales
+(ajouts `isometries-affines` au ch. 1, `corps-finis` au ch. 6, `corps` et `arithmetique-polynomes` au ch. 8,
+`racines-polynomes` au ch. 9, `corps` au ch. 10 ; `racines-polynomes` retiré du ch. 7).
