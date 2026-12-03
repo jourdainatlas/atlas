@@ -559,3 +559,20 @@ servent du résultat sans le travailler (série de Neumann pour le point fixe, c
 hors programme de l'interne), ajouté la formule de Poisson à Fourier sur $\mathcal{S}$ et deux oublis. Sans
 exercice : agrég. externe 17 → 15 (équivalence des définitions de la compacité, espace de Schwartz) ; interne
 21 (restent le critère de Cauchy pour une limite et un point de séries de Fourier).
+
+**Théorie des groupes de M1 (3 déc. 2026).** UE `m1-tg-01` à `10` (cours seuls ; libellés « Th. groupes »,
+« Théorie des groupes »). Deux lots, chacun relu. *Groupes* (ch. 01-05 ; agrég. externe « Groupes », interne
+« Groupes et géométrie », CAPES et bac+3 « Groupes ») : 15 + 5 + 1 + 1 points ; la relecture a rétabli
+m-galois là où il démontre déjà (ordre, Lagrange, groupes cycliques), remis les **polytopes réguliers en « à
+venir »** (m1-tg-01:3 ne traite que les polygones, $D_n$ : décision de l'auteur du 21 nov. maintenue) et
+ajouté deux oublis ; actions de groupes au CAPES : aucun cours plus élémentaire (l3-gt-04:5 ne traite que les
+actions par homéomorphismes). *Corps et Galois* (ch. 06-10 ; externe « Anneaux, corps et polynômes », interne
+« Algèbre générale ») : 1 + 1 points seulement (Frobenius générateur de Gal($\mathbb{F}_q$), $U_d \subset U_n$),
+l3-sa et m-galois démontrant déjà le reste (Steinitz y est démontré, admis en m1-tg). Listes `annales_themes`
+proposées (relues) : 01 `[groupes, groupes-cycliques, groupe-symetrique, isometries-affines]`, 02 et 03
+`[groupes, actions-groupes]`, 04 `[groupe-symetrique, groupes]`, 05 `[groupes]`, 06 `[corps,
+arithmetique-polynomes, corps-finis]`, 07 `[corps]`, 08 `[galois, corps-finis, corps, arithmetique-polynomes]`,
+09 `[galois, polynomes-cyclotomiques, racines-unite, racines-polynomes]`, 10 `[constructibles,
+polynomes-cyclotomiques, corps]`. Une trentaine de synonymes ajoutés (nilpotent, Jordan-Hölder, produit
+semi-direct, équation aux classes, Burnside (formule), corps parfait, Kummer, Cardan, Ferrari…) ; refusés :
+« automorphisme intérieur » seul (algèbres), « théorème de Cayley » (Cayley-Hamilton), « lemme de Burnside ».
