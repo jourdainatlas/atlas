@@ -12,6 +12,17 @@
 <link rel="stylesheet" href="/polices/polices.css">
 <style>
 /*KATEX*/
+
+/* Cours : chapitre hors programme */
+.hp-badge { position: relative; font: 600 10.5px/1 var(--sans, system-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--revoir); background: var(--revoir-fond); border: 1px dashed var(--revoir); border-radius: 8px 2px 8px 2px; padding: 5px 7px; cursor: help; white-space: nowrap; }
+.hp-badge::after { content: " ⓘ"; letter-spacing: 0; }
+.hp-badge.hp-fixe { cursor: default; display: inline-block; }
+.hp-badge.hp-fixe::after { content: none; }
+.hp-bulle { display: none; position: absolute; z-index: 30; right: 0; top: calc(100% + 8px); width: min(300px, 78vw); padding: 10px 12px; font: 400 13px/1.45 var(--sans, system-ui); letter-spacing: 0; text-transform: none; color: var(--encre); background: var(--surface); border: 1px solid var(--revoir); border-radius: 8px; box-shadow: 0 6px 20px var(--ombre, rgba(0,0,0,.15)); text-align: left; white-space: normal; }
+.hp-badge:hover .hp-bulle, .hp-badge:focus .hp-bulle, .hp-badge:focus-within .hp-bulle { display: block; }
+@media (max-width: 860px) { .hp-bulle { position: fixed; left: 16px; right: 16px; top: auto; bottom: 16px; width: auto; font-size: 14px; } }
+.hp-note { display: flex; gap: 12px; align-items: flex-start; margin: 4px 0 18px; padding: 12px 14px; background: var(--revoir-fond); border: 1px dashed var(--revoir); border-radius: 10px; }
+.hp-note p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--encre); }
 </style>
 <style>
 /* Mise en page : un plan de l'édifice à gauche, qu'on lit de bas en haut comme une
@@ -4718,7 +4729,10 @@ function pageCours(chemin) {
 // Onglet replié d'un niveau dans la vue « Tous » de la page Cours, sur le modèle des UE de Licence.
 const CoursNiveauReplie = (n, liste, corps) => `<details class="ue niv-tous" data-niv="${n.id}" style="--accent: ${couleurUE({}, liste)}; --bande-ue: ${CoursBandeUE({}, liste)}"><summary class="ue-tete"><span class="ue-code"></span><span class="ue-titre">${n.titre}</span><span class="ue-info">${liste.length} ${liste.length > 1 ? 'chapitres' : 'chapitre'}</span><span class="ue-chevron" aria-hidden="true"></span></summary><div class="ue-corps">${corps}</div></details>`;
 // Ligne d'un chapitre dans les listes de la page Cours.
-const ligneChapitre = c => `<li style="--bande-ch: ${bandeChapitre(c)}"><a class="chapitre" href="#cours/${c.id}"><span class="num"><span${c.annexe ? ' class="annexe"' : ''}>${c.annexe ? 'Annexe' : c.chapitre || '·'}</span>${symboleChapitre(c)}</span><span><span class="ch-titre">${c.titre}</span>${c.resume ? `<span class="ch-resume">${c.resume.replace(/<\/?p>/g, ' ')}</span>` : ''}</span><span class="ch-theories">${(c.theories || []).map(miniTheorie).join('')}</span></a><span class="ch-etat">${statut(c.statut)}${coursVideoBouton(c)}</span></li>`;
+// Cours : chapitre hors programme (champ « hors_programme » de cours.yaml), pastille avec bulle au survol ou au toucher
+const coursHPBadge = c => c.hors_programme ? `<button type="button" class="hp-badge" aria-label="Hors programme. ${esc(c.hors_programme)}"><span aria-hidden="true">Hors programme</span><span class="hp-bulle" role="tooltip">${esc(c.hors_programme)}</span></button>` : '';
+const coursHPNote = c => c.hors_programme ? `<div class="hp-note"><span class="hp-badge hp-fixe" aria-hidden="true">Hors programme</span><p>${esc(c.hors_programme)}</p></div>` : '';
+const ligneChapitre = c => `<li style="--bande-ch: ${bandeChapitre(c)}"><a class="chapitre" href="#cours/${c.id}"><span class="num"><span${c.annexe ? ' class="annexe"' : ''}>${c.annexe ? 'Annexe' : c.chapitre || '·'}</span>${symboleChapitre(c)}</span><span><span class="ch-titre">${c.titre}</span>${c.resume ? `<span class="ch-resume">${c.resume.replace(/<\/?p>/g, ' ')}</span>` : ''}</span><span class="ch-theories">${(c.theories || []).map(miniTheorie).join('')}</span></a><span class="ch-etat">${statut(c.statut)}${coursHPBadge(c)}${coursVideoBouton(c)}</span></li>`;
 // Niveaux de Licence : rangés par semestre, puis par UE (rubriques/cours.yaml, clé ues ; champ ue des chapitres).
 // Chaque UE est un onglet repliable, fermé au départ ; celles que l'on ouvre le restent pendant la visite.
 const coursUEOuvertes = new Set();   // UE dépliées pendant la visite (fermées au départ)
@@ -4766,6 +4780,7 @@ function pageChapitre(c, tous) {
   const i = meme.indexOf(c), prec = meme[i - 1], suiv = meme[i + 1];
   const feuille = (R.exercices?.feuilles || []).find(f => f.id === c.exercices);
   let h = tete(ue ? `${esc(niveauDe(c.niveau).titre)} · S${ue.semestre} · <a href="#cours/ue/${ue.id}" class="ue-ariane">${esc(ue.titre)}</a> · ${chapNom(c)}` : `${esc(niveauDe(c.niveau).titre)}${c.chapitre ? ` · ${chapNom(c)}` : ''}`, c.titre, c.resume || '<p class="vide-note">Résumé à venir.</p>');
+  h += coursHPNote(c);
   if (!c.pdf) h += maquette('Le PDF de ce chapitre n\'est pas encore déposé ; il s\'affichera ici.');
   h += `<div class="lecture"><div class="lecteur carte">`;
   const actif = c.pdf ? '' : ' aria-disabled="true"';
