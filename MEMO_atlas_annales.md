@@ -576,3 +576,13 @@ arithmetique-polynomes, corps-finis]`, 07 `[corps]`, 08 `[galois, corps-finis, c
 polynomes-cyclotomiques, corps]`. Une trentaine de synonymes ajoutés (nilpotent, Jordan-Hölder, produit
 semi-direct, équation aux classes, Burnside (formule), corps parfait, Kummer, Cardan, Ferrari…) ; refusés :
 « automorphisme intérieur » seul (algèbres), « théorème de Cayley » (Cayley-Hamilton), « lemme de Burnside ».
+
+**Exercices de Théorie des groupes (4 déc. 2026).** Les 167 exercices `f-m1-tg-01` à `10` reliés en deux lots,
+chacun relu. *Groupes* (feuilles 01-05 ; externe « Groupes » et « Géométries », interne « Groupes et géométrie »,
+CAPES et bac+3) : 14 + 9 + 1 + 1 points ; relecture : ordre, un exercice hors programme de l'interne retiré
+(produit semi-direct), un oubli au bac+3. *Corps et Galois* (feuilles 06-10, et 01-05 pour l'« Algèbre générale »
+de l'interne) : 10 + 5 points ; relecture : m-galois-31 remis (Frobenius) pour qu'il reste relié, ma-12-41 rétabli
+à l'interne (l'exercice de M1 était trop difficile pour ce concours). **Polytopes réguliers** (externe 1/0/10) :
+ils ne sont plus « à venir » : les exercices 4.14 (tétraèdre) et 4.15 (cube, octaèdre) déterminent les groupes
+d'isométries par les actions ; la note dit qu'aucun cours ne le fait et que le dodécaèdre et l'icosaèdre ne sont
+pas traités. Bilan : agrég. externe 7 « à venir », 13 sans exercice ; interne 14 et 21.
