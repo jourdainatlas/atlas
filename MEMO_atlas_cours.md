@@ -1795,3 +1795,22 @@ Rendu (gabarit.html, fonctions `coursHPBadge` et `coursHPNote`, bloc CSS « Cour
   mesuré dans la page. Dans l'encadré, il n'est pas décalé.
 L'utilisateur n'a pas voulu signaler les passages hors programme internes aux autres chapitres (mp-03, 05, 12, 16).
 Non fait : les pages de lecture (lecture-cours.mjs) n'affichent pas le marqueur.
+
+### 100. Exercices de l'UE Théorie des groupes (M1) (4 déc. 2026)
+
+Dix feuilles `f-m1-tg-01` à `f-m1-tg-10` (10, 38, 14, 25, 14, 20, 9, 23, 9, 5 exercices : 167 ; 29 figures), reçues en
+trois envois, converties par `tex2exos.py` avec `outils/meta_m1_tg_01.py` à `10.py` (nœuds `a-*`, `gs-*`, `gf-*`,
+`jh-*`, `hu-derive`, `v-permutations`, `gc-*`, `h90-kummer`, `pol-eisenstein`, `pol-symetriques`, `ac-resultant` ;
+notions des chapitres), PDF `documents/exercices/m1/theorie_des_groupes_chapNN_<slug>_{enonce,corrige}.pdf` (PDF
+`…_apercu` reçus, renommés ; mêmes slugs que les cours). Titres des feuilles = titres des chapitres. Champ `exercices`
+des chapitres `m1-tg-NN`, nouveauté du 4 déc., `exercices_cours.py` relancé, 10 images d'aperçu et la page de niveau.
+Aucun avertissement de conversion ; le paragraphe de notations n'est pas repris (§37).
+**Énoncé 8** : trois lignes du .tex commençaient par « oindent\… » (un `\n` de `\noindent` changé en saut de ligne par un
+script) : la notation, et les intertitres A et B de l'exercice 16. Le PDF imprime ce mot parasite ; la conversion a été
+faite sur une copie corrigée (`\noindent`), et le site ne le montre pas. Signalé à l'auteur pour le .tex et le PDF.
+**Sources** : notes d'adaptation retirées comme aux §95 et §97 (« (placé ici : … ) », « (le contre-exemple de la source
+… remplacé …) », « (formulation … précisée) », « (identiques) », « (la lettre ρ … lue comme j) »…) ; les renvois de
+questions sont gardés. Les cinq exercices du chapitre 10 (« Exercice composé ») n'ont pas de source affichée : 162 sources.
+Contrôles : mots des énoncés et corrigés contre les PDF (seuls en-têtes, notations, coupures et textes de formules) ;
+rendu à 390 px des 167 exercices, corrigés déroulés : aucune erreur KaTeX ni débordement ; 29 figures relues en sombre.
+`annales` : les dix feuilles sont signalées « à relier » par `construire.py` pour la conversation Annales.
