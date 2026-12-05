@@ -612,3 +612,18 @@ n'est plus « à venir ». *Formes quadratiques, symplectique* (feuilles 07-10) 
 lue sur une décomposition orthogonale plutôt qu'une réduction de Gauss, SU(n) relié à l'exercice de L3 qui en établit
 compacité et connexité, notes de SU(E) corrigées ; la génération de SO(E) par les retournements (interne) reste sans
 exercice accessible. Bilan : agrég. externe 5 « à venir », 8 sans exercice ; interne 12 et 20.
+
+**Mathématiques avancées de M1 ; thème `produit-tensoriel` (5 déc. 2026).** UE `m1-mav-01` à `06` (cours seuls ; libellés
+« Math. av. », « Mathématiques avancées »). Deux lots, chacun relu. *Fondements* (ch. 01, 04, 05, 06 ; externe algèbre
+linéaire, analyse réelle, topologie ; interne ensembles et logique, analyse, topologie ; CAPES et bac+3 raisonnement, réels,
+dénombrement) : 4 + 6 + 2 points ; la relecture a remis l3-cd-01:6 en tête de la complétude (ℝ donné avec la borne
+supérieure, comme au programme), gardé le M1 en tête du corps ℝ (ma-07:2 l'admet) et des constructions de ℕ, ℤ, ℚ au
+CAPES (aucun cours plus élémentaire), choix signalé ⋆ dans les notes. *Arithmétique* (ch. 02, 03 ; externe « Anneaux »,
+interne « Algèbre générale », CAPES inchangés) : 3 + 5 points ; Frac(ℤ) = ℚ démontré en l3-sa-01:5 préféré à m1-mav-01:7.
+Synonymes : axiome du choix, Zorn (`denombrabilite`), Peano, récurrence forte, segments emboîtés, construction de ℝ,
+coupures de Dedekind (`suites`), base de Hamel, construction de ℚ et ℤ ; « complétude » seul (NP-complétude) remplacé
+par « complétude d'un espace normé ». *Thème `produit-tensoriel`* (accord de l'auteur, 5 déc.) : fin de
+`espaces-vectoriels`, nœuds `ku-tenseur`, `v-dimension`, `v-dual`, `v-matrices` ; « produit de Kronecker » retiré de
+`matrices-blocs` ; posé en principal sur agrégation 2017 IV, X MP A 2021 partie 4, Centrale M065 partie A, en secondaire
+sur Mines MP 1 2013 A, ENS MPI C 2019 II, CAPES 2022 I, Mines-Ponts 2020 MP-1, PSI-1, PC-1 partie II (proposition et
+relecture sur les textes ; $M^{\otimes p}$ d'e3a PC 2016 écarté : puissance de Hadamard). 9 sujets trouvés.
