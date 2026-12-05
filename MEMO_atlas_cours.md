@@ -1918,3 +1918,10 @@ quatre niveaux, ch. 5), `choix` (un élément choisi dans chacun de trois ensemb
 Écartés : `ford` (cercles de Ford, calculés, tangences vérifiées), `cauchy` (réduites de √2), `segments`, `zorn`
 (scratchpad `mav/sym`). Six images d'aperçu fabriquées. Rendu vérifié (page de l'UE, chapitres ; clair, sombre, 390 px).
 La branche distante `ue-mav` n'a pas pu être supprimée (refus 403) : à supprimer à la main sur GitHub.
+
+### 108. Thèmes d'annales relus de l'UE Mathématiques avancées ; produit tensoriel (5 déc. 2026, soir)
+
+Listes `annales_themes` de m1-mav-01 à 06 remplacées par celles de la conversation Annales : ajouts `relations-binaires`
+et `rationnels-decimaux` (ch. 1), `irrationalite` (ch. 3, `fractions-continues` retiré), `densite` (ch. 4), `banach`,
+`espaces-vectoriels`, `anneaux`, `relations-binaires` (ch. 6, `dualite` retiré). Le thème `produit-tensoriel` ayant été
+créé, m1-meq-02 passe à [algebres, produit-tensoriel] (point en attente du §104). Ids vérifiés par la construction.
