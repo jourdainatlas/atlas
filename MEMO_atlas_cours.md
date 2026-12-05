@@ -1854,3 +1854,10 @@ surdiagonale f3), `hyperboles` (ch. 7 : xy = ±18, asymptotes isotropes en point
 x et τ(x) symétriques, calculés), `sylvester` (ch. 9 : ellipse 9 × 5,2 et hyperbole x² − y² = 4,2²), `symplectique`
 (ch. 10 : parallélogramme de u et v, flèche d'orientation). Écartées : `monomial`, `otimes` (⊗), `blocsdiag`, `ellipse`.
 Générateur : scratchpad `meq/sym/sym.py`. Préparé sur la branche `ue-meq`.
+
+### 103. M1, Analyse, dualité et convergence : chapitres 2, 3 et 5 révisés (5 déc. 2026)
+
+PDF remplacés ; texte inchangé (mêmes mots, hors titres courants), même nombre de pages, blocs déplacés. Pages de début
+des sections relevées sur les numéros à 14,3 pt : m1-adc-02 [1, 2, 3, 4, 7, 8, 12], m1-adc-03 [1, 2, 3, 4, 5, 8, 9, 10, 12],
+m1-adc-05 [1, 2, 4, 5, 5, 7, 8, 10, 12]. Cours complet de l'UE refusionné (101 p.). Termes identiques ;
+`exercices_cours.py` relancé pour les trois feuilles (7 rattachements changés).
