@@ -1890,3 +1890,12 @@ caractères…) »…), renvois de questions gardés. Les 19 exercices « exerci
 Contrôles : mots contre les PDF (rien sur le site qui ne soit dans le PDF ; côté PDF, en-têtes, notations et textes de
 formules) ; rendu à 390 px des 119 exercices, corrigés déroulés : aucune erreur ni débordement.
 `annales` : les dix feuilles sont signalées « à relier » pour la conversation Annales.
+
+### 106. Cours M1 « sans notes » (5 déc. 2026)
+
+L'auteur a renvoyé 22 PDF de M1 (Analyse, dualité et convergence ch. 4, 5, 7, 8 ; Modules et espaces quadratiques ch. 1 à
+10 ; Théorie des groupes ch. 1 à 8) où les remarques qui renvoyaient à ses notes manuscrites (« Les notes écrivent… »,
+« coquille des notes ») sont reformulées sans elles. Même nombre de pages et mêmes pages de début de section ; résumés et
+sommaires inchangés (aucun ne citait les notes). PDF remplacés, cours complets des trois UE refusionnés (101, 103, 113 p.).
+Termes : 21 PDF relus, seul changement « pfaffien » (m1-meq-10) désormais reconnu comme défini (la ligne `+` reste, sans
+effet). `exercices_cours.py` relancé pour les 22 feuilles (6 rattachements changés).
