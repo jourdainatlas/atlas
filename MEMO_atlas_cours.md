@@ -1872,3 +1872,21 @@ critère d'Euler), `determinants` et `connexite` (ch. 10). Ids vérifiés par la
 Remarque transmise à l'auteur pour la conversation des .tex : le corrigé de l'exercice 14 de f-m1-tg-04 (isométries du
 tétraèdre) utilise sans le dire qu'une isométrie de l'espace est affine (citer Licence 3 – Géométrie différentielle,
 ch. 1, section 5, proposition 8). Rien n'est modifié ici.
+
+### 105. Exercices de l'UE Modules et espaces quadratiques (M1) (5 déc. 2026)
+
+Dix feuilles `f-m1-meq-01` à `f-m1-meq-10` (14, 10, 11, 12, 10, 20, 10, 11, 11, 10 exercices : 119 ; aucune figure),
+reçues en une archive, converties par `tex2exos.py` avec `outils/meta_m1_meq_01.py` à `10.py` (nœuds `a-module`, `md-*`,
+`ac-*`, `ku-tenseur`, `rd-*`, `rp-*`, `fq-*`, `eu-*`, `gs-corps-finis`, `v-formes-alternees`, `v-det-matrice` ; notions
+des chapitres), PDF `documents/exercices/m1/modules_espaces_quadratiques_chapNN_<slug>_{enonce,corrige}.pdf` (PDF
+`…_apercu` reçus, renommés ; mêmes slugs que les cours). Titres des feuilles = titres des chapitres. Champ `exercices`
+des chapitres, nouveauté du 5 déc., `exercices_cours.py` relancé, 10 images d'aperçu. Aucun avertissement de conversion ;
+le paragraphe de notations n'est pas repris (§37).
+**Sources** : « liste N (2016) » donnait « 2016, feuille N » par la règle du §78 (l'attribution n'est ici qu'une année) :
+réécrit « feuille N (2016) », de même « feuille 2 (2021) » ; point final retiré. Notes d'adaptation retirées comme aux §95,
+§97, §100 (« (énoncé sur C dans la source, valable sur tout corps) », « (rendue autonome…) », « (reformulé sans les
+caractères…) »…), renvois de questions gardés. Les 19 exercices « exercice composé (…) » n'affichent pas de source :
+100 sources sur 119. À la prochaine reconversion, refaire ces retouches (script du scratchpad `meqx`).
+Contrôles : mots contre les PDF (rien sur le site qui ne soit dans le PDF ; côté PDF, en-têtes, notations et textes de
+formules) ; rendu à 390 px des 119 exercices, corrigés déroulés : aucune erreur ni débordement.
+`annales` : les dix feuilles sont signalées « à relier » pour la conversation Annales.
