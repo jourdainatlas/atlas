@@ -602,3 +602,13 @@ Cartan-Dieudonné, base symplectique, lagrangien, Siegel (demi-espace), pfaffien
 irréductible, module libre, base adaptée, diviseurs élémentaires, forme normale de Frobenius… ; refusés : « Witt »,
 « Siegel », « lagrangien », « signature », « renversement », « demi-tour », « forme de Frobenius » seuls.
 Téléphone : le nom en gras d'une pastille de cours peut passer à la ligne (`.pg-cours b`, noms d'UE longs).
+
+**Exercices de Modules et espaces quadratiques (5 déc. 2026).** Les 119 exercices `f-m1-meq-01` à `10` reliés en deux
+lots, chacun relu. *Modules, réduction, représentations* (feuilles 01-06, et 07-09 pour le bloc des formes
+quadratiques de l'interne) : 18 + 7 points ; relecture : retraits d'exercices propres aux modules qui deviennent vides
+sur un corps (quotient $M/IM$) ou qui ne font qu'employer la base duale, ordre de difficulté, un oubli (isométries
+du tétraèdre par les caractères, joint aux polytopes réguliers). La transposée d'une application linéaire (externe)
+n'est plus « à venir ». *Formes quadratiques, symplectique* (feuilles 07-10) : 17 + 5 points ; relecture : signature
+lue sur une décomposition orthogonale plutôt qu'une réduction de Gauss, SU(n) relié à l'exercice de L3 qui en établit
+compacité et connexité, notes de SU(E) corrigées ; la génération de SO(E) par les retournements (interne) reste sans
+exercice accessible. Bilan : agrég. externe 5 « à venir », 8 sans exercice ; interne 12 et 20.
