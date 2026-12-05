@@ -1899,3 +1899,22 @@ L'auteur a renvoyé 22 PDF de M1 (Analyse, dualité et convergence ch. 4, 5, 7, 
 sommaires inchangés (aucun ne citait les notes). PDF remplacés, cours complets des trois UE refusionnés (101, 103, 113 p.).
 Termes : 21 PDF relus, seul changement « pfaffien » (m1-meq-10) désormais reconnu comme défini (la ligne `+` reste, sans
 effet). `exercices_cours.py` relancé pour les 22 feuilles (6 rattachements changés).
+
+### 107. UE Mathématiques avancées (M1, semestre 8) (5 déc. 2026)
+
+Première UE du S8, `m1-s8-mav` (prérequis ma-01, ma-07, ma-12), six chapitres reçus en PDF et .tex :
+`documents/cours/m1/mathematiques_avancees_chapNN_<slug>.pdf` (01 entiers_naturels 16 p., 02 nombres_premiers 10,
+03 rationnels 13, 04 reels 12, 05 borne_superieure 8, 06 axiome_du_choix 9) ; cours complet fusionné
+`documents/ue/m1/mathematiques_avancees_cours_complet.pdf` (68 p.). Fiches `m1-mav-01` à `06` dans `rubriques/cours.yaml`
+(sommaire et `sommaire_pages` d'après les titres de section, théories, notions, liens, `annales_themes` provisoires).
+Résumés : le choix dénombrable du ch. 1 est dit reporté au ch. 6 ; le ch. 2 dit admis le théorème des nombres premiers et
+Gauss–Wantzel ; le ch. 6 porte ⋆ et dit admis le modèle de Feferman–Lévy. Prérequis par chapitre dans
+`cours-prerequis.yaml`, activité `limite-suite` reliée à m1-mav-04, nouveauté du 5 déc.
+Index : une trentaine d'alias `m1-mav-*` ; exclusion « pour tout » (ch. 1) ; restaurés `+` « arbre de stern-brocot »,
+« archimédienne », « de cauchy » (alias « suite de Cauchy de rationnels »).
+Symboles validés sur planche (branche `ue-mav`, fusionnée) : nouveaux dessins `successeur` (0 → 1 → 2, ch. 1), `crible`
+(1 à 25, premiers pleins, ch. 2), `sternbrocot` (arbre binaire à trois niveaux, ch. 3), `cantor` (ensemble triadique sur
+quatre niveaux, ch. 5), `choix` (un élément choisi dans chacun de trois ensembles, ch. 6) ; ch. 4 reprend `convergence`.
+Écartés : `ford` (cercles de Ford, calculés, tangences vérifiées), `cauchy` (réduites de √2), `segments`, `zorn`
+(scratchpad `mav/sym`). Six images d'aperçu fabriquées. Rendu vérifié (page de l'UE, chapitres ; clair, sombre, 390 px).
+La branche distante `ue-mav` n'a pas pu être supprimée (refus 403) : à supprimer à la main sur GitHub.
