@@ -1861,3 +1861,14 @@ PDF remplacés ; texte inchangé (mêmes mots, hors titres courants), même nomb
 des sections relevées sur les numéros à 14,3 pt : m1-adc-02 [1, 2, 3, 4, 7, 8, 12], m1-adc-03 [1, 2, 3, 4, 5, 8, 9, 10, 12],
 m1-adc-05 [1, 2, 4, 5, 5, 7, 8, 10, 12]. Cours complet de l'UE refusionné (101 p.). Termes identiques ;
 `exercices_cours.py` relancé pour les trois feuilles (7 rattachements changés).
+
+### 104. Thèmes d'annales relus de l'UE Modules et espaces quadratiques (5 déc. 2026)
+
+Listes `annales_themes` de m1-meq-01 à 10 remplacées par celles de la conversation Annales (relues par deux agents) :
+« alglin » retiré (domaine, pas thème) ; ajouts `invariants` (ch. 1, base de Hilbert), `algebres` seul au ch. 2 (un thème
+« produit-tensoriel » est proposé à l'auteur : s'il est créé, compléter le ch. 2), `matrices-entieres` (ch. 3),
+`groupes-abeliens` (ch. 6, dual d'un groupe abélien fini), `groupes-matrices` (ch. 8), `reciprocite-quadratique` (ch. 9,
+critère d'Euler), `determinants` et `connexite` (ch. 10). Ids vérifiés par la construction.
+Remarque transmise à l'auteur pour la conversation des .tex : le corrigé de l'exercice 14 de f-m1-tg-04 (isométries du
+tétraèdre) utilise sans le dire qu'une isométrie de l'espace est affine (citer Licence 3 – Géométrie différentielle,
+ch. 1, section 5, proposition 8). Rien n'est modifié ici.
