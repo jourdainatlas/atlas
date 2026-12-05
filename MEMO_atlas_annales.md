@@ -586,3 +586,19 @@ de l'interne) : 10 + 5 points ; relecture : m-galois-31 remis (Frobenius) pour q
 ils ne sont plus « à venir » : les exercices 4.14 (tétraèdre) et 4.15 (cube, octaèdre) déterminent les groupes
 d'isométries par les actions ; la note dit qu'aucun cours ne le fait et que le dodécaèdre et l'icosaèdre ne sont
 pas traités. Bilan : agrég. externe 7 « à venir », 13 sans exercice ; interne 14 et 21.
+
+**Modules et espaces quadratiques de M1 (5 déc. 2026).** UE `m1-meq-01` à `10` (cours seuls ; libellés « Mod. quadr. »,
+« Modules et espaces quadratiques »). Deux lots, chacun relu. *Modules, réduction, représentations* (ch. 01-06 ;
+externe « Algèbre linéaire », « Groupes », « Anneaux » ; interne « Algèbre linéaire ») : 7 + 4 points ; la relecture
+a retiré Smith d'un point de rang (simple rappel) et relié le bloc des formes quadratiques de l'interne (4/8/0 à 3)
+aux ch. 07 et 09 (« à venir » 3 → 2 ; coniques et quadriques restent). *Formes quadratiques, symplectique* (ch.
+07-10 ; externe « Formes bilinéaires et quadratiques », interne « Algèbre euclidienne ») : 16 + 2 points, 17 notes
+réécrites ou supprimées (le site traite désormais les formes générales, l'isotropie, Witt, Cartan-Dieudonné) ;
+la décomposition polaire complexe reste « à venir ». Bilan : externe 6 « à venir », interne 12. Thème provisoire
+`alglin` inexistant (c'est un domaine) : retiré. Aucun thème pour le produit tensoriel : un thème fin
+`produit-tensoriel` (MG 2017 IV, X MP A 2021 partie 4, M065 2025, Mines MP 1 2013 A) est proposé à l'auteur.
+Synonymes ajoutés (relus) : Witt (décomposition, indice, simplification, prolongement), isotrope, anisotrope,
+Cartan-Dieudonné, base symplectique, lagrangien, Siegel (demi-espace), pfaffien, lemme de Schur, représentation
+irréductible, module libre, base adaptée, diviseurs élémentaires, forme normale de Frobenius… ; refusés : « Witt »,
+« Siegel », « lagrangien », « signature », « renversement », « demi-tour », « forme de Frobenius » seuls.
+Téléphone : le nom en gras d'une pastille de cours peut passer à la ligne (`.pg-cours b`, noms d'UE longs).
