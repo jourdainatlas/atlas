@@ -1814,3 +1814,14 @@ questions sont gardés. Les cinq exercices du chapitre 10 (« Exercice composé 
 Contrôles : mots des énoncés et corrigés contre les PDF (seuls en-têtes, notations, coupures et textes de formules) ;
 rendu à 390 px des 167 exercices, corrigés déroulés : aucune erreur KaTeX ni débordement ; 29 figures relues en sombre.
 `annales` : les dix feuilles sont signalées « à relier » par `construire.py` pour la conversation Annales.
+
+### 101. Cours M1 : encadrés équilibrés (5 déc. 2026)
+
+L'auteur a renvoyé les 25 PDF de cours des trois UE de M1 (Analyse complexe, Analyse, dualité et convergence, Théorie
+des groupes), mis en page avec des encadrés équilibrés. Le texte est identique (même multiensemble de mots, hors titres
+courants et coupures) et le nombre de pages aussi ; seuls des blocs ont changé de page. PDF remplacés ; pages de début des
+sections relevées sur les numéros de section à 14,3 pt : deux changements, m1-ac-01 (section 7 en page 16) et m1-tg-05
+(section 4 en page 5). Résumés et sommaires inchangés. Cours complets des trois UE refusionnés (97, 101, 113 pages).
+Termes : 24 PDF relus ; « limite supérieure » (m1-ac-01, p. 13, « Rappelons que la limite supérieure … est ») n'était plus
+reconnu comme défini : rétabli par `+ m1-ac-01 : limite supérieure`. `exercices_cours.py` relancé pour les 25 feuilles
+(14 rattachements changés).
