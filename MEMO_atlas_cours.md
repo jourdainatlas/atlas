@@ -1825,3 +1825,32 @@ sections relevées sur les numéros de section à 14,3 pt : deux changements, m1
 Termes : 24 PDF relus ; « limite supérieure » (m1-ac-01, p. 13, « Rappelons que la limite supérieure … est ») n'était plus
 reconnu comme défini : rétabli par `+ m1-ac-01 : limite supérieure`. `exercices_cours.py` relancé pour les 25 feuilles
 (14 rattachements changés).
+
+### 102. M1, UE Modules et espaces quadratiques (S7) (5 déc. 2026)
+
+UE `m1-s7-meq` (« Modules et espaces quadratiques », semestre 7, 103 p., sans fiches), chapitres `m1-meq-01` à `10` :
+modules sur un anneau ; produit tensoriel ; modules de type fini sur un anneau principal ; réduction des endomorphismes ;
+représentations linéaires des groupes finis ; théorie des caractères ; formes bilinéaires et quadratiques ; groupe
+orthogonal, Cartan-Dieudonné et Witt ; classification des formes quadratiques ; espaces symplectiques. PDF
+`documents/cours/m1/modules_espaces_quadratiques_chapNN_<slug>.pdf` (PDF `…_apercu` reçus, renommés), cours complet
+`documents/ue/m1/modules_espaces_quadratiques_cours_complet.pdf`. Mêmes conventions qu'aux §92, §96, §98 (titres longs des
+`\chapter`, sommaires = titres longs des `\section`, pages relevées sur les numéros de section à 14,3 pt, résumés d'après
+les bilans et les énoncés, sans l'introduction historique). Signalés dans les résumés : Zorn ⋆ (théorème de Krull, ch. 1),
+simplicité de $\mathrm{Sp}_{2g}(k)/\{\pm I\}$ admise (ch. 10). Théories : `a-module`, `md-*`, `ac-noetheriens`, `ac-hilbert`,
+`ac-principaux`, `ku-tenseur`, `rd-*`, `rp-*`, `fq-*`, `eu-reflexions`, `eu-isometries`, `gs-corps-finis`,
+`v-formes-alternees` (l'édifice n'a pas de nœud pour Witt ni pour les espaces symplectiques). Prérequis de l'UE
+[l3-sa-04, mp-03, mp-07] ; « À revoir avant » par chapitre (ma, mp, l3). Activités : `euclide` → ch. 3, `matrice` → ch. 4.
+`annales_themes` provisoires (anneaux, alglin, smith, groupes-abeliens, similitude, endomorphismes-cycliques,
+reduction-jordan, cayley-hamilton, representations-groupes, formes-quadratiques, isometries, corps-finis,
+groupe-symplectique), à relire par la conversation Annales.
+**Termes** : 8 exclusions (fragments, « pour tout(s) », « colonne la plus haute » d'une figure) ; 16 rétablis par `+`
+(dont `-module`, `-linéaire`, `-bilinéaire`, `-équivariante` avec libellé, propriété universelle, facteurs invariants,
+matrice compagnon, invariants de similitude, algèbre du groupe, table des caractères, groupe spécial orthogonal, pfaffien) ;
+60 libellés d'homonymes. Nouveauté du 5 déc.
+**Symboles validés le 5 déc.** : repris `rotationtri` (ch. 5), `table` (ch. 6, inutilisé depuis le §31) ; nouveaux
+`reseau` (ch. 1 : réseau de base (7, 0), (3,5, −7), maille en f3), `tenseur` (ch. 2 : u ᵗv, cases selon le produit des
+niveaux, rang 1), `baseadaptee` (ch. 3 : 2ℤ × 4ℤ dans ℤ², vecteurs 2e₁, 4e₂), `jordan` (ch. 4 : bloc 4 × 4, diagonale f1,
+surdiagonale f3), `hyperboles` (ch. 7 : xy = ±18, asymptotes isotropes en pointillés), `reflexion` (ch. 8 : miroir à 75°,
+x et τ(x) symétriques, calculés), `sylvester` (ch. 9 : ellipse 9 × 5,2 et hyperbole x² − y² = 4,2²), `symplectique`
+(ch. 10 : parallélogramme de u et v, flèche d'orientation). Écartées : `monomial`, `otimes` (⊗), `blocsdiag`, `ellipse`.
+Générateur : scratchpad `meq/sym/sym.py`. Préparé sur la branche `ue-meq`.
