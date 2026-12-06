@@ -1925,3 +1925,22 @@ Listes `annales_themes` de m1-mav-01 à 06 remplacées par celles de la conversa
 et `rationnels-decimaux` (ch. 1), `irrationalite` (ch. 3, `fractions-continues` retiré), `densite` (ch. 4), `banach`,
 `espaces-vectoriels`, `anneaux`, `relations-binaires` (ch. 6, `dualite` retiré). Le thème `produit-tensoriel` ayant été
 créé, m1-meq-02 passe à [algebres, produit-tensoriel] (point en attente du §104). Ids vérifiés par la construction.
+
+### 109. Exercices de l'UE Mathématiques avancées (M1) (6 déc. 2026)
+
+Six feuilles `f-m1-mav-01` à `f-m1-mav-06` (10 exercices chacune : 60 ; 8 figures dans les corrigés), reçues en une archive,
+converties par `tex2exos.py` avec `outils/meta_m1_mav_01.py` à `06.py` (nœuds des `theories` des chapitres : `n-*`,
+`z-division`, `nb-tnp`, `q-denombrable`, `q-archimede`, `ar-*`, `od-sup-propriete`, `su-*`, `r-cantor`, `o-zorn`,
+`od-chaines`, `f-hahn-banach`… ; notions des chapitres), PDF
+`documents/exercices/m1/mathematiques_avancees_chapNN_<slug>_{enonce,corrige}.pdf` (PDF `…_apercu` reçus, renommés ; mêmes
+slugs que les cours). Titres des feuilles = titres des chapitres. Champ `exercices` des chapitres, nouveauté du 6 déc.,
+`exercices_cours.py` relancé, 6 images d'aperçu et la page de niveau. Aucun avertissement de conversion ; le paragraphe
+de notations n'est pas repris (§37).
+**Sources** : forme nouvelle « composé (accord du 05/12/2026) » (44 exercices) non affichée, comme « exercice composé » ;
+« notes, exercice de marge… » (2.9, notes de l'auteur) non affichée ; notes d'adaptation retirées (corrections de l'énoncé
+d'origine, « (complétée par des étapes intermédiaires) », coquille « Farray ») ; renvois de questions gardés
+(« examen, exercice 4, questions 2 et 3 »). 15 sources affichées sur 60, de la forme « examen, exercice N » ou « devoir
+surveillé, exercice N » (sans établissement ni date dans les .tex). À la prochaine reconversion, refaire ces retouches.
+Contrôles : mots contre les PDF (côté site, seule une coupure « majo-ration » ; côté PDF, en-têtes, légende des
+difficultés, notations et textes de formules) ; rendu à 390 px des 60 exercices, corrigés déroulés : aucune erreur KaTeX,
+aucun débordement ; 8 figures relues en sombre. `annales` : les six feuilles sont signalées « à relier ».
