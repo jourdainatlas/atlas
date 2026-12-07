@@ -627,3 +627,21 @@ par « complétude d'un espace normé ». *Thème `produit-tensoriel`* (accord d
 `matrices-blocs` ; posé en principal sur agrégation 2017 IV, X MP A 2021 partie 4, Centrale M065 partie A, en secondaire
 sur Mines MP 1 2013 A, ENS MPI C 2019 II, CAPES 2022 I, Mines-Ponts 2020 MP-1, PSI-1, PC-1 partie II (proposition et
 relecture sur les textes ; $M^{\otimes p}$ d'e3a PC 2016 écarté : puissance de Hadamard). 9 sujets trouvés.
+
+**Théorie des nombres de M1 ; exercices de Mathématiques avancées (7 déc. 2026).** UE `m1-tn-01` à `08` (cours seuls ;
+libellés « Th. nombres », « Théorie des nombres »). Deux lots, chacun relu. *Algèbre* (ch. 01-07) : un seul point change
+(interne 2/1/4, entiers de Gauss : m1-tn-05:7 déduit le théorème des deux carrés de la décomposition de $p$ dans
+$\mathbb{Z}[i]$, à la place de m-galois:3 qui ne traite que $K[X]$) ; la relecture a vérifié point par point que l3-sa
+démontre déjà factorialité, Gauss, Eisenstein, ℤ[i] euclidien. *Zêta et L* (ch. 08) : 2 + 1 points (formule sommatoire
+d'Abel, holomorphie des séries de Dirichlet) ; produit de Dirichlet refusé au point « produit de Cauchy ». Synonymes
+(relus) : corps de nombres, clôture intégrale, groupe des classes, ramification, unités de Dirichlet, anneau de
+Dedekind, valuation discrète, lemme de Minkowski, hypothèse de Riemann, zêta de Dedekind… ; « fonction zêta » laissé au
+seul `fonction-zeta` (il était aussi synonyme de `theorie-analytique-nombres`) ; homonymes refusés : « norme »,
+« trace », « discriminant », « idéal », « unité », « forme trace », « plongement canonique », « polynôme primitif » seuls.
+*Exercices f-m1-mav-01 à 06* (60) : arithmétique 3 + 6 points (ma-12-25 rétabli en tête de la primalité) ; fondements
+12 + 11 + 4 + 3 points (aux CAPES et bac+3), un oubli (existence de supplémentaires en dimension quelconque, ⋆) ; l'exercice
+m1-mav-05-04 emploie le choix dénombrable sans ⋆ (signalé à l'auteur). **Outil** : `ajout_syn.py` (bloc-notes) insère
+des synonymes en lisant la liste avec ses guillemets ; un remplacement par expression régulière s'arrêtait au premier
+« ] » d'un synonyme comme « K[X] » et cassait le fichier (restauré aussitôt). **Veille** : ne lancer
+`--mettre-a-jour-reference` qu'une fois reliés tous les chapitres et feuilles signalés, sinon l'avertissement disparaît
+pour des feuilles non reliées. Bilan : externe 5 « à venir », 8 sans exercice ; interne 12 et 20.
