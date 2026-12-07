@@ -1975,3 +1975,24 @@ riemann/dedekind » (glyphe ê mal décodé) → « fonction zêta de … ». Le
 ramifié en trait double). Écartées : `minkowski` (convexe d'aire 134,6 > 100 sur un réseau de pas 5), `pell` (branche de
 x² − 2y² = 1, solutions (1, 0), (3, ±2)), `unite`, `loi`, `ideal`, `tour`, `sigma`. Générateur : scratchpad `tn/sym/sym.py`.
 Branche `ue-tn` fusionnée.
+
+### 111. Exercices de l'UE Théorie des nombres (M1) (7 déc. 2026)
+
+Huit feuilles `f-m1-tn-01` à `f-m1-tn-08` (31, 10, 17, 10, 18, 15, 10, 10 exercices : 121 ; aucune figure), reçues en une
+archive, converties par `tex2exos.py` avec `outils/meta_m1_tn_01.py` à `08.py` (nœuds `ac-*`, `an-*`, `ga-*`, `pol-*`,
+`gc-*`, `nb-*`… ; notions des chapitres), PDF `documents/exercices/m1/theorie_des_nombres_chapNN_<slug>_{enonce,corrige}.pdf`
+(PDF `…_apercu` reçus, renommés ; mêmes slugs que les cours). Titres des feuilles = titres des chapitres. Champ `exercices`
+des chapitres, nouveauté du 7 déc., `exercices_cours.py` relancé, 8 images d'aperçu et la page de niveau. Aucun
+avertissement de conversion ; le paragraphe de notations n'est pas repris (§37).
+**`[[X]]`** (séries formelles $A[[X]]$, $K[[X]]$, exercices 1.10 et 2.8) : `construire.py` le lit comme un renvoi au lexique
+(« terme inconnu [[X]] », construction en échec), même dans une formule. `tex2exos.Conv.jeton` écrit désormais
+`[{[X]}]` dans toute formule qui contient `[[` (même rendu KaTeX).
+**Sources** : « composé (accord du 07/12/2026) » (3) et « Exercice composé » (3, ch. 7) non affichés ; retirés : « fusionnés »,
+« fusionnés et abrégés », « questions ajoutées pour guider », « questions triviales regroupées », « (question 9 reformulée…) »,
+« (raisonnement de la question 5 complété) », « : l'exercice 3 se ramène… », « , réduit à … dans le cours » ;
+`source_lisible` avait déjà retiré les erreurs de source et les questions retirées. Gardés : sujet entre parenthèses
+(« TD 1, exercice 9 (opérations sur les idéaux) »), questions, « pour d = 13 ». 114 sources sur 121 (« feuille n° N »,
+« TD 1 », « examen de mars 2016 », « polycopié, chapitre 7 », sans établissement dans les .tex). À la prochaine
+reconversion, refaire ces retouches.
+Contrôles : mots contre les PDF (côté site, seules des coupures : « au-dessus », « demi-droite ») ; rendu à 390 px des
+121 exercices, corrigés déroulés : aucune erreur KaTeX, aucun débordement. `annales` : feuilles signalées « à relier ».
