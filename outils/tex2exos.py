@@ -298,6 +298,8 @@ class Conv:
         # formules en ligne en style réduit ; style_affiche rend le style « affiché » là où il change le rendu (25 nov.).
         if genre == 'MI' and EVERYMATH.search(s.pre):
             val = style_affiche(val)
+        # « [[X]] » (séries formelles) serait lu comme un renvoi au lexique par construire.py : « [{[X]}] », même rendu (7 déc.)
+        if genre in ('MI', 'MD') and '[[' in val: val = val.replace('[[', '[{[').replace(']]', ']}]')
         s.n += 1; k = f'@@{genre}{s.n}@@'; s.ph[k] = (genre, val); return k
 
     def tableau(s, spec, corps):
