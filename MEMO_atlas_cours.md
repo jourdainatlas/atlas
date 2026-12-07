@@ -1944,3 +1944,34 @@ surveillé, exercice N » (sans établissement ni date dans les .tex). À la pro
 Contrôles : mots contre les PDF (côté site, seule une coupure « majo-ration » ; côté PDF, en-têtes, légende des
 difficultés, notations et textes de formules) ; rendu à 390 px des 60 exercices, corrigés déroulés : aucune erreur KaTeX,
 aucun débordement ; 8 figures relues en sombre. `annales` : les six feuilles sont signalées « à relier ».
+
+### 110. M1, UE Théorie des nombres (S8) (7 déc. 2026)
+
+UE `m1-s8-tn` (« Théorie des nombres », semestre 8, 109 p., sans fiches), chapitres `m1-tn-01` à `08` : anneaux factoriels,
+principaux et euclidiens ; localisation et anneaux de valuation discrète ; extensions entières et anneaux d'entiers ; trace,
+norme et discriminant ; anneaux de Dedekind et factorisation des idéaux ; géométrie des nombres et finitude du groupe des
+classes ; unités des corps de nombres ; fonctions zêta et L. PDF `documents/cours/m1/theorie_des_nombres_chapNN_<slug>.pdf`
+(PDF `…_apercu` reçus, renommés ; slug du ch. 8 en minuscules, `fonctions_zeta_et_l`), cours complet
+`documents/ue/m1/theorie_des_nombres_cours_complet.pdf`. Mêmes conventions qu'aux §92, §96, §98, §102 (titres longs,
+sommaires = titres longs des `\section`, pages relevées sur les numéros de section à 14,3 pt, résumés d'après les bilans et
+les énoncés, sans l'introduction historique). Signalés dans les résumés : théorème de Krull (lemme de Zorn ⋆) employé aux
+ch. 2 (principe local-global) et 3 (idéal maximal au-dessus d'un idéal maximal) ; admis : Hermite, Baker-Heegner-Stark
+(ch. 6), Fermat-Wiles, critère de Kummer, indice des unités cyclotomiques (ch. 7), χ_K caractère de Dirichlet et formule
+analytique du nombre de classes (ch. 8) ; ℤ[(1 + i√19)/2] principal non euclidien renvoyé aux exercices (ch. 1). Les PDF
+ne marquent pas ces usages de Zorn par ⋆ : signalé à l'auteur pour la conversation des .tex.
+Théories : `ac-*`, `pol-eisenstein`, `gc-*`, `an-*` (graphe `tan`), `ga-spectre`, `ga-krull`, `ku-tenseur`, `h90-norme-trace`,
+`pol-discriminant`, `res-discriminant`, `md-structure`, `md-sous-modules`, `nb-*` (l'édifice n'a de nœud ni pour les anneaux
+de valuation discrète, ni pour le théorème des unités, ni pour Pell-Fermat, ni pour la fonction Γ). Prérequis de l'UE
+[l3-sa-03, l3-sa-07, l3-sa-08] ; « À revoir avant » par chapitre (ma, mp, l3). Activité : `euclide` → ch. 1.
+`annales_themes` provisoires (anneaux, arithmetique-polynomes, entiers-algebriques, trace, resultant, reseaux, pell-fermat,
+series-dirichlet, fonction-zeta, caracteres-dirichlet…), à relire par la conversation Annales.
+**Termes** : 2 exclusions (« sous- », « fonction ») ; rétablis par `+` avec libellé : -algèbre, -algèbre engendrée, -adique,
+de type fini, annulateur, « de Dirichlet » (fonction L de Dirichlet) ; 42 libellés d'homonymes, dont « fonction zŒta de
+riemann/dedekind » (glyphe ê mal décodé) → « fonction zêta de … ». Les clés d'alias perdent le « sur » final (« entier sur »
+→ clé « entier »). Nouveauté du 7 déc.
+**Symboles validés le 7 déc.** : repris `pgcd` (ch. 1), `racines3` (ch. 4), `reseau` (ch. 6), `hyperboles` (ch. 7), `zeta`
+(ch. 8) ; nouveaux `localise` (ch. 2 : Spec ℤ, point générique relié aux premiers, le lien vers p en trait épais),
+`entiers` (ch. 3 : réseau ℤ[ω], six unités en f1 sur le cercle unité) et `ramification` (ch. 5 : p sous trois premiers, l'un
+ramifié en trait double). Écartées : `minkowski` (convexe d'aire 134,6 > 100 sur un réseau de pas 5), `pell` (branche de
+x² − 2y² = 1, solutions (1, 0), (3, ±2)), `unite`, `loi`, `ideal`, `tour`, `sigma`. Générateur : scratchpad `tn/sym/sym.py`.
+Branche `ue-tn` fusionnée.
