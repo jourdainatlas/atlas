@@ -645,3 +645,17 @@ des synonymes en lisant la liste avec ses guillemets ; un remplacement par expre
 « ] » d'un synonyme comme « K[X] » et cassait le fichier (restauré aussitôt). **Veille** : ne lancer
 `--mettre-a-jour-reference` qu'une fois reliés tous les chapitres et feuilles signalés, sinon l'avertissement disparaît
 pour des feuilles non reliées. Bilan : externe 5 « à venir », 8 sans exercice ; interne 12 et 20.
+
+**Géométrie de M1 ; exercices de Théorie des nombres (8 déc. 2026).** UE `m1-geo-01` à `10` (surfaces de Riemann compactes,
+cours seuls ; libellés « Géom. M1 », « Géométrie »). Topologie, calcul différentiel et intégral, géométrie différentielle
+(externe §7-9, interne §9-11) : aucun lien, refus vérifiés par la relecture (les programmes ne demandent que les
+sous-variétés de ℝⁿ et l'inversion réelle, que L3 démontre ; Green-Riemann et Stokes, démontrés en m1-geo-09, ne sont portés
+par aucun point). Analyse complexe (externe §6) : fonctions méromorphes, m1-geo-03:5 en tête (seule définition générale du
+site), somme des résidus sur une surface compacte en complément. Thèmes : `courbes-surfaces` (courbes et surfaces de ℝ³)
+refusé pour les courbes algébriques complexes ; `sous-varietes` ne couvre que ℝⁿ ; `matrices-entieres` pour SL₂(ℤ) ;
+`reseaux` pour le réseau des périodes. Synonymes : homologie simpliciale, Betti, Euler-Poincaré, Riemann-Hurwitz, de Rham,
+℘ de Weierstrass, fonctions elliptiques, sphère de Riemann, birapport, groupe modulaire… ; refusés seuls : « genre »,
+« degré », « diviseur », « fibré », « résidu », « tore », « Bézout », « Möbius », « modulaire ». *Exercices f-m1-tn-01 à 08* :
+algèbre 8 + 3 points (anneau principal non euclidien, idéaux maximaux principaux ⇒ principal) ; analyse 2 + 1 (ζ(2) par
+Calabi, $p_n \sim n \ln n$) ; refusés : produit de Dirichlet au point « produit de Cauchy », Tchebychev aux lim inf / lim sup,
+pôles de Γ aux fonctions méromorphes. Bilan : externe 5 « à venir », 8 sans exercice ; interne 12 et 19.
