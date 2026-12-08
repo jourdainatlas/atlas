@@ -1996,3 +1996,32 @@ avertissement de conversion ; le paragraphe de notations n'est pas repris (§37)
 reconversion, refaire ces retouches.
 Contrôles : mots contre les PDF (côté site, seules des coupures : « au-dessus », « demi-droite ») ; rendu à 390 px des
 121 exercices, corrigés déroulés : aucune erreur KaTeX, aucun débordement. `annales` : feuilles signalées « à relier ».
+
+### 112. M1, UE Géométrie (S8) (8 déc. 2026)
+
+UE `m1-s8-geo` (« Géométrie », semestre 8, 110 p., sans fiches), chapitres `m1-geo-01` à `10`, consacrée aux surfaces de
+Riemann compactes : variétés différentiables réelles ; variétés analytiques complexes et surfaces de Riemann ; morphismes,
+automorphismes, tores et fonctions méromorphes (℘ de Weierstrass) ; fibrés holomorphes ; diviseurs et groupe de Picard ;
+ramification et degré ; triangulations, Euler-Poincaré et Riemann-Hurwitz ; courbes planes lisses ; homologie, formes,
+Stokes et résidus ; cohomologie, formes holomorphes, périodes et jacobienne. PDF
+`documents/cours/m1/geometrie_chapNN_<slug>.pdf` (PDF `…_apercu` reçus, renommés), cours complet
+`documents/ue/m1/geometrie_cours_complet.pdf`. Mêmes conventions qu'aux §102, §110. Admis signalés dans les résumés :
+relèvement des revêtements et domaine fondamental (ch. 3), Div/Prin ≅ Pic sur une surface compacte (ch. 5), classification
+des surfaces, invariance de χ, existence d'une fonction méromorphe non constante (ch. 7), connexité par Chow et Bézout
+général (ch. 8), invariance de l'homologie (ch. 9), image de dd^c, cycles a, b et théorème d'Abel (ch. 10). Pas de choix.
+Théories : `gd-*` (variétés, tangent, fibré tangent, formes, partitions de l'unité, de Rham, inversion locale), `cx-*`, `cf-*`,
+`rs-*`, `ta-revetement`, `rv-*`, `sc-*`, `cw-*`, `hom`, `hom-surfaces`, `dv-stokes`, `ha-harmoniques`, `ku-tenseur`
+(l'édifice n'a de nœud ni pour les surfaces de Riemann, ni pour les fibrés holomorphes, les diviseurs, Riemann-Hurwitz ou
+la jacobienne). Prérequis de l'UE [m1-ac-03, l3-gd-02, l3-gt-07] ; « À revoir avant » par chapitre (ma, mp, l3). Aucune
+activité. `annales_themes` provisoires (sous-varietes, analyse-complexe, topologie-algebrique, formes-differentielles,
+courbes-surfaces…), à relire par la conversation Annales.
+**Termes** : 9 exclusions (de classe, de fonctions, zéro, trivial, doublons « -formes holomorphes », « feuillets »,
+« revŒtement à », « bords », « homologie ») ; rétablis par `+` : -dérivation, groupe modulaire, -forme holomorphe, groupe de
+Picard, -forme, de type, collier (définitions que l'extraction manquait ou fragments) ; 66 libellés, dont « germes » (la clé
+perd « en »). Nouveauté du 8 déc.
+**Symboles validés le 8 déc.** : repris `sphere` (ch. 1), `planComplexe` (ch. 2, inutilisé depuis le §31), `carretore`
+(ch. 3), `zeros` (ch. 5), `ramification` (ch. 6, comme m1-tn-05), `genre2` (ch. 7), `hyperboles` (ch. 8), `lacet` (ch. 9),
+`reseau` (ch. 10) ; nouveau `fibre` (ch. 4 : base, cinq fibres verticales, une section qui les coupe). Écartés : `carte`,
+`stereo` (projection stéréographique, P et Q calculés), `modulaire` (domaine fondamental de SL₂(ℤ)), `champdir`,
+`diviseur`, `argument`, `octaedre`, `cubique` (y² = x³ − x), `residus`, `cycles`. Générateur : scratchpad `geo/sym/sym.py`.
+Branche `ue-geo` fusionnée (suppression distante refusée, 403).
