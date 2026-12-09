@@ -2025,3 +2025,23 @@ perd « en »). Nouveauté du 8 déc.
 `stereo` (projection stéréographique, P et Q calculés), `modulaire` (domaine fondamental de SL₂(ℤ)), `champdir`,
 `diviseur`, `argument`, `octaedre`, `cubique` (y² = x³ − x), `residus`, `cycles`. Générateur : scratchpad `geo/sym/sym.py`.
 Branche `ue-geo` fusionnée (suppression distante refusée, 403).
+
+### 113. Exercices de l'UE Géométrie (M1) (9 déc. 2026)
+
+Dix feuilles `f-m1-geo-01` à `f-m1-geo-10` (13, 13, 11, 13, 10, 10, 12, 13, 11, 13 exercices : 119 ; 4 figures dans les
+corrigés 1 et 8), reçues en une archive, converties par `tex2exos.py` avec `outils/meta_m1_geo_01.py` à `10.py` (nœuds des
+`theories` des chapitres : `gd-*`, `cx-analytique`, `cf-*`, `rs-*`, `rv-*`, `ta-revetement`, `sc-*`, `cw-*`, `hom`,
+`dv-stokes`, `ha-harmoniques` ; notions des chapitres), PDF `documents/exercices/m1/geometrie_chapNN_<slug>_{enonce,corrige}.pdf`
+(PDF `…_apercu` reçus, renommés ; mêmes slugs que les cours). Titres des feuilles = titres des chapitres. Champ `exercices`
+des chapitres, nouveauté du 9 déc., `exercices_cours.py` relancé, 10 images d'aperçu et la page de niveau. Aucun
+avertissement de conversion ; le paragraphe de notations n'est pas repris (§37).
+**Sources** : les exercices « Exercice composé : … » (49) n'en ont pas, comme d'habitude ; retirés : « (adapté) », « (adapté :
+…) », « (reformulé) », « (reformulé en cohomologie de de Rham) », « , reformulé sans faisceaux », « ; la réciproque de la
+proposition 7 est ajoutée » ; « devoir surveillé de 2016, exercice, question 2 » (numéro d'exercice manquant dans le .tex)
+devient « devoir surveillé de 2016, question 2 ». Gardés : questions (« (a)-(c) »), « (dimension 2) ». 70 sources sur 119
+(« feuille N », « feuille de topologie différentielle », « feuille N de M2 sur les fibrés », « TD 2 de M2 », « devoir rédigé
+sur les surfaces de Riemann », examens de 2013, 2016, 2016-2017, « feuille du chapitre III de 2022 », sans établissement
+dans les .tex). À la prochaine reconversion, refaire ces retouches.
+Contrôles : mots contre les PDF (côté site, seules des coupures et les chemins des figures) ; rendu à 390 px des
+119 exercices, corrigés déroulés : aucune erreur KaTeX, aucun débordement ; 4 figures relues en sombre. `annales` :
+feuilles signalées « à relier ».
