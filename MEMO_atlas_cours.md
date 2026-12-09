@@ -2073,3 +2073,25 @@ aucun terme en rouge. Nouveauté du 9 déc.
 (ch. 6), `monomial` (ch. 7), `console` (annexe) ; nouveaux `croissances` (ch. 1 : n, n² et 2ⁿ − 1 pour n ∈ [0, 6], même échelle
 18/64, 2ⁿ en tirets) et `recursion` (ch. 2 : segment coupé en deux sur quatre niveaux). Écartés : `papillon` (papillon de la
 FFT), `arbre`, `blocs`, `horloge`, `escalier`, `table`. Générateur : scratchpad `acf/sym/sym.py`. Branche `ue-acf` fusionnée.
+
+### 115. Exercices de l'UE Algèbre et calcul formel (M1) (9 déc. 2026)
+
+Sept feuilles `f-m1-acf-01` à `f-m1-acf-07` (10 exercices chacune, 32 pour la feuille 7 : 92 ; aucune figure ; 49 blocs de
+code, Python ou Sage, rendus en blocs ```` ```python ````), reçues en une archive, converties par `tex2exos.py` avec
+`outils/meta_m1_acf_01.py` à `07.py`, PDF `documents/exercices/m1/algebre_calcul_formel_chapNN_<slug>_{enonce,corrige}.pdf` (PDF
+`…_apercu` reçus, renommés ; mêmes slugs que les cours ; pas de feuille pour l'annexe). Titres des feuilles = titres des
+chapitres. Champ `exercices` des chapitres, nouveauté du 9 déc., `exercices_cours.py` relancé, 7 images d'aperçu et la page de
+niveau. Aucun avertissement de conversion. `construire.py` marque `python: true` (bouton « S'entraîner en Python ») quatre
+exercices dont l'énoncé contient du code Python pur (m1-acf-01-03, 01-07, 01-08, 04-03) ; le code Sage des corrigés n'est
+pas exécutable dans l'atelier.
+**tex2exos.** (1) `source_lisible` coupait « polycopié, chap. II, exercice 6 » après « chap. » (point suivi d'une
+majuscule) : les abréviations chap, ch, ex, vol, éd, cf, p, pp, t ne terminent plus une phrase (16 sources). (2) La règle du
+§111 pour `[[` changeait aussi `]]`, ce qui cassait `$[[i, \deg h_{i}] : h_{i} \neq 1]$` (ex. 5.2, KaTeX en erreur) : elle écrit
+désormais `[{}[` et ne touche plus aux crochets fermants. Les `[{[X]}]` déjà versés (f-m1-tn-01, 02 ; f-m1-acf-04, 05)
+restent justes.
+**Sources** : `source_lisible` a retiré seul les notes (« la suite de l'énoncé manquant », « relèvent du cours », « démontrée
+en cours, est retirée », « c'est le relèvement de Newton du cours »…) ; gardés « (sur machine) », « (début) », « (édition
+courte/longue) », les questions. Toutes les sources sont affichées (92), sans établissement dans les .tex (« feuille n° N »,
+« polycopié, chap. N », examens de 2015 à 2017, devoir surveillé d'avril 2014, « notes de cours »).
+Contrôles : mots contre les PDF (côté site, seuls le mot « python » des blocs et des coupures) ; rendu à 390 px des 92
+exercices, corrigés déroulés : aucune erreur KaTeX, aucun débordement. `annales` : feuilles signalées « à relier ».
