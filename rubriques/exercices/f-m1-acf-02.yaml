@@ -1,0 +1,524 @@
+- id: "m1-acf-02-01"
+  feuille: "f-m1-acf-02"
+  numero: 1
+  partie: "Récurrences"
+  etoiles: 2
+  types: [Démonstration]
+  mots_cles: [récurrences]
+  noeuds: [ar-asymptotique]
+  notions: []
+  source: "feuille n° 4, exercice 4"
+  page_enonce: 1
+  page_corrige: 1
+  enonce: |
+    Le but de l'exercice est d'étendre le lemme maître à un terme de recombinaison polynomial. Soient $a > 0$, $b > 1$, $r > 0$ et $M \geqslant 0$ des réels, et $f : \mathbb{R}_{+} \to \mathbb{R}_{+}$ une fonction telle que 
+    $$f(x) \leqslant a\,f\left(\frac{x}{b}\right) + Mx^{r} \quad\text{pour tout } x > 1, \qquad\text{et}\qquad f(x) \leqslant 1 \quad\text{pour } 0 \leqslant x \leqslant 1.$$
+
+    **1.** On pose $g(u) = f(u^{1/r})$ pour $u \geqslant 0$. Montrer que $g$ vérifie les hypothèses du lemme maître, avec $b^{r}$ à la place de $b$.
+
+    **2.** En déduire que 
+    $$f(x) = \begin{cases} O\left(x^{\log_{b}a}\right) & \text{si } a > b^{r}, \\[1mm] O(x^{r}\log x) & \text{si } a = b^{r}, \\[1mm] O(x^{r}) & \text{si } a < b^{r}. \end{cases}$$
+
+    **3.** Interpréter les trois cas : lequel, du nombre de sous-problèmes ou du coût de la recombinaison, l'emporte ?
+  corrige: |
+    **1.** La fonction $g$ est à valeurs positives. Pour $0 \leqslant u \leqslant 1$, on a $0 \leqslant u^{1/r} \leqslant 1$, donc $g(u) \leqslant 1$. Pour $u > 1$, on a $x = u^{1/r} > 1$ et 
+    $$g(u) = f(x) \leqslant a\,f\left(\frac{x}{b}\right) + Mx^{r} = a\,f\left(\left(\frac{u}{b^{r}}\right)^{1/r}\right) + Mu = a\,g\left(\frac{u}{b^{r}}\right) + Mu.$$
+
+    $$\boxed{g \text{ vérifie les hypothèses du lemme maître avec les constantes } a,\ b^{r},\ M.}$$
+
+    **2.** Le lemme maître donne $g(u) = O(u^{\log_{b^{r}}a})$, $O(u\log u)$ ou $O(u)$ selon que $a > b^{r}$, $a = b^{r}$ ou $a < b^{r}$. Comme $f(x) = g(x^{r})$ et $\log_{b^{r}}a = \frac{\log_{b}a}{r}$, on a $(x^{r})^{\log_{b^{r}}a} = x^{\log_{b}a}$ et $x^{r}\log(x^{r}) = r\,x^{r}\log x$ : 
+    $$\boxed{f(x) = O(x^{\log_{b}a}) \text{ si } a > b^{r}, \quad O(x^{r}\log x) \text{ si } a = b^{r}, \quad O(x^{r}) \text{ si } a < b^{r}.}$$
+
+    **3.** En développant la récurrence, l'étage $i$ de l'arbre des appels coûte $a^{i}M(x/b^{i})^{r} = Mx^{r}(a/b^{r})^{i}$. Si $a > b^{r}$, ces coûts croissent géométriquement et le dernier étage, celui des $a^{\log_{b}x} = x^{\log_{b}a}$ feuilles, domine : le nombre de sous-problèmes l'emporte. Si $a < b^{r}$, ils décroissent et la recombinaison de la racine, en $x^{r}$, domine. Si $a = b^{r}$, tous les étages coûtent autant, et l'on paie $x^{r}$ autant de fois qu'il y a d'étages, soit $\log_{b}x$. L'algorithme de Strassen, avec $a = 7$, $b = 2$ et $r = 2$, est dans le premier cas.
+- id: "m1-acf-02-02"
+  feuille: "f-m1-acf-02"
+  numero: 2
+  partie: "Récurrences"
+  etoiles: 2
+  types: [Démonstration]
+  mots_cles: [récurrences]
+  noeuds: [ar-asymptotique]
+  notions: []
+  page_enonce: 1
+  page_corrige: 1
+  enonce: |
+    Le lemme maître ne s'applique qu'à des récurrences d'une forme précise. On étudie ici trois récurrences qui en sortent ; on suppose $T$ croissante, à valeurs positives.
+
+    **1.** On suppose $T(1) = 1$ et $T(n) = 2T(n/2) + n\log_{2}n$ pour $n = 2^{k}$, $k \geqslant 1$. Calculer $T(2^{k})$ et montrer que $T(n) = \Theta\big(n(\log n)^{2}\big)$. Pourquoi le lemme maître ne donne-t-il pas ce résultat ?
+
+    **2.** On suppose $T(0) = 0$, $T(1) = 1$ et $T(n) \leqslant T(\lfloor n/2\rfloor) + T(\lfloor n/3\rfloor) + n$ pour $n \geqslant 2$. Montrer par récurrence que $T(n) \leqslant 6n$. Les deux sous-problèmes n'ont pas la même taille : pourquoi le coût reste-t-il linéaire ?
+
+    **3.** On suppose $T(2) = 1$ et $T(n) = 2T(\sqrt{n}) + \log_{2}n$ pour $n = 2^{2^{k}}$, $k \geqslant 1$. En posant $S(m) = T(2^{m})$, montrer que $T(n) = \Theta(\log n\log\log n)$.
+
+    **4.** (Culture) Le théorème d'Akra et Bazzi (1998) traite $T(n) = \sum_{i}a_{i}T(n/b_{i}) + g(n)$ : si $p$ est l'unique réel tel que $\sum_{i}a_{i}b_{i}^{-p} = 1$, alors $T(n) = \Theta\left(n^{p}\left(1 + \int_{1}^{n}\frac{g(u)}{u^{p + 1}}\mathrm{d} u\right)\right)$, sous des hypothèses de régularité sur $g$. Retrouver ainsi le résultat de la question 2, et celui du lemme maître pour $a = b$.
+  corrige: |
+    **1.** En développant, $T(2^{k}) = 2T(2^{k - 1}) + k2^{k}$, d'où, en divisant par $2^{k}$, $\frac{T(2^{k})}{2^{k}} = \frac{T(2^{k - 1})}{2^{k - 1}} + k$, puis 
+    $$\boxed{T(2^{k}) = 2^{k}\left(1 + \frac{k(k + 1)}{2}\right), \qquad T(n) = \Theta\big(n(\log n)^{2}\big).}$$
+     Le lemme maître suppose une recombinaison en $O(n)$ ; ici elle coûte $n\log_{2}n$, qui n'est pas $O(n)$, et chacun des $\log_{2}n$ étages coûte de l'ordre de $n\log n$, d'où le carré du logarithme. Ce surcoût apparaît par exemple quand on trie à chaque appel une liste de longueur $n$.
+
+    **2.** Par récurrence forte : $T(0) = 0$ et $T(1) = 1 \leqslant 6$, et pour $n \geqslant 2$, 
+    $$T(n) \leqslant 6\left\lfloor\frac{n}{2}\right\rfloor + 6\left\lfloor\frac{n}{3}\right\rfloor + n \leqslant 3n + 2n + n = 6n.$$
+
+    $$\boxed{T(n) \leqslant 6n.}$$
+     Les deux sous-problèmes ont une taille totale $\frac{n}{2} + \frac{n}{3} = \frac{5n}{6} < n$ : le travail total décroît géométriquement d'un étage à l'autre, de raison $\frac{5}{6}$, et le premier étage domine. C'est le même phénomène que dans le cas $a < b$ du lemme maître.
+
+    **3.** Posons $m = \log_{2}n = 2^{k}$ et $S(m) = T(2^{m})$. Alors $\sqrt{n} = 2^{m/2}$ et la relation devient $S(m) = 2S(m/2) + m$, avec $S(1) = T(2) = 1$. C'est le cas $a = b$ du lemme maître, que l'on peut aussi résoudre exactement : $S(2^{k}) = 2^{k}(1 + k)$. Donc $S(m) = \Theta(m\log m)$ et 
+    $$\boxed{T(n) = \Theta(\log n\,\log\log n).}$$
+
+    **4.** Pour la question 2, $a_{1} = a_{2} = 1$, $b_{1} = 2$, $b_{2} = 3$ et $g(u) = u$. L'équation $2^{-p} + 3^{-p} = 1$ a une unique solution $p \approx 0{,}788$, car le membre de gauche est strictement décroissant, vaut $2$ en $0$ et $\frac{5}{6}$ en $1$. Comme $p < 1$, 
+    $$\int_{1}^{n}\frac{u}{u^{p + 1}}\mathrm{d} u = \frac{n^{1 - p} - 1}{1 - p}, \qquad\text{d'où}\qquad T(n) = \Theta\big(n^{p} \cdot n^{1 - p}\big) = \Theta(n).$$
+     Pour le lemme maître avec $a = b$ et $g(u) = u$, l'équation $ab^{-p} = 1$ donne $p = 1$, puis $\int_{1}^{n}\frac{\mathrm{d} u}{u} = \ln n$ et $T(n) = \Theta(n\log n)$ : 
+    $$\boxed{\text{on retrouve } \Theta(n) \text{ pour la question 2 et } \Theta(n\log n) \text{ pour } a = b.}$$
+- id: "m1-acf-02-03"
+  feuille: "f-m1-acf-02"
+  numero: 3
+  partie: "Multiplications rapides"
+  etoiles: 1
+  types: [Démonstration, Calcul]
+  mots_cles: [multiplications rapides]
+  noeuds: [pol-principal, ar-asymptotique]
+  notions: []
+  page_enonce: 2
+  page_corrige: 2
+  enonce: |
+    **1.** Soient $a, b, c, d$ des réels. Montrer que l'on peut calculer $(a + \mathrm{i} b)(c + \mathrm{i} d)$ avec trois multiplications réelles et cinq additions ou soustractions, en utilisant les produits $ac$, $bd$ et $(a + b)(c + d)$.
+
+    **2.** Soient $P = P_{1} + \mathrm{i} P_{2}$ et $Q = Q_{1} + \mathrm{i} Q_{2}$ deux polynômes de $\mathbb{C}[x]$ de degré inférieur à $n$, avec $P_{1}, P_{2}, Q_{1}, Q_{2} \in \mathbb{R}[x]$. Montrer que l'on peut calculer $PQ$ à l'aide de trois produits de polynômes réels de degré inférieur à $n$. Quel gain obtient-on, asymptotiquement, si ces produits se font par la méthode classique ? par l'algorithme de Karatsuba ?
+
+    **3.** Comparer avec l'algorithme de Karatsuba : quel est l'analogue de $\mathrm{i}$ ?
+  corrige: |
+    **1.** On a $(a + \mathrm{i} b)(c + \mathrm{i} d) = (ac - bd) + \mathrm{i}(ad + bc)$, et $ad + bc = (a + b)(c + d) - ac - bd$. On calcule donc $u = ac$, $v = bd$ et $w = (a + b)(c + d)$, puis 
+    $$\boxed{(a + \mathrm{i} b)(c + \mathrm{i} d) = (u - v) + \mathrm{i}(w - u - v),}$$
+     avec trois multiplications et cinq additions ou soustractions : $a + b$, $c + d$, $u - v$, puis $w - u$ et $(w - u) - v$.
+
+    **2.** Les mêmes identités valent dans l'anneau commutatif $\mathbb{R}[x]$ : 
+    $$PQ = (P_{1}Q_{1} - P_{2}Q_{2}) + \mathrm{i}\big((P_{1} + P_{2})(Q_{1} + Q_{2}) - P_{1}Q_{1} - P_{2}Q_{2}\big).$$
+     On fait trois produits de polynômes réels de degré $< n$ au lieu de quatre, plus $O(n)$ additions. Si les produits sont classiques, en $\Theta(n^{2})$, comme avec Karatsuba, en $\Theta(n^{\log_{2}3})$, le coût total est multiplié par $\frac{3}{4}$ asymptotiquement : 
+    $$\boxed{\text{gain d'un facteur } \tfrac{3}{4} \text{ dans les deux cas.}}$$
+     Le gain est un facteur constant, et non un changement d'exposant, car l'astuce n'est appliquée qu'une fois.
+
+    **3.** L'algorithme de Karatsuba repose sur la même identité, 
+    $$P_{0}Q_{1} + P_{1}Q_{0} = (P_{0} + P_{1})(Q_{0} + Q_{1}) - P_{0}Q_{0} - P_{1}Q_{1},$$
+     appliquée à $(P_{0} + X^{m}P_{1})(Q_{0} + X^{m}Q_{1})$. L'analogue de $\mathrm{i}$ est $X^{m}$. La différence est que $\mathrm{i}^{2} = -1$ replie le terme $\mathrm{i}^{2}bd$ sur la partie réelle, alors que $X^{2m}$ est une puissance nouvelle ; et surtout Karatsuba applique l'identité récursivement, ce qui change l'exposant.
+- id: "m1-acf-02-04"
+  feuille: "f-m1-acf-02"
+  numero: 4
+  partie: "Multiplications rapides"
+  etoiles: 3
+  types: [Algorithmique, Problème, Calcul]
+  mots_cles: [multiplications rapides]
+  noeuds: [pol-principal, ar-asymptotique]
+  notions: []
+  source: "feuille n° 4, exercice 2"
+  page_enonce: 2
+  page_corrige: 3
+  enonce: |
+    Soit $R$ un polynôme de degré au plus $4$ à coefficients complexes.
+
+    **1.** Combien de valeurs de $R$ faut-il connaître pour pouvoir le reconstituer ?
+
+    **2.** On note $R = a_{4}X^{4} + a_{3}X^{3} + a_{2}X^{2} + a_{1}X + a_{0}$ et $R(\infty) = a_{4}$. Montrer l'égalité 
+    $$\begin{pmatrix} 1 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 1 & 1 & 1 & 1 & 1 \\ 1 & -1 & 1 & -1 & 1 \\ 16 & 8 & 4 & 2 & 1 \end{pmatrix}\begin{pmatrix} a_{4} \\ a_{3} \\ a_{2} \\ a_{1} \\ a_{0} \end{pmatrix} = \begin{pmatrix} R(\infty) \\ R(0) \\ R(1) \\ R(-1) \\ R(2) \end{pmatrix}.$$
+
+    **3.** En déduire l'égalité 
+    $$\begin{pmatrix} a_{4} \\ a_{3} \\ a_{2} \\ a_{1} \\ a_{0} \end{pmatrix} = \begin{pmatrix} 1 & 0 & 0 & 0 & 0 \\ -2 & \frac{1}{2} & -\frac{1}{2} & -\frac{1}{6} & \frac{1}{6} \\ -1 & -1 & \frac{1}{2} & \frac{1}{2} & 0 \\ 2 & -\frac{1}{2} & 1 & -\frac{1}{3} & -\frac{1}{6} \\ 0 & 1 & 0 & 0 & 0 \end{pmatrix}\begin{pmatrix} R(\infty) \\ R(0) \\ R(1) \\ R(-1) \\ R(2) \end{pmatrix}.$$
+
+    **4.** Soient $P = 3X^{2} + X - 1$, $Q = X^{2} - 2X + 1$ et $R = PQ$. Calculer $R(\infty)$, $R(0)$, $R(1)$, $R(-1)$ et $R(2)$, puis reconstituer $R$ à l'aide de la question précédente.
+
+    Il aurait été plus simple de calculer $R$ en multipliant $P$ et $Q$ de façon classique, mais un traitement récursif de cette méthode donne un algorithme plus efficace quand les degrés de $P$ et de $Q$ sont grands. On suppose désormais que $P$ et $Q$ sont des polynômes de $\mathbb{C}[X]$ de degrés strictement inférieurs à $n = 3^{r}$. On note $\mathrm{Interp}(z_{1}, \ldots, z_{5}, Y)$ le polynôme $R$ en la variable $Y$, de degré au plus $4$, dont les valeurs en $\infty$, $0$, $1$, $-1$ et $2$ sont $z_{1}, \ldots, z_{5}$. On considère l'algorithme suivant, dit de Toom-Cook.
+
+    **Toom-Cook**$(P, Q, n)$ :
+
+    **(1)** Si $n = 1$, retourner $PQ$.
+
+    **(2)** Écrire $P = (X^{n/3})^{2}P_{2} + X^{n/3}P_{1} + P_{0}$ et $Q = (X^{n/3})^{2}Q_{2} + X^{n/3}Q_{1} + Q_{0}$, où les $P_{i}$ et les $Q_{i}$ sont des polynômes de degrés strictement inférieurs à $n/3$.
+
+    **(3)** Former les polynômes $A = Y^{2}P_{2} + YP_{1} + P_{0}$ et $B = Y^{2}Q_{2} + YQ_{1} + Q_{0}$ de $\mathbb{C}[X][Y]$.
+
+    **(4)** Pour $i$ de $1$ à $5$, calculer $z_{i} = \text{Toom-Cook}\big(A(y_{i}), B(y_{i}), n/3\big)$, où $(y_{1}, \ldots, y_{5}) = (\infty, 0, 1, -1, 2)$ et $A(\infty)$ désigne le coefficient de $Y^{2}$ de $A$.
+
+    **(5)** Calculer $\mathrm{Produit} = \mathrm{Interp}(z_{1}, z_{2}, z_{3}, z_{4}, z_{5}, Y)$.
+
+    **(6)** Retourner $\mathrm{Produit}(X^{n/3})$.
+
+    **7.** Expliquer ce que fait l'algorithme et pourquoi il calcule $PQ$.
+
+    **8.** Y a-t-il un lien entre cet algorithme et l'algorithme de Karatsuba ?
+
+    **9.** Quelle est la complexité algébrique de l'algorithme de Toom-Cook ? Sur quels anneaux de coefficients peut-on l'utiliser ?
+  corrige: |
+    **1.** Un polynôme de degré au plus $4$ a $5$ coefficients ; deux tels polynômes qui coïncident en $5$ points distincts sont égaux, car leur différence a $5$ racines. 
+    $$\boxed{\text{il faut } 5 \text{ valeurs.}}$$
+
+    **2.** On a $R(\infty) = a_{4}$, $R(0) = a_{0}$, $R(1) = a_{4} + a_{3} + a_{2} + a_{1} + a_{0}$, $R(-1) = a_{4} - a_{3} + a_{2} - a_{1} + a_{0}$ et $R(2) = 16a_{4} + 8a_{3} + 4a_{2} + 2a_{1} + a_{0}$ : ce sont les cinq lignes du produit matriciel.
+
+    **3.** Il suffit de vérifier que le produit de la matrice de la question 2 par celle de la question 3 est l'identité ; par exemple, la deuxième ligne de la seconde matrice donne, appliquée aux valeurs de $R$, 
+    $$-2a_{4} + \frac{a_{0}}{2} - \frac{1}{2}(a_{4} + a_{3} + a_{2} + a_{1} + a_{0}) - \frac{1}{6}(a_{4} - a_{3} + a_{2} - a_{1} + a_{0}) + \frac{1}{6}(16a_{4} + 8a_{3} + 4a_{2} + 2a_{1} + a_{0}) = a_{3},$$
+     et les autres lignes se vérifient de même. Les deux matrices sont donc inverses l'une de l'autre.
+
+    **4.** On a $P(0) = -1$, $Q(0) = 1$, $P(1) = 3$, $Q(1) = 0$, $P(-1) = 1$, $Q(-1) = 4$, $P(2) = 13$, $Q(2) = 1$, et les coefficients dominants valent $3$ et $1$ : 
+    $$R(\infty) = 3, \quad R(0) = -1, \quad R(1) = 0, \quad R(-1) = 4, \quad R(2) = 13.$$
+     La matrice de la question 3 donne $a_{4} = 3$, $a_{3} = -6 - \frac{1}{2} - 0 - \frac{2}{3} + \frac{13}{6} = -5$, $a_{2} = -3 + 1 + 0 + 2 = 0$, $a_{1} = 6 + \frac{1}{2} + 0 - \frac{4}{3} - \frac{13}{6} = 3$ et $a_{0} = -1$ : 
+    $$\boxed{R = 3X^{4} - 5X^{3} + 3X - 1,}$$
+     ce que confirme le développement direct de $(3X^{2} + X - 1)(X^{2} - 2X + 1)$.
+
+    **5.** L'algorithme découpe $P$ et $Q$ en trois blocs, ce qui revient à écrire $P = A(X^{n/3})$ et $Q = B(X^{n/3})$, où $A, B \in \mathbb{C}[X][Y]$ sont de degré au plus $2$ en $Y$. Leur produit $AB$ est de degré au plus $4$ en $Y$ ; on le reconstitue par interpolation à partir de ses valeurs en $\infty, 0, 1, -1, 2$, qui sont les produits $A(y_{i})B(y_{i})$ de polynômes en $X$ de degrés $< n/3$, calculés récursivement. L'interpolation ne fait intervenir que des combinaisons linéaires à coefficients rationnels, données par la question 3, appliquées coefficient par coefficient. Enfin, $PQ = (AB)(X^{n/3})$ : 
+    $$\boxed{\text{Toom-Cook}(P, Q, n) = PQ.}$$
+
+    **6.** L'algorithme de Karatsuba est le cas où l'on découpe en deux blocs : $A = YP_{1} + P_{0}$ est de degré $1$, $AB$ de degré $2$, et on le reconstitue à partir de trois valeurs, en $\infty$, $0$ et $1$ : $P_{1}Q_{1}$, $P_{0}Q_{0}$ et $(P_{1} + P_{0})(Q_{1} + Q_{0})$. Karatsuba et Toom-Cook sont les deux premiers termes d'une famille : découper en $k$ blocs et évaluer en $2k - 1$ points.
+
+    **7.** Les étapes (2), (3), (5) et (6) sont des combinaisons linéaires de polynômes de degrés $O(n)$, à coefficients fixes : elles coûtent $O(n)$ opérations. L'étape (4) fait cinq appels sur des polynômes de degrés $< n/3$. Donc $T(n) \leqslant 5T(n/3) + Mn$, et le lemme maître, avec $5 > 3$, donne 
+    $$\boxed{T(n) = O\left(n^{\log_{3}5}\right) = O(n^{1{,}465}),}$$
+     ce qui améliore l'exposant $\log_{2}3 \approx 1{,}585$ de Karatsuba. L'interpolation divise par $2$ et par $3$ : l'algorithme fonctionne sur tout anneau où $2$ et $3$ sont inversibles, par exemple $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$ ou $\mathbb{F}_{p}$ pour $p \geqslant 5$. En découpant en $k$ blocs, on obtient l'exposant $\log_{k}(2k - 1)$, qui tend vers $1$, mais au prix de constantes qui explosent : en pratique, on passe à la FFT du chapitre 3.
+- id: "m1-acf-02-05"
+  feuille: "f-m1-acf-02"
+  numero: 5
+  partie: "Multiplications rapides"
+  etoiles: 2
+  types: [Démonstration, Calcul]
+  mots_cles: [multiplications rapides]
+  noeuds: [pol-principal, ar-asymptotique]
+  notions: []
+  source: "feuille n° 4, exercice 5 (début)"
+  page_enonce: 3
+  page_corrige: 4
+  enonce: |
+    Soient $A$ et $B$ deux matrices $n \times n$ à coefficients dans un anneau commutatif $R$. On cherche à calculer $C = AB$ de façon économique. On suppose pour commencer (questions 1 à 4) que $n$ est une puissance de $2$. On découpe $A$, $B$ et $C$ en quatre blocs $\frac{n}{2} \times \frac{n}{2}$ : 
+    $$A = \begin{pmatrix} A_{1} & A_{2} \\ A_{3} & A_{4} \end{pmatrix}, \qquad B = \begin{pmatrix} B_{1} & B_{2} \\ B_{3} & B_{4} \end{pmatrix}, \qquad C = \begin{pmatrix} C_{1} & C_{2} \\ C_{3} & C_{4} \end{pmatrix}.$$
+
+    **1.** Exprimer les $C_{i}$ à l'aide des $A_{i}$ et des $B_{i}$. Combien de produits de matrices $\frac{n}{2} \times \frac{n}{2}$ fait-on ? Montrer que l'algorithme récursif correspondant effectue $O(n^{3})$ opérations dans $R$, comme la méthode classique.
+
+    **2.** En 1969, Volker Strassen a remarqué qu'il suffit de sept produits : 
+    $$\begin{aligned} M_{1} &= (A_{1} + A_{4})(B_{1} + B_{4}), & M_{2} &= (A_{3} + A_{4})B_{1}, & M_{3} &= A_{1}(B_{2} - B_{4}), \\ M_{4} &= A_{4}(B_{3} - B_{1}), & M_{5} &= (A_{1} + A_{2})B_{4}, & M_{6} &= (A_{3} - A_{1})(B_{1} + B_{2}), \\ M_{7} &= (A_{2} - A_{4})(B_{3} + B_{4}). \end{aligned}$$
+     Exprimer $C_{1}, C_{2}, C_{3}, C_{4}$ comme sommes de $M_{i}$, et vérifier ces expressions. Pourquoi est-il essentiel que ces formules n'utilisent pas la commutativité de la multiplication ?
+
+    **3.** Combien d'additions de matrices $\frac{n}{2} \times \frac{n}{2}$ l'algorithme de Strassen effectue-t-il à chaque étape ? On note $T(n)$ le nombre d'opérations dans $R$ ; écrire la relation entre $T(n)$ et $T(n/2)$.
+
+    **4.** En utilisant, sans le démontrer, le lemme maître avec un terme de recombinaison $Mx^{2}$ (si $f(x) \leqslant 7f(x/2) + Mx^{2}$, alors $f(x) = O(x^{\log_{2}7})$ puisque $7 > 2^{2}$), montrer que $T(n) = O(n^{\log_{2}7})$, avec $\log_{2}7 \approx 2{,}807$.
+
+    **5.** Lorsque $n$ n'est pas une puissance de $2$, comment se ramener au cas précédent ? Montrer que la complexité reste en $O(n^{\log_{2}7})$.
+
+    **6.** Pour quelles tailles l'algorithme de Strassen devient-il avantageux ? On comparera le nombre exact d'opérations de la méthode classique, $n^{2}(2n - 1)$, à celui d'un algorithme qui applique une étape de Strassen puis la méthode classique aux sept produits de taille $\frac{n}{2}$.
+  corrige: |
+    **1.** Le produit par blocs donne 
+    $$C_{1} = A_{1}B_{1} + A_{2}B_{3}, \quad C_{2} = A_{1}B_{2} + A_{2}B_{4}, \quad C_{3} = A_{3}B_{1} + A_{4}B_{3}, \quad C_{4} = A_{3}B_{2} + A_{4}B_{4},$$
+     soit $8$ produits et $4$ additions de matrices $\frac{n}{2} \times \frac{n}{2}$. Le coût vérifie 
+    $$T(n) = 8T(n/2) + 4(n/2)^{2} = 8T(n/2) + n^{2}.$$
+     Le lemme maître avec un terme en $x^{2}$, et $8 > 2^{2}$, donne $O(n^{\log_{2}8})$ : 
+    $$\boxed{8 \text{ produits}, \qquad T(n) = O(n^{3}).}$$
+     Découper en blocs ne fait donc rien gagner par soi-même : tout le gain viendra de la réduction du nombre de produits.
+
+    **2.** On trouve 
+    $$\boxed{C_{1} = M_{1} + M_{4} - M_{5} + M_{7}, \quad C_{2} = M_{3} + M_{5}, \quad C_{3} = M_{2} + M_{4}, \quad C_{4} = M_{1} - M_{2} + M_{3} + M_{6}.}$$
+     Vérifions $C_{1}$, en développant sans jamais échanger l'ordre des facteurs : 
+    $$\begin{aligned} M_{1} + M_{4} - M_{5} + M_{7} &= (A_{1}B_{1} + A_{1}B_{4} + A_{4}B_{1} + A_{4}B_{4}) + (A_{4}B_{3} - A_{4}B_{1}) \\ &\quad - (A_{1}B_{4} + A_{2}B_{4}) + (A_{2}B_{3} + A_{2}B_{4} - A_{4}B_{3} - A_{4}B_{4}) = A_{1}B_{1} + A_{2}B_{3}. \end{aligned}$$
+     De même, $M_{3} + M_{5} = A_{1}B_{2} - A_{1}B_{4} + A_{1}B_{4} + A_{2}B_{4} = C_{2}$, $M_{2} + M_{4} = A_{3}B_{1} + A_{4}B_{1} + A_{4}B_{3} - A_{4}B_{1} = C_{3}$, et 
+    $$\begin{aligned} M_{1} - M_{2} + M_{3} + M_{6} &= A_{1}B_{1} + A_{1}B_{4} + A_{4}B_{1} + A_{4}B_{4} - A_{3}B_{1} - A_{4}B_{1} + A_{1}B_{2} - A_{1}B_{4} \\ &\quad + A_{3}B_{1} + A_{3}B_{2} - A_{1}B_{1} - A_{1}B_{2} = A_{3}B_{2} + A_{4}B_{4} = C_{4}. \end{aligned}$$
+     Les blocs sont des matrices, qui ne commutent pas : les formules seraient fausses si elles utilisaient $XY = YX$. C'est précisément ce qui permet de les appliquer récursivement, les $M_{i}$ étant eux-mêmes calculés par l'algorithme.
+
+    **3.** Il faut $10$ additions pour former les facteurs des $M_{i}$ (deux pour $M_{1}$, $M_{6}$ et $M_{7}$, une pour les autres) et $8$ pour former les $C_{i}$ (trois pour $C_{1}$ et $C_{4}$, une pour $C_{2}$ et $C_{3}$), chacune coûtant $(n/2)^{2}$ opérations : 
+    $$\boxed{18 \text{ additions de matrices}, \qquad T(n) = 7T\left(\frac{n}{2}\right) + \frac{9}{2}n^{2}.}$$
+
+    **4.** La fonction $f(x) = T(x)/T(1)$, prolongée de façon croissante entre les puissances de $2$, vérifie $f(x) \leqslant 7f(x/2) + Mx^{2}$ ; comme $7 > 2^{2} = 4$, 
+    $$\boxed{T(n) = O\left(n^{\log_{2}7}\right) = O(n^{2{,}807}).}$$
+
+    **5.** On complète $A$ et $B$ par des zéros en matrices $N \times N$, où $N$ est la plus petite puissance de $2$ au moins égale à $n$ : le produit des matrices complétées contient $AB$ dans son coin supérieur gauche. Comme $N < 2n$, le coût est $O(N^{\log_{2}7}) = O\big((2n)^{\log_{2}7}\big) = O(7n^{\log_{2}7})$ : 
+    $$\boxed{\text{la complexité reste en } O(n^{\log_{2}7}).}$$
+     En pratique, on évite de presque doubler la taille en ne complétant que d'une ligne et d'une colonne quand $n$ est impair, à chaque étape de la récursion.
+
+    **6.** La méthode classique calcule $n^{2}$ coefficients, chacun avec $n$ multiplications et $n - 1$ additions : $n^{2}(2n - 1) = 2n^{3} - n^{2}$ opérations. Une étape de Strassen suivie de la méthode classique coûte $7\left(\frac{n}{2}\right)^{2}(n - 1) + 18\left(\frac{n}{2}\right)^{2} = \frac{7}{4}n^{3} + \frac{11}{4}n^{2}$. La différence vaut 
+    $$2n^{3} - n^{2} - \frac{7}{4}n^{3} - \frac{11}{4}n^{2} = \frac{n^{2}}{4}(n - 15),$$
+     positive dès que $n > 15$ : 
+    $$\boxed{\text{une étape de Strassen est rentable dès } n \geqslant 16.}$$
+     En pratique, le seuil est plus élevé, de l'ordre de quelques centaines, car les additions supplémentaires gênent l'usage de la mémoire. On applique donc Strassen tant que les blocs dépassent ce seuil, puis la méthode classique. Depuis 1969, l'exposant a été abaissé à environ $2{,}37$ par d'autres méthodes, sans que l'on sache s'il peut descendre jusqu'à $2$.
+- id: "m1-acf-02-06"
+  feuille: "f-m1-acf-02"
+  numero: 6
+  partie: "Programmation sur machine"
+  etoiles: 2
+  types: [Calcul]
+  mots_cles: [programmation sur machine]
+  noeuds: [pol-principal]
+  notions: []
+  source: "feuille n° 3, exercice 2 (sur machine)"
+  page_enonce: 4
+  page_corrige: 5
+  enonce: |
+    *Sur machine.* On rappelle le principe de l'algorithme de Karatsuba. On désire calculer le produit de deux polynômes $P, Q \in R[X]$ de degrés $< n$, où $R$ est un anneau commutatif. L'approche naïve a une complexité algébrique en $O(n^{2})$. Supposons $n > 1$ et $n$ pair, et posons $m = n/2$. On écrit $P = X^{m}P_{1} + P_{0}$ et $Q = X^{m}Q_{1} + Q_{0}$, où $P_{1}$, $P_{0}$, $Q_{1}$ et $Q_{0}$ sont des polynômes de degrés $< m$. On a alors 
+    $$PQ = X^{n}P_{1}Q_{1} + X^{m}\big((P_{1} + P_{0})(Q_{1} + Q_{0}) - P_{1}Q_{1} - P_{0}Q_{0}\big) + P_{0}Q_{0},$$
+     de sorte qu'il suffit de calculer trois produits de polynômes de degrés $< m$. On utilise cette idée de façon récursive. Les polynômes de degré $< n$ sont représentés par la liste de leurs $n$ coefficients, en complétant éventuellement par des $0$.
+
+    **1.** Soit $n$ une puissance de $2$. Écrire une procédure récursive `Karatsuba(P, Q, n)` qui prend en entrée deux listes $P$ et $Q$ de longueur $n$ et renvoie une liste de longueur $2n$ représentant $PQ$. Dans cette procédure, on n'utilisera que des opérations sur les listes, sans faire intervenir aucun polynôme.
+
+    **2.** Tester cette procédure sur des polynômes de petits degrés.
+
+    **3.** La tester sur de gros polynômes choisis au hasard, en comparant son résultat avec le produit calculé par Sage. On rappelle que `Zx.<x> = PolynomialRing(ZZ)` définit l'anneau $\mathbb{Z}[x]$, que `Zx.random_element(n - 1, -100, 100)` renvoie un polynôme de degré au plus $n - 1$ à coefficients dans $\llbracket -100\,,100 \rrbracket$, et que `[p[i] for i in range(n)]` donne la liste des coefficients de $p$.
+  corrige: |
+    **1.** On suit la formule de l'énoncé, en découpant les listes avec la syntaxe `P[:m]` et `P[m:]`.
+
+    ```python
+    def Karatsuba(P, Q, n):
+        if n == 1:
+            return [P[0]*Q[0], 0]
+        m = n // 2
+        P0, P1, Q0, Q1 = P[:m], P[m:], Q[:m], Q[m:]
+        A = Karatsuba(P1, Q1, m)                          # P1*Q1
+        B = Karatsuba(P0, Q0, m)                          # P0*Q0
+        C = Karatsuba([P0[i] + P1[i] for i in range(m)],
+                      [Q0[i] + Q1[i] for i in range(m)], m)
+        R = [0] * (2*n)
+        for i in range(n):
+            R[i] += B[i]                                  # P0*Q0
+            R[i + m] += C[i] - A[i] - B[i]                # terme median
+            R[i + n] += A[i]                              # X^n * P1*Q1
+        return R
+    ```
+
+    Les listes renvoyées par les appels récursifs sont de longueur $2m = n$, d'où la boucle de longueur $n$. Le cas $n = 1$ renvoie une liste de longueur $2$, pour que la longueur soit toujours $2n$.
+
+    **2.** Par exemple, pour $P = 1 + 2X$ et $Q = 3 + X$, `Karatsuba([1, 2], [3, 1], 2)` renvoie `[3, 7, 2, 0]`, c'est-à-dire $3 + 7X + 2X^{2}$, qui est bien $PQ$.
+
+    **3.** On compare au produit calculé par Sage sur des polynômes aléatoires.
+
+    ```python
+    Zx.<x> = PolynomialRing(ZZ)
+    for n in [1, 2, 4, 8, 64, 256]:
+        for t in range(5):
+            p = Zx.random_element(n - 1, -100, 100)
+            q = Zx.random_element(n - 1, -100, 100)
+            R = Karatsuba([p[i] for i in range(n)], [q[i] for i in range(n)], n)
+            assert Zx(R) == p*q
+    ```
+
+    Tous les tests passent. La commande `Zx(R)` reconstruit un polynôme à partir de la liste de ses coefficients. L'erreur la plus répandue est de mal placer le terme médian : il est décalé de $m = n/2$, et non de $n$.
+- id: "m1-acf-02-07"
+  feuille: "f-m1-acf-02"
+  numero: 7
+  partie: "Programmation sur machine"
+  etoiles: 1
+  types: [Calcul]
+  mots_cles: [programmation sur machine]
+  noeuds: [pol-principal]
+  notions: []
+  source: "feuille n° 3, exercice 3 (sur machine)"
+  page_enonce: 4
+  page_corrige: 6
+  enonce: |
+    *Sur machine.*
+
+    **1.** Écrire une procédure permettant de générer une liste $l$ dont les éléments sont les entiers $1, 2, \ldots, n$, placés dans un ordre aléatoire.
+
+    **2.** Programmer le tri fusion et le tester sur $l$. On pourra :
+
+    • écrire une procédure `division` coupant une liste de longueur $n$ en deux tableaux de longueurs respectives $\lfloor n/2\rfloor$ et $\lceil n/2\rceil$, dont la concaténation est la liste initiale ;
+
+    • écrire une procédure `fusion` prenant en argument deux listes d'entiers triées et qui renvoie une liste triée contenant tous les éléments des deux listes ;
+
+    • écrire une procédure `tri` à l'aide des deux procédures précédentes.
+
+    **3.** Comparer avec le tri naïf, dit tri sélection, qui est en $O(n^{2})$ et qui consiste à rechercher successivement le plus petit élément de $l$, puis de $l$ privé de cet élément, etc. Pour comparer les temps de calcul, on peut utiliser la commande `time`.
+  corrige: |
+    **1.** On mélange la liste $[1, \ldots, n]$ ; Sage fournit la commande `shuffle`.
+
+    ```python
+    def liste_aleatoire(n):
+        l = list(range(1, n + 1))
+        shuffle(l)
+        return l
+    ```
+
+    **2.** On écrit les trois procédures demandées.
+
+    ```python
+    def division(l):
+        m = len(l) // 2
+        return l[:m], l[m:]
+
+    def fusion(l1, l2):
+        i, j, l = 0, 0, []
+        while i < len(l1) and j < len(l2):
+            if l1[i] <= l2[j]:
+                l.append(l1[i]); i += 1
+            else:
+                l.append(l2[j]); j += 1
+        return l + l1[i:] + l2[j:]
+
+    def tri(l):
+        if len(l) <= 1:
+            return l
+        a, b = division(l)
+        return fusion(tri(a), tri(b))
+    ```
+
+    Le test `tri(l) == sorted(l)` renvoie `True` sur des listes aléatoires de toutes tailles.
+
+    **3.** Le tri sélection s'écrit en quelques lignes.
+
+    ```python
+    def selection(l):
+        l, r = list(l), []
+        while l:
+            m = min(l); l.remove(m); r.append(m)
+        return r
+    ```
+
+    Sur des listes aléatoires de longueurs $1000$, $2000$ et $4000$, le temps du tri fusion double à peu près quand $n$ double, ce qui est la signature d'un coût en $n\log n$ pour ces tailles, tandis que celui du tri sélection est multiplié par $4$ environ, signature d'un coût quadratique. Pour $n = 4000$, le tri sélection est déjà plus de dix fois plus lent. Seuls les rapports de temps ont un sens : les valeurs absolues dépendent de la machine.
+- id: "m1-acf-02-08"
+  feuille: "f-m1-acf-02"
+  numero: 8
+  partie: "Tri, sélection et géométrie"
+  etoiles: 1
+  types: [Démonstration, Calcul]
+  mots_cles: [tri et sélection]
+  noeuds: [ar-asymptotique]
+  notions: []
+  page_enonce: 5
+  page_corrige: 7
+  enonce: |
+    Une *inversion* d'une liste $l = [l_{0}, \ldots, l_{n - 1}]$ d'entiers distincts est un couple d'indices $(i, j)$ tel que $i < j$ et $l_{i} > l_{j}$. On note $\mathrm{inv}(l)$ leur nombre.
+
+    **1.** Montrer que $0 \leqslant \mathrm{inv}(l) \leqslant \frac{n(n - 1)}{2}$, et préciser les cas d'égalité. Quel est le coût du calcul naïf de $\mathrm{inv}(l)$ ?
+
+    **2.** On coupe $l$ en deux moitiés $l'$ et $l''$. Montrer que $\mathrm{inv}(l) = \mathrm{inv}(l') + \mathrm{inv}(l'') + c$, où $c$ est le nombre de couples $(x, y) \in l' \times l''$ tels que $x > y$.
+
+    **3.** Modifier l'algorithme de fusion de deux listes triées pour qu'il calcule aussi le nombre $c$ : lorsque l'on place en sortie un élément de la seconde liste, combien d'éléments de la première liste lui sont supérieurs ? En déduire un algorithme qui calcule $\mathrm{inv}(l)$ en $O(n\log n)$ comparaisons.
+
+    **4.** Calculer $\mathrm{inv}(l)$ pour $l = [3, 7, 1, 8, 2, 6, 5, 4]$ par cette méthode, et en déduire la signature de la permutation correspondante.
+  corrige: |
+    **1.** Il y a $\binom{n}{2} = \frac{n(n - 1)}{2}$ couples $i < j$. La valeur $0$ est atteinte exactement pour la liste croissante, et la valeur maximale pour la liste décroissante. Le calcul naïf examine tous les couples : 
+    $$\boxed{0 \leqslant \mathrm{inv}(l) \leqslant \frac{n(n - 1)}{2}, \qquad \text{calcul naïf en } O(n^{2}).}$$
+
+    **2.** Un couple $(i, j)$ avec $i < j$ a ses deux indices dans $l'$, ses deux indices dans $l''$, ou $i$ dans $l'$ et $j$ dans $l''$. Les inversions du troisième type sont les couples $(x, y) \in l' \times l''$ avec $x > y$, et ce nombre ne dépend pas de l'ordre des éléments à l'intérieur de $l'$ et de $l''$ : 
+    $$\boxed{\mathrm{inv}(l) = \mathrm{inv}(l') + \mathrm{inv}(l'') + c.}$$
+
+    **3.** On trie récursivement $l'$ et $l''$ en comptant leurs inversions ; le nombre $c$ est inchangé par ces tris. Pendant la fusion de $l'$ et $l''$ triées, lorsque l'on place en sortie un élément $y$ de $l''$, les éléments restants de $l'$, de l'indice courant $i$ à la fin, sont exactement ceux de $l'$ qui sont supérieurs à $y$ : on ajoute $|l'| - i$ à $c$.
+
+    ```python
+    def inversions(l):                    # renvoie (l triee, inv(l))
+        if len(l) <= 1:
+            return l, 0
+        m = len(l) // 2
+        a, x = inversions(l[:m]); b, y = inversions(l[m:])
+        i, j, r, c = 0, 0, [], 0
+        while i < len(a) and j < len(b):
+            if a[i] <= b[j]:
+                r.append(a[i]); i += 1
+            else:
+                r.append(b[j]); j += 1; c += len(a) - i
+        return r + a[i:] + b[j:], x + y + c
+    ```
+
+    Le coût est celui du tri fusion, augmenté d'une addition par comparaison : 
+    $$\boxed{\mathrm{inv}(l) \text{ se calcule en } O(n\log n).}$$
+
+    **4.** Les moitiés sont $[3, 7, 1, 8]$, avec les inversions $(3, 1)$ et $(7, 1)$, et $[2, 6, 5, 4]$, avec $(6, 5)$, $(6, 4)$ et $(5, 4)$. Pour la fusion de $[1, 3, 7, 8]$ et $[2, 4, 5, 6]$, on place $2$ alors que $3, 7, 8$ restent, puis $4$, $5$ et $6$ alors que $7, 8$ restent : $c = 3 + 2 + 2 + 2 = 9$. 
+    $$\boxed{\mathrm{inv}(l) = 2 + 3 + 9 = 14, \qquad \varepsilon = (-1)^{14} = +1.}$$
+     La signature d'une permutation est $(-1)^{\mathrm{inv}}$ : elle se calcule donc en $O(n\log n)$. Le nombre d'inversions sert aussi en statistique, sous le nom de distance de Kendall, à comparer deux classements.
+- id: "m1-acf-02-09"
+  feuille: "f-m1-acf-02"
+  numero: 9
+  partie: "Tri, sélection et géométrie"
+  etoiles: 3
+  types: [Problème, Démonstration, Calcul]
+  mots_cles: [tri et sélection]
+  noeuds: [ar-asymptotique]
+  notions: []
+  page_enonce: 5
+  page_corrige: 8
+  enonce: |
+    On cherche le $k$-ième plus petit élément d'une liste $l$ de $n$ entiers distincts, par exemple la médiane. Trier $l$ coûte $O(n\log n)$ comparaisons ; on va faire mieux. On considère l'algorithme $\mathrm{Select}(l, k)$ suivant :
+
+    **(a)** si $n \leqslant 5$, trier $l$ et renvoyer son $k$-ième élément ;
+
+    **(b)** partager $l$ en $\lceil n/5\rceil$ groupes de $5$ éléments, le dernier pouvant en compter moins, et calculer la médiane de chaque groupe ;
+
+    **(c)** calculer récursivement la médiane $x$ de ces $\lceil n/5\rceil$ médianes ;
+
+    **(d)** partager $l$ en $l_{<} = \{y \in l : y < x\}$ et $l_{>} = \{y \in l : y > x\}$, et soit $j = |l_{<}| + 1$ le rang de $x$ ;
+
+    **(e)** si $k = j$, renvoyer $x$ ; si $k < j$, renvoyer $\mathrm{Select}(l_{<}, k)$ ; sinon renvoyer $\mathrm{Select}(l_{>}, k - j)$.
+
+    **1.** Montrer que l'algorithme renvoie bien le $k$-ième plus petit élément de $l$.
+
+    **2.** Montrer qu'au moins $\frac{3n}{10} - 6$ éléments de $l$ sont strictement inférieurs à $x$, et autant sont strictement supérieurs. En déduire que $|l_{<}|$ et $|l_{>}|$ sont au plus $\frac{7n}{10} + 6$.
+
+    **3.** Soit $T(n)$ le nombre maximal de comparaisons effectuées sur une liste de longueur $n$. Montrer qu'il existe une constante $c$ telle que $T(n) \leqslant T(\lceil n/5\rceil) + T(\lfloor 7n/10\rfloor + 6) + cn$ pour $n$ assez grand.
+
+    **4.** En déduire que $T(n) = O(n)$. Le lemme maître s'applique-t-il ?
+
+    **5.** Que se passe-t-il si l'on forme des groupes de $3$ au lieu de $5$ ?
+
+    **6.** En déduire une variante du tri rapide, qui prend la médiane pour pivot, et dont le coût est en $O(n\log n)$ dans le pire des cas.
+  corrige: |
+    **1.** Par récurrence sur $n$. L'élément $x$ appartient à $l$ et a exactement $j - 1$ éléments strictement plus petits. Si $k = j$, c'est le $k$-ième. Si $k < j$, le $k$-ième plus petit élément de $l$ est dans $l_{<}$, et c'est le $k$-ième de $l_{<}$. Si $k > j$, il est dans $l_{>}$, et il y est le $(k - j)$-ième. Les appels récursifs portent sur des listes strictement plus courtes, car $x$ n'appartient ni à $l_{<}$ ni à $l_{>}$.
+
+    **2.** Au moins la moitié des $g = \lceil n/5\rceil$ médianes sont supérieures ou égales à $x$, soit au moins $\lceil g/2\rceil$ groupes. Chacun de ces groupes contient au moins $3$ éléments supérieurs ou égaux à $x$, sauf peut-être le dernier groupe, incomplet, et celui de $x$. Les éléments étant distincts, au moins 
+    $$3\left(\left\lceil\frac{g}{2}\right\rceil - 2\right) \geqslant \frac{3n}{10} - 6$$
+     éléments sont strictement supérieurs à $x$, et de même pour les éléments strictement inférieurs. Donc 
+    $$\boxed{|l_{<}|, |l_{>}| \leqslant n - \left(\frac{3n}{10} - 6\right) = \frac{7n}{10} + 6.}$$
+
+    **3.** Trier chaque groupe de $5$ demande un nombre borné de comparaisons, d'où $O(n)$ pour l'étape (b). L'étape (c) coûte $T(\lceil n/5\rceil)$, le partage (d) coûte $n - 1$ comparaisons, et l'étape (e) coûte au plus $T(\lfloor 7n/10\rfloor + 6)$ : 
+    $$\boxed{T(n) \leqslant T(\lceil n/5\rceil) + T(\lfloor 7n/10\rfloor + 6) + cn.}$$
+
+    **4.** Montrons par récurrence que $T(n) \leqslant Cn$ pour une constante $C$ assez grande. Pour $n \geqslant 140$, 
+    $$T(n) \leqslant C\left(\frac{n}{5} + 1\right) + C\left(\frac{7n}{10} + 6\right) + cn = Cn - \left(\frac{Cn}{10} - 7C - cn\right),$$
+     et la parenthèse est positive dès que $C \geqslant 20c$ et $n \geqslant 140$, car alors $\frac{Cn}{10} - 7C \geqslant \frac{Cn}{20} \geqslant cn$. On choisit enfin $C$ assez grand pour que $T(n) \leqslant Cn$ pour $n < 140$ : 
+    $$\boxed{T(n) = O(n).}$$
+     Le lemme maître ne s'applique pas, car les deux sous-problèmes ont des tailles différentes. Ce qui compte est que $\frac{1}{5} + \frac{7}{10} = \frac{9}{10} < 1$ : la taille totale des sous-problèmes décroît géométriquement.
+
+    **5.** Avec des groupes de $3$, on ne garantit plus qu'environ $2 \cdot \frac{n}{6} = \frac{n}{3}$ éléments de chaque côté de $x$, et la récurrence devient $T(n) \leqslant T(n/3) + T(2n/3) + cn$. Comme $\frac{1}{3} + \frac{2}{3} = 1$, chaque étage coûte de l'ordre de $cn$ et il y en a $\Theta(\log n)$ : 
+    $$\boxed{\text{on n'obtient plus que } O(n\log n).}$$
+     Les groupes de $5$ sont les plus petits groupes impairs qui conviennent ; les groupes de $7$ conviennent aussi.
+
+    **6.** Dans le tri rapide, on choisit un pivot, on partage la liste en éléments plus petits et plus grands, puis on trie récursivement les deux parties. Avec la médiane, calculée en $O(n)$ par $\mathrm{Select}$, comme pivot, les deux parties ont une taille au plus $\frac{n}{2}$, et $T(n) \leqslant 2T(n/2) + O(n)$ : 
+    $$\boxed{\text{tri rapide en } O(n\log n) \text{ dans le pire des cas.}}$$
+     En pratique, on préfère un pivot aléatoire, qui donne $O(n\log n)$ en moyenne avec de bien meilleures constantes ; la sélection déterministe a surtout un intérêt théorique, celui d'avoir montré en 1973 que la médiane ne coûte pas plus qu'une lecture de la liste, à une constante près.
+- id: "m1-acf-02-10"
+  feuille: "f-m1-acf-02"
+  numero: 10
+  partie: "Tri, sélection et géométrie"
+  etoiles: 3
+  types: [Problème, Démonstration]
+  mots_cles: [tri et sélection]
+  noeuds: [ar-asymptotique]
+  notions: []
+  page_enonce: 5
+  page_corrige: 9
+  enonce: |
+    Soient $p_{1}, \ldots, p_{n}$ des points distincts du plan, $n \geqslant 2$. On cherche la plus petite distance $\delta = \min_{i \neq j}\|p_{i} - p_{j}\|$, pour la norme euclidienne. Le calcul naïf demande $\frac{n(n - 1)}{2}$ distances. On suppose les points triés par abscisse croissante, et l'on coupe l'ensemble en deux moitiés $G$ et $D$ par une droite verticale $x = x_{0}$.
+
+    **1.** On calcule récursivement les plus petites distances $\delta_{G}$ et $\delta_{D}$ à l'intérieur de $G$ et de $D$, et l'on pose $\delta' = \min(\delta_{G}, \delta_{D})$. Montrer que si deux points $p \in G$ et $q \in D$ vérifient $\|p - q\| < \delta'$, alors ils appartiennent tous deux à la bande $B = \{(x, y) : |x - x_{0}| < \delta'\}$.
+
+    **2.** On range les points de $B$ par ordonnée croissante. Montrer que tout rectangle de la forme 
+    $$[x_{0} - \delta', x_{0} + \delta'] \times [y, y + \delta']$$
+     contient au plus $8$ points de l'ensemble, en le découpant en huit carrés de côté $\frac{\delta'}{2}$.
+
+    **3.** En déduire qu'il suffit de comparer chaque point de $B$ aux $7$ points qui le suivent dans l'ordre des ordonnées.
+
+    **4.** Écrire l'algorithme complet. Montrer que si l'on trie la bande à chaque appel, le coût vérifie $T(n) \leqslant 2T(n/2) + O(n\log n)$, et en déduire $T(n) = O\big(n(\log n)^{2}\big)$.
+
+    **5.** Montrer que l'on peut obtenir $O(n\log n)$ en faisant renvoyer à chaque appel récursif la liste de ses points triée par ordonnée, et en fusionnant ces listes.
+
+    **6.** (Culture) On démontre que $\Omega(n\log n)$ opérations sont nécessaires dans le modèle des arbres de décision algébriques. Que peut-on en conclure ?
+  corrige: |
+    **1.** Si $p = (x_{p}, y_{p}) \in G$ et $q = (x_{q}, y_{q}) \in D$, alors $x_{p} \leqslant x_{0} \leqslant x_{q}$ et 
+    $$|x_{p} - x_{0}| \leqslant x_{q} - x_{p} \leqslant \|p - q\| < \delta',$$
+     et de même pour $q$ : 
+    $$\boxed{p, q \in B.}$$
+
+    **2.** Découpons le rectangle $[x_{0} - \delta', x_{0} + \delta'] \times [y, y + \delta']$ en huit carrés de côté $\frac{\delta'}{2}$, quatre de chaque côté de la droite $x = x_{0}$. Chaque carré est entièrement contenu dans le demi-plan de $G$ ou dans celui de $D$. Deux points d'un même carré sont à distance au plus $\frac{\delta'}{\sqrt{2}} < \delta'$ ; ils ne peuvent pas être tous deux dans $G$, ni tous deux dans $D$, par définition de $\delta'$. Chaque carré contient donc au plus un point : 
+    $$\boxed{\text{au plus } 8 \text{ points dans le rectangle.}}$$
+
+    **3.** Soit $p \in B$ et $q \in B$ un point qui le suit dans l'ordre des ordonnées, avec $\|p - q\| < \delta'$. Alors $y_{p} \leqslant y_{q} < y_{p} + \delta'$ et $q$ est dans le rectangle de base $y_{p}$, qui contient aussi $p$ et au plus $6$ autres points. Donc $q$ est l'un des $7$ points qui suivent $p$ : 
+    $$\boxed{\text{il suffit de comparer chaque point de } B \text{ à ses } 7 \text{ successeurs.}}$$
+
+    **4.** L'algorithme est le suivant. Si $n \leqslant 3$, on calcule toutes les distances. Sinon, on coupe en $G$ et $D$ à l'abscisse médiane, on calcule $\delta_{G}$ et $\delta_{D}$ récursivement, puis $\delta' = \min(\delta_{G}, \delta_{D})$ ; on forme la bande $B$, on la trie par ordonnée, et l'on compare chaque point à ses $7$ successeurs ; on renvoie le minimum de $\delta'$ et des distances trouvées. Le partage et la bande coûtent $O(n)$, le tri de la bande $O(n\log n)$ et les comparaisons $O(n)$ : 
+    $$\boxed{T(n) \leqslant 2T(n/2) + O(n\log n), \qquad T(n) = O\big(n(\log n)^{2}\big).}$$
+     La seconde formule s'obtient comme pour la récurrence $T(n) = 2T(n/2) + n\log n$ : chacun des $\log_{2}n$ étages coûte $O(n\log n)$.
+
+    **5.** Faisons renvoyer à chaque appel, en plus de la distance minimale, la liste de ses points triée par ordonnée. L'appel sur $G \cup D$ obtient cette liste en fusionnant les deux listes triées de $G$ et de $D$, en $O(n)$, et en extrait la bande, déjà triée, en $O(n)$. Le tri initial par abscisse coûte $O(n\log n)$ une fois pour toutes, et la récurrence devient $T(n) \leqslant 2T(n/2) + O(n)$ : 
+    $$\boxed{T(n) = O(n\log n).}$$
+     C'est l'idée du tri fusion, glissée dans l'algorithme : la récursion trie les points par ordonnée sans coût supplémentaire.
+
+    **6.** Si $\Omega(n\log n)$ opérations sont nécessaires dans ce modèle, l'algorithme de la question 5 est optimal, à une constante près, parmi les algorithmes qui n'effectuent que des comparaisons et des opérations arithmétiques sur les coordonnées. Comme pour le tri, la borne inférieure s'obtient en comptant les issues possibles d'un arbre de décision. On peut faire mieux, en temps linéaire en moyenne, avec des algorithmes probabilistes qui utilisent la partie entière, hors de ce modèle.
+

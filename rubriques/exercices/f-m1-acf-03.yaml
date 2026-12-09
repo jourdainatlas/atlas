@@ -1,0 +1,361 @@
+- id: "m1-acf-03-01"
+  feuille: "f-m1-acf-03"
+  numero: 1
+  partie: "Calculs de transformées"
+  etoiles: 1
+  types: [Calcul]
+  mots_cles: [transformée de Fourier discrète]
+  noeuds: [gc-cyclotomiques]
+  notions: [racine-unite]
+  source: "feuille n° 4, exercice 1"
+  page_enonce: 1
+  page_corrige: 1
+  enonce: |
+    On se place dans le corps $K = \mathbb{F}_{29}$, et l'on prend $n = 4$.
+
+    **1.** Quelles sont les racines primitives quatrièmes de l'unité dans $\mathbb{F}_{29}$ ? Soit $\omega$ l'une de ces racines.
+
+    **2.** Soit $P = x^{3} + 2x^{2} + 3x - 1 \in \mathbb{F}_{29}[x]$. Exécuter à la main l'algorithme FFT du cours pour calculer $\mathcal{F}_{\omega}(P)$, et vérifier le résultat par une évaluation directe.
+  corrige: |
+    **1.** Le groupe $\mathbb{F}_{29}^{\times}$ est cyclique d'ordre $28$, divisible par $4$ : il contient exactement $\varphi(4) = 2$ éléments d'ordre $4$, qui sont les racines de $x^{2} + 1$. Or $12^{2} = 144 = 5 \times 29 - 1$ : 
+    $$\boxed{\text{les racines primitives quatrièmes de l'unité sont } 12 \text{ et } -12 = 17.}$$
+     On prend $\omega = 12$, de sorte que $\omega^{2} = -1$ et $\omega^{3} = -12 = 17$.
+
+    **2.** On a $P = (a_{0}, a_{1}, a_{2}, a_{3}) = (-1, 3, 2, 1)$. L'algorithme sépare les coefficients pairs et impairs : $P_{0} = (-1, 2)$ et $P_{1} = (3, 1)$, puis calcule leurs transformées de longueur $2$ avec la racine $\omega^{2} = -1$ : 
+    $$L_{0} = (-1 + 2, -1 - 2) = (1, -3), \qquad L_{1} = (3 + 1, 3 - 1) = (4, 2).$$
+     La recombinaison donne $R_{0} = 1 + 4 = 5$, $R_{2} = 1 - 4 = -3$, $R_{1} = -3 + \omega \cdot 2 = 21$ et $R_{3} = -3 - 24 = -27 \equiv 2$ : 
+    $$\boxed{\mathcal{F}_{12}(P) = (5, 21, 26, 2).}$$
+     Directement, $P(1) = 5$ et $P(-1) = -1 + 2 - 3 - 1 = -3 = 26$, puis 
+    $$P(12) = 1728 + 288 + 36 - 1 = 2051 = 70 \times 29 + 21, \qquad P(17) = 4913 + 578 + 51 - 1 = 5541 = 191 \times 29 + 2.$$
+- id: "m1-acf-03-02"
+  feuille: "f-m1-acf-03"
+  numero: 2
+  partie: "Calculs de transformées"
+  etoiles: 1
+  types: [Calcul]
+  mots_cles: [transformée de Fourier discrète]
+  noeuds: [gc-cyclotomiques]
+  notions: [racine-unite]
+  source: "notes de cours, exercice n = 4"
+  page_enonce: 1
+  page_corrige: 1
+  enonce: |
+    Soit $K$ un corps contenant une racine primitive quatrième de l'unité $\omega$, de sorte que $\omega^{2} = -1$, et soit $P = a_{0} + a_{1}x + a_{2}x^{2} + a_{3}x^{3} \in K[x]$.
+
+    **1.** Dérouler entièrement l'algorithme FFT pour $n = 4$, et en déduire des formules explicites pour les quatre valeurs $P(1), P(\omega), P(-1), P(-\omega)$.
+
+    **2.** Compter les additions, les soustractions et les multiplications effectuées, en ne comptant pas les multiplications par $1$ ou par $-1$. Comparer avec l'évaluation de $P$ en quatre points par la méthode de Horner.
+
+    **3.** Dans $\mathbb{C}$, avec $\omega = \mathrm{i}$, la multiplication par $\omega$ est-elle une vraie multiplication ?
+  corrige: |
+    **1.** On pose $P_{0} = (a_{0}, a_{2})$ et $P_{1} = (a_{1}, a_{3})$, dont les transformées de longueur $2$, avec la racine $\omega^{2} = -1$, sont $(a_{0} + a_{2}, a_{0} - a_{2})$ et $(a_{1} + a_{3}, a_{1} - a_{3})$. La recombinaison, avec $\omega^{0} = 1$ et $\omega^{1} = \omega$, donne 
+    $$\boxed{\begin{aligned} P(1) &= (a_{0} + a_{2}) + (a_{1} + a_{3}), & P(-1) &= (a_{0} + a_{2}) - (a_{1} + a_{3}), \\ P(\omega) &= (a_{0} - a_{2}) + \omega(a_{1} - a_{3}), & P(-\omega) &= (a_{0} - a_{2}) - \omega(a_{1} - a_{3}). \end{aligned}}$$
+
+    **2.** Il faut $4$ additions ou soustractions pour former $a_{0} \pm a_{2}$ et $a_{1} \pm a_{3}$, une multiplication pour $\omega(a_{1} - a_{3})$, puis $4$ additions ou soustractions : 
+    $$\boxed{8 \text{ additions ou soustractions et } 1 \text{ multiplication.}}$$
+     La méthode de Horner coûte $3$ multiplications et $3$ additions par point, soit $12$ multiplications et $12$ additions pour les quatre points. Le gain vient de ce que les points $1, \omega, -1, -\omega$ sont opposés deux à deux : $P(\pm z) = P_{0}(z^{2}) \pm zP_{1}(z^{2})$ partage les calculs.
+
+    **3.** Pour $z = x + \mathrm{i} y$, on a $\mathrm{i} z = -y + \mathrm{i} x$ : multiplier par $\mathrm{i}$ revient à échanger les parties réelle et imaginaire et à changer un signe, sans aucune multiplication réelle. La FFT de longueur $4$ sur $\mathbb{C}$ ne fait donc que des additions ; c'est pourquoi on en fait souvent le cas de base des implantations, au lieu de la longueur $2$.
+- id: "m1-acf-03-03"
+  feuille: "f-m1-acf-03"
+  numero: 3
+  partie: "Calculs de transformées"
+  etoiles: 2
+  types: [Démonstration, Calcul]
+  mots_cles: [transformée de Fourier discrète]
+  noeuds: [gc-cyclotomiques]
+  notions: [racine-unite]
+  page_enonce: 1
+  page_corrige: 2
+  enonce: |
+    On se place dans $\mathbb{F}_{17}$ et l'on prend $n = 8$.
+
+    **1.** Montrer que $\omega = 2$ est une racine primitive huitième de l'unité dans $\mathbb{F}_{17}$. Calculer $\omega^{-1}$ et l'inverse de $8$ dans $\mathbb{F}_{17}$.
+
+    **2.** Soient $P = 1 + 2x + x^{3}$ et $Q = 3 + x^{2}$. Calculer $\mathcal{F}_{\omega}(P)$ et $\mathcal{F}_{\omega}(Q)$.
+
+    **3.** En déduire $\mathcal{F}_{\omega}(PQ)$, puis retrouver les coefficients de $PQ$ à l'aide de la formule d'inversion $\mathcal{F}_{\omega^{-1}}\big(\mathcal{F}_{\omega}(R)\big) = nR$, valable pour $\deg R < n$. Vérifier en développant $PQ$.
+
+    **4.** Pourquoi faut-il que $\deg P + \deg Q < 8$ ? Que calcule-t-on si cette condition n'est pas remplie ?
+  corrige: |
+    **1.** On a $2^{4} = 16 = -1$ dans $\mathbb{F}_{17}$, donc $2^{8} = 1$ et l'ordre de $2$ divise $8$ sans diviser $4$ : il vaut $8$. Puis $2 \times 9 = 18 = 1$ et $8 \times 15 = 120 = 7 \times 17 + 1$ : 
+    $$\boxed{\omega = 2 \text{ est d'ordre } 8, \qquad \omega^{-1} = 9, \qquad 8^{-1} = 15.}$$
+
+    **2.** Les puissances de $\omega$ sont $1, 2, 4, 8, 16, 15, 13, 9$. On évalue $P = 1 + 2x + x^{3}$ et $Q = 3 + x^{2}$ en ces points, modulo $17$ : 
+    $$\boxed{\mathcal{F}_{\omega}(P) = (4, 13, 5, 2, 15, 6, 14, 0), \qquad \mathcal{F}_{\omega}(Q) = (4, 7, 2, 16, 4, 7, 2, 16).}$$
+     Par exemple $P(4) = 1 + 8 + 64 = 73 = 4 \times 17 + 5$ et $Q(8) = 3 + 64 = 67 \equiv 16$. On remarque que $\mathcal{F}_{\omega}(Q)$ est périodique de période $4$ : $Q$ ne dépend que de $x^{2}$, et $(\omega^{k + 4})^{2} = (\omega^{k})^{2}$.
+
+    **3.** Comme $\deg PQ = 5 < 8$, la transformée de $PQ$ est le produit composante par composante : 
+    $$\mathcal{F}_{\omega}(PQ) = (16, 6, 10, 15, 9, 8, 11, 0).$$
+     On applique $\mathcal{F}_{9}$ puis l'on multiplie par $8^{-1} = 15$. Par exemple, le coefficient constant vaut $15 \times (16 + 6 + 10 + 15 + 9 + 8 + 11 + 0) = 15 \times 75 = 1125 \equiv 3$. On trouve de même les autres coefficients : 
+    $$\boxed{PQ = 3 + 6x + x^{2} + 5x^{3} + x^{5},}$$
+     ce que confirme le développement $(1 + 2x + x^{3})(3 + x^{2}) = 3 + x^{2} + 6x + 2x^{3} + 3x^{3} + x^{5}$.
+
+    **4.** La transformée de longueur $8$ ne voit que les valeurs aux racines huitièmes de l'unité, c'est-à-dire le reste de la division par $x^{8} - 1$ : en effet $\omega^{8} = 1$. Si $\deg PQ \geqslant 8$, on obtient le produit cyclique $PQ \bmod (x^{8} - 1)$, où les coefficients de $x^{k}$ et de $x^{k + 8}$ sont additionnés. L'erreur la plus répandue est d'oublier de compléter $P$ et $Q$ par des zéros jusqu'à une longueur supérieure au degré du produit.
+- id: "m1-acf-03-04"
+  feuille: "f-m1-acf-03"
+  numero: 4
+  partie: "Calculs de transformées"
+  etoiles: 2
+  types: [Démonstration, Calcul]
+  mots_cles: [transformée de Fourier discrète]
+  noeuds: [gc-cyclotomiques]
+  notions: [racine-unite]
+  page_enonce: 1
+  page_corrige: 2
+  enonce: |
+    Les logiciels de calcul formel effectuent souvent la FFT dans un corps $\mathbb{F}_{p}$ plutôt que dans $\mathbb{C}$, pour calculer exactement. On considère le nombre $p = 998\,244\,353$, dont on admet qu'il est premier.
+
+    **1.** Vérifier que $p - 1 = 2^{23} \times 7 \times 17$.
+
+    **2.** On admet que $3^{(p - 1)/2} \equiv -1 \pmod p$, que $3^{(p - 1)/7} \not\equiv 1 \pmod p$ et que $3^{(p - 1)/17} \not\equiv 1 \pmod p$. Montrer que $3$ engendre le groupe $\mathbb{F}_{p}^{\times}$.
+
+    **3.** Montrer que pour tout $k \leqslant 23$, l'élément $\omega_{k} = 3^{(p - 1)/2^{k}}$ est une racine primitive $2^{k}$-ième de l'unité, et que $\mathbb{F}_{p}$ ne contient aucune racine primitive $2^{24}$-ième de l'unité. Quelle est la plus grande longueur de FFT, puissance de $2$, que l'on peut utiliser dans $\mathbb{F}_{p}$ ?
+
+    **4.** Le nombre $p$ s'écrit sur $30$ bits. Pourquoi ce choix est-il commode sur un ordinateur dont les mots machine ont $64$ bits ? Pourquoi cherche-t-on des nombres premiers de la forme $c \cdot 2^{k} + 1$ avec $k$ grand ?
+  corrige: |
+    **1.** On a $2^{23} = 8\,388\,608$ et $8\,388\,608 \times 119 = 998\,244\,352$, avec $119 = 7 \times 17$ : 
+    $$\boxed{p - 1 = 2^{23} \times 7 \times 17.}$$
+
+    **2.** L'ordre $d$ de $3$ dans $\mathbb{F}_{p}^{\times}$ divise $p - 1$. S'il était un diviseur strict, il diviserait $\frac{p - 1}{q}$ pour l'un des facteurs premiers $q \in \{2, 7, 17\}$ de $p - 1$, et l'on aurait $3^{(p - 1)/q} = 1$, ce qui est exclu : 
+    $$\boxed{3 \text{ est d'ordre } p - 1 : \text{ c'est un générateur de } \mathbb{F}_{p}^{\times}.}$$
+
+    **3.** L'élément $\omega_{k} = 3^{(p - 1)/2^{k}}$ a pour ordre $\frac{p - 1}{\operatorname{pgcd}(p - 1, (p - 1)/2^{k})} = 2^{k}$, puisque $3$ est d'ordre $p - 1$ et que $2^{k} \mid p - 1$ pour $k \leqslant 23$. Une racine primitive $2^{24}$-ième de l'unité serait un élément d'ordre $2^{24}$, qui devrait diviser $p - 1$, ce qui est faux : 
+    $$\boxed{\text{longueur maximale } 2^{23} = 8\,388\,608.}$$
+     On peut donc multiplier dans $\mathbb{F}_{p}[x]$ des polynômes dont le produit est de degré inférieur à $2^{23}$, soit plus de huit millions de coefficients.
+
+    **4.** Les éléments de $\mathbb{F}_{p}$ s'écrivent sur $30$ bits, et le produit de deux d'entre eux sur $60$ bits : il tient dans un mot machine de $64$ bits, et la réduction modulo $p$ se fait sans arithmétique multiprécision. La forme $c \cdot 2^{k} + 1$, avec $k$ grand, assure que $2^{k}$ divise $p - 1$, donc que $\mathbb{F}_{p}^{\times}$, qui est cyclique, contient des racines primitives $2^{k}$-ièmes de l'unité, indispensables à la FFT de longueur $2^{k}$. Ces nombres sont appelés nombres de Proth ; le théorème de Dirichlet sur les progressions arithmétiques garantit qu'il y a une infinité de nombres premiers de la forme $c \cdot 2^{k} + 1$ pour $k$ fixé.
+- id: "m1-acf-03-05"
+  feuille: "f-m1-acf-03"
+  numero: 5
+  partie: "Transformée de Fourier et algèbre linéaire"
+  etoiles: 2
+  types: [Démonstration]
+  mots_cles: [transformée de Fourier et algèbre linéaire]
+  noeuds: [gc-cyclotomiques]
+  notions: [racine-unite, valeur-propre]
+  page_enonce: 2
+  page_corrige: 3
+  enonce: |
+    Soient $n \geqslant 2$, $\omega = \mathrm{e}^{2\mathrm{i}\pi/n}$, et $c = (c_{0}, \ldots, c_{n - 1}) \in \mathbb{C}^{n}$. On note $c(X) = \sum_{l = 0}^{n - 1}c_{l}X^{l}$ et l'on appelle *matrice circulante* associée à $c$ la matrice $C = (c_{(k - j) \bmod n})_{0 \leqslant j, k \leqslant n - 1}$ : chaque ligne s'obtient en décalant la précédente d'un cran vers la droite.
+
+    **1.** Soit $J$ la matrice circulante associée à $(0, 1, 0, \ldots, 0)$. Montrer que $C = \sum_{l = 0}^{n - 1}c_{l}J^{l}$.
+
+    **2.** Pour $m \in \llbracket 0\,,n - 1 \rrbracket$, soit $v_{m} = (\omega^{km})_{0 \leqslant k \leqslant n - 1}$. Montrer que $Cv_{m} = c(\omega^{m})v_{m}$. En déduire que $C$ est diagonalisable, de valeurs propres les composantes de $\mathcal{F}_{\omega}(c)$, et que la matrice de Vandermonde $V = (\omega^{jk})$ la diagonalise, quel que soit $c$.
+
+    **3.** En déduire $\det C = \prod_{m = 0}^{n - 1}c(\omega^{m})$.
+
+    **4.** Pour $n = 3$ et $c = (a, b, c)$, retrouver l'identité suivante, où $j = \mathrm{e}^{2\mathrm{i}\pi/3}$ : 
+    $$a^{3} + b^{3} + c^{3} - 3abc = (a + b + c)(a + jb + j^{2}c)(a + j^{2}b + jc).$$
+
+    **5.** Montrer que l'on peut résoudre un système $Cx = y$, lorsque $C$ est inversible, en $O(n\log n)$ opérations dans $\mathbb{C}$ si $n$ est une puissance de $2$. Comparer avec le pivot de Gauss.
+  corrige: |
+    **1.** La matrice $J$ a des coefficients $J_{jk} = 1$ si $k \equiv j + 1 \pmod n$ et $0$ sinon : elle envoie le vecteur de base $e_{k}$ sur $e_{k - 1}$, indices pris modulo $n$. Par récurrence, $(J^{l})_{jk} = 1$ si $k \equiv j + l$ et $0$ sinon. Donc le coefficient d'indice $(j, k)$ de $\sum_{l}c_{l}J^{l}$ est $c_{l}$ avec $l \equiv k - j$ : 
+    $$\boxed{C = \sum_{l = 0}^{n - 1}c_{l}J^{l} = c(J).}$$
+
+    **2.** La $j$-ième composante de $Cv_{m}$ vaut, en posant $l = k - j$ modulo $n$ et en utilisant $\omega^{n} = 1$, 
+    $$\sum_{k = 0}^{n - 1}c_{(k - j) \bmod n}\,\omega^{km} = \omega^{jm}\sum_{l = 0}^{n - 1}c_{l}\,\omega^{lm} = c(\omega^{m})\,\omega^{jm}.$$
+     Les $n$ vecteurs $v_{m}$ sont les colonnes de $V$, qui est inversible car c'est une matrice de Vandermonde en des points distincts. On a donc une base de vecteurs propres, indépendante de $c$ : 
+    $$\boxed{V^{-1}CV = \mathrm{diag}\big(c(1), c(\omega), \ldots, c(\omega^{n - 1})\big), \quad \text{valeurs propres} = \mathcal{F}_{\omega}(c).}$$
+     Toutes les matrices circulantes de taille $n$ sont simultanément diagonalisables : elles forment une algèbre commutative, isomorphe à $\mathbb{C}[x]/(x^{n} - 1)$ par $c \mapsto c(J)$.
+
+    **3.** Le déterminant est le produit des valeurs propres : 
+    $$\boxed{\det C = \prod_{m = 0}^{n - 1}c(\omega^{m}).}$$
+
+    **4.** Pour $n = 3$, $C = \begin{pmatrix} a & b & c \\ c & a & b \\ b & c & a \end{pmatrix}$, dont le déterminant, par la règle de Sarrus, vaut $a^{3} + b^{3} + c^{3} - 3abc$. Les valeurs propres sont $c(1) = a + b + c$, $c(j) = a + jb + j^{2}c$ et $c(j^{2}) = a + j^{2}b + jc$ : 
+    $$\boxed{a^{3} + b^{3} + c^{3} - 3abc = (a + b + c)(a + jb + j^{2}c)(a + j^{2}b + jc).}$$
+
+    **5.** Si $C$ est inversible, toutes les valeurs propres $\lambda_{m} = c(\omega^{m})$ sont non nulles. Le système $Cx = y$ s'écrit $\mathrm{diag}(\lambda_{m})V^{-1}x = V^{-1}y$, avec $V^{-1} = \frac{1}{n}\overline{V}$, qui calcule une transformée de Fourier pour $\omega^{-1}$. On calcule donc les $\lambda_{m}$ par une FFT, $V^{-1}y$ par une FFT, on divise composante par composante, puis on applique $V$ par une FFT : 
+    $$\boxed{\text{trois FFT et } n \text{ divisions : } O(n\log n) \text{ opérations.}}$$
+     Le pivot de Gauss coûterait $O(n^{3})$. Résoudre $Cx = y$, c'est inverser un produit cyclique, une déconvolution ; c'est ainsi que l'on traite le flou en traitement d'images.
+- id: "m1-acf-03-06"
+  feuille: "f-m1-acf-03"
+  numero: 6
+  partie: "Transformée de Fourier et algèbre linéaire"
+  etoiles: 2
+  types: [Démonstration]
+  mots_cles: [transformée de Fourier et algèbre linéaire]
+  noeuds: [gc-cyclotomiques]
+  notions: [racine-unite]
+  page_enonce: 2
+  page_corrige: 4
+  enonce: |
+    Soient $n \geqslant 1$, $\omega = \mathrm{e}^{2\mathrm{i}\pi/n}$ et $V = (\omega^{jk})_{0 \leqslant j, k \leqslant n - 1}$, de sorte que $\mathcal{F}_{\omega}(a) = Va$ pour $a \in \mathbb{C}^{n}$, vu comme vecteur colonne. On note $V^{*}$ la transposée de la conjuguée de $V$, et $\|a\|^{2} = \sum_{j}|a_{j}|^{2}$.
+
+    **1.** Montrer que $V^{*}V = nI_{n}$. En déduire que $\frac{1}{\sqrt{n}}V$ est une matrice unitaire, et retrouver la formule d'inversion de la transformée de Fourier discrète.
+
+    **2.** En déduire la formule de Parseval : pour tout $P = \sum_{j = 0}^{n - 1}a_{j}x^{j} \in \mathbb{C}[x]$, 
+    $$\sum_{k = 0}^{n - 1}|P(\omega^{k})|^{2} = n\sum_{j = 0}^{n - 1}|a_{j}|^{2}.$$
+
+    **3.** En déduire que $\max_{|z| = 1}|P(z)| \geqslant \|a\|$. Pour $P = 1 + x + \cdots + x^{n - 1}$, comparer les deux membres.
+
+    **4.** Pourquoi le caractère unitaire de $\frac{1}{\sqrt{n}}V$ explique-t-il que la FFT dans $\mathbb{C}$ soit stable numériquement, c'est-à-dire qu'elle n'amplifie pas les erreurs d'arrondi sur les données ?
+  corrige: |
+    **1.** Le coefficient d'indice $(j, k)$ de $V^{*}V$ vaut $\sum_{l = 0}^{n - 1}\overline{\omega^{lj}}\,\omega^{lk} = \sum_{l = 0}^{n - 1}\omega^{l(k - j)}$, puisque $\overline{\omega} = \omega^{-1}$. C'est $n$ si $j = k$, et $0$ sinon, car $\omega^{k - j} \neq 1$ est racine de $\frac{X^{n} - 1}{X - 1}$ : 
+    $$\boxed{V^{*}V = nI_{n}, \qquad \left(\tfrac{1}{\sqrt{n}}V\right)^{*}\left(\tfrac{1}{\sqrt{n}}V\right) = I_{n}.}$$
+     Donc $V^{-1} = \frac{1}{n}V^{*} = \frac{1}{n}\overline{V}$, et $\overline{V}$ est la matrice de $\mathcal{F}_{\omega^{-1}}$ : on retrouve $\mathcal{F}_{\omega^{-1}}\big(\mathcal{F}_{\omega}(a)\big) = na$.
+
+    **2.** Avec $\mathcal{F}_{\omega}(a) = Va$, on a $\|Va\|^{2} = (Va)^{*}(Va) = a^{*}V^{*}Va = n\|a\|^{2}$ : 
+    $$\boxed{\sum_{k = 0}^{n - 1}|P(\omega^{k})|^{2} = n\sum_{j = 0}^{n - 1}|a_{j}|^{2}.}$$
+
+    **3.** La moyenne de $|P|^{2}$ sur les $n$ racines $n$-ièmes de l'unité vaut $\|a\|^{2}$ ; l'une au moins des valeurs est donc au moins égale à la moyenne : 
+    $$\boxed{\max_{|z| = 1}|P(z)| \geqslant \max_{k}|P(\omega^{k})| \geqslant \|a\|.}$$
+     Pour $P = 1 + x + \cdots + x^{n - 1}$, on a $\|a\| = \sqrt{n}$, alors que $P(1) = n$ et $P(\omega^{k}) = 0$ pour $k \neq 0$ : toute la masse est concentrée en un point, et l'inégalité est loin de l'égalité. Elle est en revanche une égalité pour $P = x^{j}$.
+
+    **4.** Une matrice unitaire conserve la norme euclidienne : une erreur $\varepsilon$ sur les données devient une erreur de même norme après la transformée normalisée, et la transformée inverse ne l'amplifie pas davantage. En outre, la FFT factorise $V$ en $\log_{2}n$ étages de papillons qui sont, à un facteur $\sqrt{2}$ près, eux-mêmes unitaires : l'erreur d'arrondi croît comme $O(\log n)$ fois la précision de la machine, et non comme une puissance de $n$. L'évaluation-interpolation en d'autres points, par exemple réels, conduit au contraire à des matrices de Vandermonde très mal conditionnées.
+- id: "m1-acf-03-07"
+  feuille: "f-m1-acf-03"
+  numero: 7
+  partie: "Transformée de Fourier et algèbre linéaire"
+  etoiles: 3
+  types: [Démonstration]
+  mots_cles: [transformée de Fourier et algèbre linéaire]
+  noeuds: [gc-cyclotomiques]
+  notions: [racine-unite]
+  page_enonce: 3
+  page_corrige: 5
+  enonce: |
+    Soient $p$ un nombre premier impair et $\zeta = \mathrm{e}^{2\mathrm{i}\pi/p}$. On note $\left(\frac{a}{p}\right)$ le symbole de Legendre, égal à $0$ si $p$ divise $a$, à $1$ si $a$ est un carré non nul modulo $p$ et à $-1$ sinon ; on rappelle qu'il est multiplicatif en $a$ et que $\sum_{a = 1}^{p - 1}\left(\frac{a}{p}\right) = 0$. La *somme de Gauss quadratique* est 
+    $$g = \sum_{x = 0}^{p - 1}\zeta^{x^{2}}.$$
+
+    **1.** Montrer que le nombre de solutions de $x^{2} \equiv a \pmod p$ est $1 + \left(\frac{a}{p}\right)$. En déduire que $g = \sum_{a = 0}^{p - 1}\left(\frac{a}{p}\right)\zeta^{a}$ : la somme de Gauss est, à un facteur près, une composante de la transformée de Fourier discrète de la suite $\left(\left(\frac{a}{p}\right)\right)_{a}$.
+
+    **2.** Montrer que $|g|^{2} = \sum_{a, b = 1}^{p - 1}\left(\frac{ab}{p}\right)\zeta^{a - b}$, puis, en posant $a = bc$, que $|g|^{2} = p$.
+
+    **3.** Montrer que $\overline{g} = \left(\frac{-1}{p}\right)g$, et en déduire que $g^{2} = (-1)^{(p - 1)/2}\,p$.
+
+    **4.** En déduire que $g = \pm\sqrt{p}$ si $p \equiv 1 \pmod 4$ et $g = \pm\mathrm{i}\sqrt{p}$ si $p \equiv 3 \pmod 4$. Calculer numériquement $g$ pour $p = 5$ et $p = 7$.
+  corrige: |
+    **1.** Pour $a \equiv 0$, seul $x = 0$ convient. Si $a$ est un carré non nul, $a = b^{2}$, les solutions sont $\pm b$, distinctes car $p$ est impair. Sinon il n'y en a pas. Dans les trois cas, il y a $1 + \left(\frac{a}{p}\right)$ solutions. En regroupant les $x$ selon la valeur $a$ de $x^{2}$, 
+    $$g = \sum_{a = 0}^{p - 1}\left(1 + \left(\frac{a}{p}\right)\right)\zeta^{a} = \sum_{a = 0}^{p - 1}\zeta^{a} + \sum_{a = 0}^{p - 1}\left(\frac{a}{p}\right)\zeta^{a} = \sum_{a = 0}^{p - 1}\left(\frac{a}{p}\right)\zeta^{a},$$
+     car la somme des racines $p$-ièmes de l'unité est nulle. Avec $\omega = \zeta^{-1}$, 
+    $$\boxed{g = \sum_{a = 0}^{p - 1}\left(\frac{a}{p}\right)\zeta^{a}, \quad\text{composante d'indice } 1 \text{ de } \mathcal{F}_{\zeta}\left(\left(\tfrac{a}{p}\right)_{a}\right).}$$
+
+    **2.** Comme $\left(\frac{a}{p}\right)$ est réel et $\overline{\zeta^{b}} = \zeta^{-b}$, $|g|^{2} = g\overline{g} = \sum_{a, b}\left(\frac{a}{p}\right)\left(\frac{b}{p}\right)\zeta^{a - b}$, et les termes où $a$ ou $b$ est nul disparaissent. Pour $b$ fixé non nul, $a \mapsto c = ab^{-1}$ est une bijection de $\mathbb{F}_{p}^{\times}$, et $\left(\frac{ab}{p}\right) = \left(\frac{cb^{2}}{p}\right) = \left(\frac{c}{p}\right)$ : 
+    $$|g|^{2} = \sum_{c = 1}^{p - 1}\left(\frac{c}{p}\right)\sum_{b = 1}^{p - 1}\zeta^{b(c - 1)}.$$
+     La somme intérieure vaut $p - 1$ si $c = 1$ et $-1$ sinon, car $\zeta^{c - 1}$ est alors une racine primitive $p$-ième de l'unité. Donc $|g|^{2} = (p - 1) - \sum_{c \neq 1}\left(\frac{c}{p}\right) = (p - 1) + 1$, puisque la somme de tous les symboles est nulle : 
+    $$\boxed{|g|^{2} = p.}$$
+     La suite des symboles de Legendre a donc une transformée de Fourier de module constant $\sqrt{p}$ hors de la composante d'indice $0$ : c'est une suite « plate », dont l'énergie est également répartie entre les fréquences.
+
+    **3.** En changeant $a$ en $-a$, $\overline{g} = \sum_{a}\left(\frac{a}{p}\right)\zeta^{-a} = \sum_{a}\left(\frac{-a}{p}\right)\zeta^{a} = \left(\frac{-1}{p}\right)g$. Par le critère d'Euler, $\left(\frac{-1}{p}\right) = (-1)^{(p - 1)/2}$. Alors $g^{2} = \left(\frac{-1}{p}\right)g\overline{g}$ : 
+    $$\boxed{g^{2} = (-1)^{(p - 1)/2}\,p.}$$
+
+    **4.** Si $p \equiv 1 \pmod 4$, $g^{2} = p$ et $g = \pm\sqrt{p}$ ; si $p \equiv 3 \pmod 4$, $g^{2} = -p$ et $g = \pm\mathrm{i}\sqrt{p}$. Le calcul numérique donne 
+    $$\boxed{p = 5 : \ g \approx 2{,}236 = \sqrt{5} ; \qquad p = 7 : \ g \approx 2{,}646\,\mathrm{i} = \mathrm{i}\sqrt{7}.}$$
+     Le signe est toujours $+$ : Gauss l'a démontré en 1805, après plusieurs années de recherches, alors que le calcul de $g^{2}$ est élémentaire. On en déduit en particulier que $\sqrt{p}$ ou $\mathrm{i}\sqrt{p}$ appartient au corps $\mathbb{Q}(\zeta)$, et ce résultat est un ingrédient d'une des preuves de la loi de réciprocité quadratique.
+- id: "m1-acf-03-08"
+  feuille: "f-m1-acf-03"
+  numero: 8
+  partie: "Multiplication exacte"
+  etoiles: 2
+  types: [Démonstration, Calcul]
+  mots_cles: [multiplication exacte]
+  noeuds: [pol-principal]
+  notions: []
+  page_enonce: 3
+  page_corrige: 6
+  enonce: |
+    Soient $P, Q \in \mathbb{Z}[x]$ de degrés $< n/2$, dont les coefficients sont de valeur absolue au plus $B$, et $n = 2^{k}$.
+
+    **1.** Montrer que les coefficients de $PQ$ sont de valeur absolue au plus $\frac{n}{2}B^{2}$.
+
+    **2.** Soit $p$ un nombre premier tel que $n \mid p - 1$ et $p > nB^{2}$. Montrer que l'on peut calculer $PQ$ exactement par une FFT dans $\mathbb{F}_{p}$, en choisissant pour chaque coefficient le représentant de sa classe modulo $p$ dans l'intervalle $\left]-\frac{p}{2}, \frac{p}{2}\right[$.
+
+    **3.** On prend $n = 2^{20}$ et $B = 2^{32}$. Montrer qu'aucun nombre premier de $30$ bits ne convient. On admet que les trois nombres 
+    $$p_{1} = 998\,244\,353 = 119 \cdot 2^{23} + 1, \qquad p_{2} = 167\,772\,161 = 5 \cdot 2^{25} + 1, \qquad p_{3} = 469\,762\,049 = 7 \cdot 2^{26} + 1$$
+     sont premiers, et que $p_{1}p_{2}p_{3} > 2^{86}$. Expliquer comment calculer $PQ$ par trois FFT de longueur $n$ et le théorème chinois.
+
+    **4.** Quel est le coût de cette méthode, en opérations dans les $\mathbb{F}_{p_{i}}$ et dans $\mathbb{Z}$ ? Quel avantage a-t-elle sur une FFT dans $\mathbb{C}$ ?
+  corrige: |
+    **1.** Le coefficient d'indice $k$ de $PQ$ est $\sum_{i + j = k}p_{i}q_{j}$, somme d'au plus $\frac{n}{2}$ termes de valeur absolue au plus $B^{2}$ : 
+    $$\boxed{|r_{k}| \leqslant \frac{n}{2}B^{2}.}$$
+
+    **2.** Comme $n \mid p - 1$ et que $\mathbb{F}_{p}^{\times}$ est cyclique, $\mathbb{F}_{p}$ contient une racine primitive $n$-ième de l'unité, et $n$ est inversible dans $\mathbb{F}_{p}$ : la FFT de longueur $n$ calcule $PQ \bmod p$, car $\deg PQ < n$. Chaque coefficient $r_{k}$ est un entier de $\left[-\frac{nB^{2}}{2}, \frac{nB^{2}}{2}\right] \subset \left]-\frac{p}{2}, \frac{p}{2}\right[$, et c'est l'unique entier de cet intervalle dans sa classe modulo $p$ : 
+    $$\boxed{\text{le représentant symétrique de } r_{k} \bmod p \text{ est } r_{k}.}$$
+
+    **3.** Ici $nB^{2} = 2^{20} \cdot 2^{64} = 2^{84}$, bien plus grand qu'un nombre de $30$ bits. On calcule $PQ$ modulo chacun des $p_{i}$ par une FFT de longueur $n = 2^{20}$, ce qui est possible puisque $2^{20}$ divise $p_{i} - 1$ pour $i = 1, 2, 3$. Pour chaque $k$, le théorème chinois reconstitue $r_{k} \bmod p_{1}p_{2}p_{3}$, puis on prend le représentant symétrique : comme $p_{1}p_{2}p_{3} > 2^{86} > 2 \cdot 2^{84}$, la question 2, appliquée au module $p_{1}p_{2}p_{3}$, montre que l'on obtient $r_{k}$ : 
+    $$\boxed{PQ \text{ est déterminé exactement par ses réductions modulo } p_{1}, p_{2}, p_{3}.}$$
+
+    **4.** Il faut réduire $P$ et $Q$ modulo chaque $p_{i}$, faire trois FFT directes, trois produits composante par composante et une FFT inverse par premier, soit $O(n\log n)$ opérations dans chaque $\mathbb{F}_{p_{i}}$, puis $n$ reconstitutions par le théorème chinois sur des entiers de taille bornée, soit $O(n)$ opérations. Au total, 
+    $$\boxed{O(n\log n) \text{ opérations sur des mots machine.}}$$
+     Contrairement à la FFT dans $\mathbb{C}$, tous les calculs sont exacts : il n'y a ni erreur d'arrondi à contrôler, ni précision à choisir en fonction de $n$ et de $B$. C'est la méthode utilisée par les bibliothèques de calcul formel pour multiplier des polynômes à coefficients entiers.
+- id: "m1-acf-03-09"
+  feuille: "f-m1-acf-03"
+  numero: 9
+  partie: "Programmation sur machine"
+  etoiles: 2
+  types: [Calcul]
+  mots_cles: [programmation sur machine]
+  noeuds: [pol-principal, gc-cyclotomiques]
+  notions: []
+  source: "feuille n° 5, exercice 1 (sur machine)"
+  page_enonce: 4
+  page_corrige: 7
+  enonce: |
+    *Sur machine.* Soit $n = 2^{k}$ avec $k > 0$, et soit $\omega$ une racine primitive $n$-ième de l'unité dans $\mathbb{C}$, par exemple $\omega = \mathrm{e}^{2\mathrm{i}\pi/n}$. On rappelle que si $R$ est un polynôme de $\mathbb{C}[X]$ de degré $< n$, identifié au $n$-uplet $(R_{0}, \ldots, R_{n - 1})$, on peut se ramener pour évaluer $\mathcal{F}_{\omega}(R)$ au calcul de deux transformées de longueur $m = n/2$ par le biais des formules 
+    $$R(\omega^{p}) = \sum_{j = 0}^{m - 1}R_{2j}\alpha^{jp} + \omega^{p}\sum_{j = 0}^{m - 1}R_{2j + 1}\alpha^{jp}, \qquad R(\omega^{p + m}) = \sum_{j = 0}^{m - 1}R_{2j}\alpha^{jp} - \omega^{p}\sum_{j = 0}^{m - 1}R_{2j + 1}\alpha^{jp},$$
+     où $0 \leqslant p < m$ et $\alpha = \omega^{2}$. Rédiger l'algorithme récursif s'appuyant sur cette remarque. La procédure, dite `FFT`, recevra en entrées $R$, $\omega$ et $n$, et retournera $\mathcal{F}_{\omega}(R)$. On prendra garde à ne pas calculer $\omega^{p}$ à chaque étape de la boucle sur $p$ ; pour cela, on pourra par exemple les stocker en amont.
+  corrige: |
+    On suit les formules de l'énoncé : on sépare les coefficients d'indices pairs et impairs, on calcule récursivement leurs transformées avec $\alpha = \omega^{2}$, puis on recombine en mettant à jour la puissance $\omega^{p}$ par une multiplication à chaque tour.
+
+    ```python
+    def FFT(R, w, n):
+        if n == 1:
+            return list(R)
+        m = n // 2
+        A = FFT(R[0::2], w*w, m)      # coefficients d'indices pairs
+        B = FFT(R[1::2], w*w, m)      # coefficients d'indices impairs
+        F = [0] * n
+        wp = 1                        # wp = w^p, mis a jour a chaque tour
+        for p in range(m):
+            t = wp * B[p]
+            F[p] = A[p] + t
+            F[p + m] = A[p] - t
+            wp = wp * w
+        return F
+    ```
+
+    La syntaxe `R[0::2]` extrait les éléments d'indices pairs. La procédure effectue $\frac{n}{2}\log_{2}n$ multiplications par les $\omega^{p}$ et $n\log_{2}n$ additions ou soustractions. On peut la tester en comparant, pour $n = 8$ et $\omega = \mathrm{e}^{2\mathrm{i}\pi/8}$, son résultat aux valeurs $R(\omega^{k})$ calculées directement. Le calcul de `wp` par multiplications successives accumule de petites erreurs d'arrondi ; pour de très grandes longueurs, on préfère précalculer une table des $\omega^{p}$ par la formule $\omega^{p} = \mathrm{e}^{2\mathrm{i}\pi p/n}$.
+- id: "m1-acf-03-10"
+  feuille: "f-m1-acf-03"
+  numero: 10
+  partie: "Programmation sur machine"
+  etoiles: 2
+  types: [Calcul]
+  mots_cles: [programmation sur machine]
+  noeuds: [pol-principal, gc-cyclotomiques]
+  notions: []
+  source: "feuille n° 5, exercice 2 (sur machine)"
+  page_enonce: 4
+  page_corrige: 7
+  enonce: |
+    *Sur machine.* Ici encore $n = 2^{k}$ avec $k > 0$. Soient $P$ et $Q$ deux polynômes de $\mathbb{C}[X]$ vérifiant $\deg(PQ) < n$ ; on pourra imposer que $\deg P, \deg Q < n/2$. On identifie encore $P$ et $Q$ aux $n$-uplets $(P_{0}, \ldots, P_{n - 1})$ et $(Q_{0}, \ldots, Q_{n - 1})$. On rappelle que l'on a alors $\mathcal{F}_{\omega}(PQ) = \mathcal{F}_{\omega}(P) \cdot \mathcal{F}_{\omega}(Q)$, le produit étant pris composante par composante, et que pour tout polynôme $R \in \mathbb{C}[X]$ de degré $< n$, 
+    $$\mathcal{F}_{\omega^{-1}}\big(\mathcal{F}_{\omega}(R)\big) = \mathcal{F}_{\omega}\big(\mathcal{F}_{\omega^{-1}}(R)\big) = nR.$$
+
+    **1.** Écrire une procédure prenant en arguments $P$, $Q$ et $n$ et retournant $PQ$, en s'appuyant sur une procédure `FFT` qui calcule $\mathcal{F}_{\omega}(R)$ par l'algorithme récursif du cours.
+
+    **2.** Expérimenter cette fonction sur des polynômes à coefficients entiers pris au hasard. Les résultats sont-ils exacts ? Comment retrouver les coefficients entiers de $PQ$ ?
+  corrige: |
+    **1.** On transforme $P$ et $Q$, on multiplie composante par composante, puis on applique la transformée pour $\omega^{-1}$ et l'on divise par $n$.
+
+    ```python
+    def produit(P, Q, n):
+        w = CDF(exp(2*pi*I/n))        # racine primitive n-ieme de l'unite
+        FP = FFT([CDF(a) for a in P], w, n)
+        FQ = FFT([CDF(a) for a in Q], w, n)
+        FR = [FP[k]*FQ[k] for k in range(n)]
+        R = FFT(FR, 1/w, n)
+        return [c/n for c in R]
+    ```
+
+    Le coût est celui de trois FFT et de $n$ multiplications, soit $O(n\log n)$ opérations dans $\mathbb{C}$.
+
+    **2.** On teste sur des polynômes de $\mathbb{Z}[x]$ aléatoires de degrés $< n/2$, à coefficients dans $\llbracket -100\,,100 \rrbracket$, pour $n$ jusqu'à $1024$. Les résultats ne sont pas exactement entiers : on obtient des nombres complexes de la forme $r_{k} + \varepsilon$, avec une erreur $\varepsilon$ due aux arrondis des nombres flottants : pour $n = 1024$, elle atteint quelques $10^{-8}$, pour des coefficients de l'ordre du million. Comme on sait que les coefficients de $PQ$ sont entiers, on les retrouve en arrondissant la partie réelle à l'entier le plus proche :
+
+    ```python
+    R = produit(P, Q, n)
+    coefficients = [ZZ(round(c.real())) for c in R]
+    ```
+
+    Les coefficients obtenus coïncident alors avec ceux du produit calculé par Sage. L'arrondi n'est justifié que si l'erreur reste inférieure à $\frac{1}{2}$ ; elle croît avec $n$ et avec la taille des coefficients, et pour de grands produits il faut soit augmenter la précision, soit calculer exactement par une FFT modulaire dans un corps fini.
+

@@ -1,0 +1,463 @@
+- id: "m1-acf-01-01"
+  feuille: "f-m1-acf-01"
+  numero: 1
+  partie: "Algorithmes sur les entiers"
+  etoiles: 1
+  types: [Algorithmique]
+  mots_cles: [algorithmes sur les entiers]
+  noeuds: [z-division, z-zn]
+  notions: []
+  source: "feuille n° 2, exercice 1"
+  page_enonce: 1
+  page_corrige: 1
+  enonce: |
+    On reprend l'algorithme de division euclidienne binaire du cours : tant que $a' \geqslant b$, on cherche le plus grand $j$ tel que $2^{j}b \leqslant a'$, on met à $1$ le chiffre $q_{j}$ du quotient et l'on remplace $a'$ par $a' - 2^{j}b$.
+
+    **1.** Exécuter cet algorithme à la main pour $a = 23$ et $b = 4$, en écrivant les nombres en base $2$ et en notant à chaque passage les valeurs de $s(a')$, $j$, $b'$ et $a'$.
+
+    **2.** Même question avec $a = 23$ et $b = 7$.
+  corrige: |
+    **1.** On a $a = 23 = 10111_{2}$ et $b = 4 = 100_{2}$, donc $t = s(b) = 3$.
+
+    $$\begin{array}{|c|c|c|c|c|c|} \hline \text{passage} & a'\text{ avant} & s(a') & j & b' = 2^{j}b & a'\text{ après} \\ \hline \text{1} & 10111_{2} = 23 & 5 & 2 & 10000_{2} = 16 & 111_{2} = 7 \\ \hline \text{2} & 111_{2} = 7 & 3 & 0 & 100_{2} = 4 & 11_{2} = 3 \\ \hline \end{array}$$
+
+    Au premier passage, $\sigma - t = 2$ et $2^{2} \cdot 4 = 16 \leqslant 23$ : on garde $j = 2$. Au second, $\sigma - t = 0$ et $4 \leqslant 7$. Les chiffres $q_{2}$ et $q_{0}$ valent $1$, et $a' = 3 < 4$ arrête la boucle : 
+    $$\boxed{q = 101_{2} = 5, \qquad r = 3, \qquad 23 = 4 \times 5 + 3.}$$
+
+    **2.** Ici $b = 7 = 111_{2}$ et $t = 3$.
+
+    $$\begin{array}{|c|c|c|c|c|c|} \hline \text{passage} & a'\text{ avant} & s(a') & j & b' = 2^{j}b & a'\text{ après} \\ \hline \text{1} & 10111_{2} = 23 & 5 & 2 \to 1 & 1110_{2} = 14 & 1001_{2} = 9 \\ \hline \text{2} & 1001_{2} = 9 & 4 & 1 \to 0 & 111_{2} = 7 & 10_{2} = 2 \\ \hline \end{array}$$
+
+    Cette fois, l'exposant $\sigma - t$ est trop grand aux deux passages : $28 > 23$, puis $14 > 9$, et l'algorithme divise $b'$ par $2$. On obtient $q_{1} = q_{0} = 1$ : 
+    $$\boxed{q = 11_{2} = 3, \qquad r = 2, \qquad 23 = 7 \times 3 + 2.}$$
+     Le second exemple montre pourquoi l'algorithme doit essayer $j = \sigma - t$ puis, au besoin, $j = \sigma - t - 1$ : comparer les tailles ne suffit pas à comparer les nombres.
+- id: "m1-acf-01-02"
+  feuille: "f-m1-acf-01"
+  numero: 2
+  partie: "Algorithmes sur les entiers"
+  etoiles: 1
+  types: [Algorithmique, Démonstration, Calcul]
+  mots_cles: [algorithmes sur les entiers]
+  noeuds: [z-division, z-zn]
+  notions: []
+  source: "notes de cours, exercice sur la soustraction"
+  page_enonce: 1
+  page_corrige: 1
+  enonce: |
+    Soient $a \geqslant b \geqslant 0$ deux entiers écrits en base $2$ : $a = \sum_{i = 0}^{s(a) - 1}a_{i}2^{i}$ et $b = \sum_{i = 0}^{s(a) - 1}b_{i}2^{i}$, où l'on complète l'écriture de $b$ par des zéros.
+
+    **1.** Écrire un algorithme de soustraction qui calcule les chiffres binaires de $a - b$ en propageant une retenue $c_{i} \in \{0, 1\}$, sur le modèle de l'algorithme d'addition du cours.
+
+    **2.** Démontrer qu'il calcule $a - b$ et que son temps de calcul est en $O(s(a))$.
+
+    **3.** Comment calculer $a - b$ lorsque $a$ et $b$ sont des entiers relatifs quelconques, représentés par un signe et une valeur absolue ? Quel est le coût ?
+  corrige: |
+    **1.** On soustrait chiffre à chiffre, de droite à gauche, en propageant une retenue.
+
+    ```python
+    def soustraction(a, b):       # a, b : listes de chiffres, a >= b
+        c = 0                     # retenue
+        d = []
+        for i in range(len(a)):
+            x = a[i] - b[i] - c   # x appartient a {-2, -1, 0, 1}
+            if x < 0:
+                d.append(x + 2); c = 1
+            else:
+                d.append(x); c = 0
+        return d                  # chiffres de a - b
+    ```
+
+    **2.** Montrons par récurrence sur $k$ qu'après le traitement des chiffres d'indices $0$ à $k - 1$, 
+    $$\sum_{i = 0}^{k - 1}a_{i}2^{i} - \sum_{i = 0}^{k - 1}b_{i}2^{i} = \sum_{i = 0}^{k - 1}d_{i}2^{i} - c_{k}2^{k},$$
+     où $c_{k}$ désigne la retenue à ce moment. C'est vrai pour $k = 0$. Au passage d'indice $k$, on a par construction 
+    $$a_{k} - b_{k} - c_{k} = d_{k} - 2c_{k + 1} ;$$
+     en multipliant par $2^{k}$ et en ajoutant à l'égalité précédente, on obtient la propriété au rang $k + 1$. Pour $k = s(a)$, le membre de gauche vaut $a - b \geqslant 0$, et le membre de droite est strictement négatif si $c_{k} = 1$, car $\sum d_{i}2^{i} < 2^{k}$. Donc la retenue finale est nulle et les $d_{i}$ sont les chiffres de $a - b$. Chaque passage coûte un nombre borné d'opérations élémentaires : 
+    $$\boxed{\text{l'algorithme calcule } a - b \text{ en temps } O(s(a)).}$$
+
+    **3.** On compare d'abord les valeurs absolues, en $O(\max(s(a), s(b)))$ opérations en lisant les chiffres de poids fort. Si $a$ et $b$ sont de signes contraires, $a - b$ a le signe de $a$ et pour valeur absolue $|a| + |b|$ ; sinon, on soustrait la plus petite valeur absolue de la plus grande et l'on choisit le signe en conséquence. Dans tous les cas, 
+    $$\boxed{\text{le coût est en } O\big(\max(s(a), s(b))\big).}$$
+- id: "m1-acf-01-03"
+  feuille: "f-m1-acf-01"
+  numero: 3
+  partie: "Algorithmes sur les entiers"
+  etoiles: 1
+  types: [Algorithmique, Démonstration]
+  mots_cles: [algorithmes sur les entiers]
+  noeuds: [z-division, z-zn]
+  notions: []
+  page_enonce: 1
+  page_corrige: 2
+  enonce: |
+    La *multiplication à la russe*, déjà connue des scribes égyptiens, calcule le produit de deux entiers $a, b \geqslant 0$ en n'utilisant que des doublements, des divisions par $2$ et des additions :
+
+    ```python
+    def russe(a, b):
+        r = 0
+        while b > 0:
+            if b % 2 == 1:
+                r = r + a
+            a = 2*a
+            b = b // 2
+        return r
+    ```
+
+    **1.** Exécuter la fonction à la main pour $a = 37$ et $b = 23$, en dressant le tableau des valeurs successives de $(a, b, r)$.
+
+    **2.** Montrer que la quantité $r + ab$ ne change pas au cours de la boucle. En déduire que la fonction renvoie le produit des deux entiers de départ.
+
+    **3.** Combien de passages dans la boucle effectue-t-on ? En déduire que le temps de calcul est en $O(s(a)s(b))$, comme pour la multiplication posée.
+
+    **4.** Comparer avec l'exponentiation rapide : quelles opérations faut-il remplacer, dans la fonction `russe`, pour obtenir une fonction qui calcule $a^{b}$ ?
+  corrige: |
+    **1.** Les valeurs au début de chaque passage sont les suivantes.
+
+    $$\begin{array}{|c|c|c|c|c|c|c|} \hline a & 37 & 74 & 148 & 296 & 592 & 1184 \\ \hline b & 23 & 11 & 5 & 2 & 1 & 0 \\ \hline r & 0 & 37 & 111 & 259 & 259 & 851 \\ \hline \end{array}$$
+
+    On ajoute $a$ à $r$ exactement quand $b$ est impair, c'est-à-dire pour les chiffres $1$ de $23 = 10111_{2}$ : 
+    $$\boxed{37 \times 23 = 37 + 74 + 148 + 592 = 851.}$$
+
+    **2.** Notons $(a, b, r)$ les valeurs au début d'un passage et $(a_{1}, b_{1}, r_{1})$ celles de la fin. Si $b = 2b_{1}$ est pair, $r_{1} + a_{1}b_{1} = r + 2a \cdot \frac{b}{2} = r + ab$. Si $b = 2b_{1} + 1$ est impair, $r_{1} + a_{1}b_{1} = r + a + 2a\cdot\frac{b - 1}{2} = r + ab$. La quantité $r + ab$ vaut donc toujours $a_{0}b_{0}$, produit des valeurs de départ, et à la sortie $b = 0$ : 
+    $$\boxed{r = a_{0}b_{0}.}$$
+
+    **3.** L'entier $b$ perd un chiffre binaire à chaque passage : il y a $s(b_{0})$ passages. Chaque passage effectue un doublement et une division par $2$, qui sont des décalages, et au plus une addition d'entiers de taille au plus $s(a_{0}) + s(b_{0})$ : 
+    $$\boxed{\text{temps de calcul } O\big(s(b)(s(a) + s(b))\big) = O(s(a)s(b)) \text{ si } s(b) \leqslant s(a).}$$
+     La multiplication à la russe n'est autre que la multiplication posée en base $2$, lue de droite à gauche ; on peut toujours échanger $a$ et $b$ pour que $b$ soit le plus petit.
+
+    **4.** Il suffit de remplacer l'addition par la multiplication et l'élément neutre $0$ par $1$ : $r = 1$, puis `r = r*a` si $b$ est impair, et `a = a*a`. On obtient l'exponentiation rapide lue de droite à gauche, qui calcule $a^{b}$ en $O(s(b))$ multiplications. Les deux algorithmes sont un même algorithme, écrit dans le monoïde $(\mathbb{N}, +)$ puis dans le monoïde $(\mathbb{N}, \times)$.
+- id: "m1-acf-01-04"
+  feuille: "f-m1-acf-01"
+  numero: 4
+  partie: "Algorithmes sur les entiers"
+  etoiles: 2
+  types: [Algorithmique, Démonstration]
+  mots_cles: [algorithmes sur les entiers, pgcd]
+  noeuds: [z-division, z-zn, z-bezout]
+  notions: [pgcd]
+  page_enonce: 2
+  page_corrige: 3
+  enonce: |
+    En 1967, Josef Stein a proposé un calcul du pgcd sans aucune division, fondé sur les règles suivantes, valables pour tous entiers $a, b \geqslant 1$ :
+
+    **(i)** si $a$ et $b$ sont pairs, $\operatorname{pgcd}(a, b) = 2\operatorname{pgcd}\left(\frac{a}{2}, \frac{b}{2}\right)$ ;
+
+    **(ii)** si $a$ est pair et $b$ impair, $\operatorname{pgcd}(a, b) = \operatorname{pgcd}\left(\frac{a}{2}, b\right)$ ;
+
+    **(iii)** si $a$ et $b$ sont impairs, $\operatorname{pgcd}(a, b) = \operatorname{pgcd}(|a - b|, \min(a, b))$, et $|a - b|$ est pair.
+
+    **1.** Démontrer ces trois règles.
+
+    **2.** En déduire un algorithme qui calcule $\operatorname{pgcd}(a, b)$, et l'exécuter à la main pour $a = 1071$ et $b = 462$.
+
+    **3.** Montrer qu'après chaque application de la règle (iii) suivie de la règle (ii), le produit $ab$ est au moins divisé par $2$. En déduire que le nombre d'étapes est en $O(s(a) + s(b))$, puis que le temps de calcul est en $O\big((s(a) + s(b))^{2}\big)$.
+
+    **4.** Pourquoi cet algorithme est-il intéressant sur une machine, alors que sa complexité est du même ordre que celle de l'algorithme d'Euclide ?
+  corrige: |
+    **1.** (i) Un diviseur commun de $\frac{a}{2}$ et $\frac{b}{2}$ multiplié par $2$ divise $a$ et $b$, et réciproquement tout diviseur commun $d$ de $a$ et $b$ divise $2\operatorname{pgcd}(\frac{a}{2}, \frac{b}{2})$, car $\operatorname{pgcd}(a, b) = \operatorname{pgcd}(2\cdot\frac{a}{2}, 2\cdot\frac{b}{2}) = 2\operatorname{pgcd}(\frac{a}{2}, \frac{b}{2})$. (ii) Les diviseurs communs de $a$ et $b$ sont impairs, puisque $b$ l'est ; or un diviseur impair de $a$ divise $\frac{a}{2}$. (iii) Les diviseurs communs de $a$ et $b$ sont ceux de $a - b$ et $b$, et la différence de deux impairs est paire.
+
+    **2.** On retire d'abord les facteurs $2$ communs, puis on applique (ii) et (iii) jusqu'à ce que l'un des nombres soit nul.
+
+    ```python
+    def stein(a, b):
+        k = 0
+        while a % 2 == 0 and b % 2 == 0:
+            a, b, k = a // 2, b // 2, k + 1
+        while a % 2 == 0:
+            a = a // 2
+        while b != 0:            # ici a est impair
+            while b % 2 == 0:
+                b = b // 2
+            if a > b:
+                a, b = b, a
+            b = b - a
+        return 2^k * a
+    ```
+
+    Pour $(1071, 462)$, aucun facteur $2$ n'est commun. On remplace $462$ par $231$. Puis $1071 - 231 = 840$, divisé trois fois par $2$, donne $105$ ; puis $231 - 105 = 126$ donne $63$ ; $105 - 63 = 42$ donne $21$ ; $63 - 21 = 42$ donne $21$ ; enfin $21 - 21 = 0$ : 
+    $$\boxed{\operatorname{pgcd}(1071, 462) = 21.}$$
+
+    **3.** Si $a \geqslant b$ sont impairs, la règle (iii) remplace $(a, b)$ par $(a - b, b)$ et la règle (ii) divise ensuite $a - b$ au moins une fois par $2$ : le nouveau produit vaut au plus $\frac{(a - b)b}{2} < \frac{ab}{2}$. Le produit, qui vaut au départ moins de $2^{s(a) + s(b)}$, est donc divisé par au moins $2$ à chaque étape, et chaque division par $2$ isolée le divise aussi par $2$. Le nombre d'étapes est au plus $s(a) + s(b)$, et chaque étape est une soustraction ou un décalage sur des nombres de taille au plus $\max(s(a), s(b))$ : 
+    $$\boxed{O(s(a) + s(b)) \text{ étapes, temps } O\big((s(a) + s(b))^{2}\big).}$$
+
+    **4.** L'algorithme d'Euclide fait des divisions euclidiennes, dont chacune coûte en pratique beaucoup plus cher qu'une soustraction. Les seules opérations de l'algorithme de Stein sont la soustraction, le test de parité, qui lit un bit, et la division par $2$, qui est un décalage : ce sont les opérations les plus rapides d'un processeur. À complexité égale, la constante est bien meilleure, ce qui explique son emploi dans les bibliothèques d'arithmétique.
+- id: "m1-acf-01-05"
+  feuille: "f-m1-acf-01"
+  numero: 5
+  partie: "Algorithmes sur les entiers"
+  etoiles: 2
+  types: [Démonstration]
+  mots_cles: [algorithmes sur les entiers]
+  noeuds: [z-division, z-zn]
+  notions: []
+  page_enonce: 2
+  page_corrige: 4
+  enonce: |
+    Soit $n \geqslant 1$ un entier et $m = \lfloor\sqrt{n}\rfloor$. On part d'un entier $x_{0} \geqslant m$ et l'on définit 
+    $$x_{k + 1} = \left\lfloor\frac{1}{2}\left(x_{k} + \left\lfloor\frac{n}{x_{k}}\right\rfloor\right)\right\rfloor,$$
+     en s'arrêtant au premier indice $k$ tel que $x_{k + 1} \geqslant x_{k}$ ; on renvoie alors $x_{k}$. C'est la méthode de Héron, ou de Newton appliquée à $x^{2} - n$, écrite en arithmétique entière.
+
+    **1.** Montrer que $x_{k + 1} = \left\lfloor\dfrac{x_{k}^{2} + n}{2x_{k}}\right\rfloor$, puis que $x_{k + 1} \geqslant m$ pour tout $k$.
+
+    **2.** Montrer que si $x_{k} > m$, alors $x_{k + 1} < x_{k}$. En déduire que l'algorithme se termine et renvoie $m$.
+
+    **3.** On prend $x_{0} = n$. Montrer que $x_{k + 1} \geqslant \left\lfloor\frac{x_{k}}{2}\right\rfloor$ pour tout $k$, et en déduire qu'il faut au moins de l'ordre de $\frac{1}{2}\log_{2}n$ itérations pour que $x_{k}$ devienne inférieur à $2\sqrt{n}$. Pour $n = 10^{20}$, on compte $38$ itérations en tout.
+
+    **4.** On prend maintenant $x_{0} = 2^{\lceil s(n)/2\rceil}$. Vérifier que $x_{0} \geqslant m$. On admet que, lorsque $x_{k}$ est proche de $\sqrt{n}$, l'erreur relative est à peu près élevée au carré à chaque itération : combien d'itérations faut-il attendre, en fonction de $s(n)$ ? Pour $n = 10^{20}$, on en compte $6$.
+  corrige: |
+    **1.** Pour $y$ réel et $x$ entier, $\lfloor\frac{1}{2}\lfloor y\rfloor\rfloor = \lfloor\frac{y}{2}\rfloor$, et $x + \lfloor\frac{n}{x}\rfloor = \lfloor x + \frac{n}{x}\rfloor$ ; donc 
+    $$x_{k + 1} = \left\lfloor\frac{1}{2}\left(x_{k} + \frac{n}{x_{k}}\right)\right\rfloor = \left\lfloor\frac{x_{k}^{2} + n}{2x_{k}}\right\rfloor.$$
+     Par l'inégalité arithmético-géométrique, $\frac{x^{2} + n}{2x} \geqslant \sqrt{n} \geqslant m$, et comme $m$ est entier, la partie entière est encore au moins $m$ : 
+    $$\boxed{x_{k + 1} \geqslant m \text{ pour tout } k.}$$
+
+    **2.** Si $x_{k} > m$, alors $x_{k} \geqslant m + 1 > \sqrt{n}$, donc $x_{k}^{2} > n$ et $\frac{x_{k}^{2} + n}{2x_{k}} < x_{k}$ ; d'où $x_{k + 1} < x_{k}$. Tant que $x_{k} > m$, la suite est donc strictement décroissante, et elle reste minorée par $m$ : elle atteint $m$ en un nombre fini d'étapes. Dès que $x_{k} = m$, on a $x_{k + 1} \geqslant m = x_{k}$ et l'algorithme s'arrête. Il ne peut pas s'arrêter avant, puisque $x_{k + 1} < x_{k}$ tant que $x_{k} > m$ : 
+    $$\boxed{\text{l'algorithme se termine et renvoie } \lfloor\sqrt{n}\rfloor.}$$
+
+    **3.** On a $x_{k + 1} \geqslant \lfloor\frac{x_{k}}{2} + \frac{n}{2x_{k}}\rfloor \geqslant \lfloor\frac{x_{k}}{2}\rfloor$. Chaque itération divise donc au plus par $2$ environ, et pour passer de $x_{0} = n$ à une valeur inférieure à $2\sqrt{n}$, il faut au moins $\log_{2}\frac{n}{2\sqrt{n}} - 1 = \frac{1}{2}\log_{2}n - 2$ itérations : 
+    $$\boxed{\text{au moins } \tfrac{1}{2}\log_{2}n + O(1) \text{ itérations.}}$$
+     Pour $n = 10^{20}$, $\frac{1}{2}\log_{2}n \approx 33$ : les $38$ itérations observées sont $33$ divisions par $2$ environ, suivies de quelques itérations de convergence rapide. Loin de la racine, la méthode de Newton ne fait que diviser par $2$.
+
+    **4.** On a $n < 2^{s(n)}$, donc $\sqrt{n} < 2^{s(n)/2} \leqslant x_{0}$, et $x_{0} \geqslant m$. De plus $n \geqslant 2^{s(n) - 1}$, donc 
+    $$\frac{x_{0}}{\sqrt{n}} \leqslant 2^{\lceil s(n)/2\rceil - (s(n) - 1)/2} \leqslant 2 :$$
+     l'erreur relative de départ est au plus $1$, et l'on est d'emblée dans la zone de convergence rapide. Si l'erreur relative est élevée au carré à chaque pas, après $k$ itérations elle est de l'ordre de $\varepsilon^{2^{k}}$, et elle descend sous $\frac{1}{\sqrt{n}}$, où le résultat entier est atteint, dès que $2^{k}$ est de l'ordre de $s(n)$ : 
+    $$\boxed{O(\log s(n)) \text{ itérations, soit } O\big(s(n)^{2}\log s(n)\big) \text{ opérations binaires avec la division posée.}}$$
+     L'exemple $n = 10^{20}$, résolu en $6$ itérations au lieu de $38$, montre que le choix du point de départ compte davantage que la méthode elle-même. L'erreur la plus répandue est de croire que la méthode de Newton converge toujours quadratiquement : elle ne le fait qu'au voisinage de la racine.
+- id: "m1-acf-01-06"
+  feuille: "f-m1-acf-01"
+  numero: 6
+  partie: "Polynômes et récurrences"
+  etoiles: 2
+  types: [Algorithmique, Démonstration]
+  mots_cles: [polynômes et récurrences]
+  noeuds: [pol-principal, ar-asymptotique]
+  notions: []
+  source: "feuille n° 2, exercice 2"
+  page_enonce: 3
+  page_corrige: 5
+  enonce: |
+    Soient $R$ un anneau commutatif et $P = \sum_{i = 0}^{m}p_{i}x^{i}$, $Q = \sum_{j = 0}^{n}q_{j}x^{j}$ deux polynômes de $R[x]$, avec $m, n \leqslant N$. On pose $PQ = \sum_{k = 0}^{m + n}r_{k}x^{k}$. Pour calculer $PQ$, on peut utiliser les égalités 
+    $$r_{k} = \sum_{i + j = k}p_{i}q_{j} \qquad\text{ou bien}\qquad PQ = \sum_{i = 0}^{m}p_{i}x^{i}Q.$$
+
+    **1.** Écrire un algorithme de multiplication de polynômes fondé sur l'une de ces deux formules, et montrer qu'il utilise $O(N^{2})$ opérations dans $R$.
+
+    **2.** On prend $R = \mathbb{F}_{p}$, où $p$ est un nombre premier, dont les éléments sont représentés par des entiers de $\llbracket 0\,,p - 1 \rrbracket$. Montrer que la complexité binaire de la multiplication de deux polynômes de degré inférieur à $N$ est en $O\big((N\log p)^{2}\big)$.
+
+    **3.** Soit $E$ un ensemble fini de cardinal $c$, partagé en $t$ parties non vides $E_{1}, \ldots, E_{t}$. On attache à chaque élément $e \in E$ un élément $a_{e} \in R$ et l'on calcule les $t$ sommes $s_{i} = \sum_{e \in E_{i}}a_{e}$. Montrer que ce calcul demande $c - t$ additions dans $R$.
+
+    **4.** En appliquant la question précédente à l'ensemble des couples $(i, j)$ partagé selon la valeur de $i + j$, montrer que le calcul des $r_{k}$ demande exactement $(m + 1)(n + 1)$ multiplications et $mn$ additions dans $R$.
+  corrige: |
+    **1.** On utilise la première formule, en accumulant les produits dans une liste.
+
+    ```python
+    def produit(p, q):            # p, q : listes de coefficients
+        m, n = len(p) - 1, len(q) - 1
+        r = [0] * (m + n + 1)
+        for i in range(m + 1):
+            for j in range(n + 1):
+                r[i + j] = r[i + j] + p[i]*q[j]
+        return r
+    ```
+
+    La double boucle effectue $(m + 1)(n + 1)$ multiplications et autant d'additions, soit au plus $2(N + 1)^{2}$ opérations : 
+    $$\boxed{O(N^{2}) \text{ opérations dans } R, \text{ et même } O\big((m + 1)(n + 1)\big).}$$
+
+    **2.** Une opération dans $\mathbb{F}_{p}$ sur des représentants de $\llbracket 0\,,p - 1 \rrbracket$ est une addition ou une multiplication d'entiers de taille $O(\log p)$, suivie d'une réduction modulo $p$ ; elle coûte $O((\log p)^{2})$ opérations binaires. Avec $O(N^{2})$ opérations dans $\mathbb{F}_{p}$, on obtient 
+    $$\boxed{O\big(N^{2}(\log p)^{2}\big) = O\big((N\log p)^{2}\big) \text{ opérations binaires.}}$$
+     C'est le coût de la multiplication posée de deux entiers de taille $N\log p$, la taille totale des données : les polynômes sur $\mathbb{F}_{p}$ et les entiers se multiplient au même prix.
+
+    **3.** Le calcul de $s_{i}$ demande $|E_{i}| - 1$ additions, puisque l'on additionne $|E_{i}|$ termes. Au total, 
+    $$\boxed{\sum_{i = 1}^{t}\left(|E_{i}| - 1\right) = c - t \text{ additions.}}$$
+
+    **4.** On prend pour $E$ l'ensemble des $(m + 1)(n + 1)$ couples $(i, j)$, avec $a_{(i, j)} = p_{i}q_{j}$, partagé selon $k = i + j \in \llbracket 0\,,m + n \rrbracket$ en $t = m + n + 1$ parties non vides. Il faut une multiplication par couple, puis $c - t$ additions : 
+    $$\boxed{(m + 1)(n + 1) \text{ multiplications et } (m + 1)(n + 1) - (m + n + 1) = mn \text{ additions.}}$$
+     La version de la question 1 effectue $(m + 1)(n + 1)$ additions, car elle part de $r_{k} = 0$ : la différence, $m + n + 1$ additions de zéro, disparaît si l'on initialise chaque $r_{k}$ par son premier produit.
+- id: "m1-acf-01-07"
+  feuille: "f-m1-acf-01"
+  numero: 7
+  partie: "Polynômes et récurrences"
+  etoiles: 1
+  types: [Algorithmique]
+  mots_cles: [polynômes et récurrences]
+  noeuds: [pol-principal, ar-asymptotique]
+  notions: []
+  source: "feuille n° 2, exercice 4"
+  page_enonce: 3
+  page_corrige: 6
+  enonce: |
+    Soit $n$ un entier naturel, $T = [T_{0}, \ldots, T_{n}]$ une liste d'éléments d'un anneau $R$, et $x \in R$. On considère les deux procédures suivantes.
+
+    ```python
+    def Calc(n, T, x):
+        u = [1]
+        s = 0
+        for i in range(1, n + 1):
+            u.append(x*u[i - 1])
+        for i in range(0, n + 1):
+            s = s + u[i]*T[i]
+        return s
+    ```
+
+    ```python
+    def Horn(n, T, x):
+        s = T[n]
+        for i in range(n - 1, -1, -1):
+            s = T[i] + x*s
+        return s
+    ```
+
+    **1.** Que calcule `Calc` ?
+
+    **2.** Vérifier que `Horn` calcule la même chose.
+
+    **3.** Comparer les complexités algébriques des deux procédures, en comptant séparément les additions et les multiplications dans $R$.
+  corrige: |
+    **1.** La première boucle remplit $u = [1, x, x^{2}, \ldots, x^{n}]$, et la seconde calcule $\sum_{i}u_{i}T_{i}$ : 
+    $$\boxed{\texttt{Calc}(n, T, x) = \sum_{i = 0}^{n}T_{i}x^{i} = P(x), \quad\text{où } P = \sum_{i = 0}^{n}T_{i}X^{i}.}$$
+
+    **2.** Notons $s_{i}$ la valeur de $s$ après le passage d'indice $i$, et $s_{n} = T_{n}$. On montre par récurrence descendante que $s_{i} = \sum_{j = i}^{n}T_{j}x^{j - i}$ : c'est vrai pour $i = n$, et $s_{i} = T_{i} + x s_{i + 1} = T_{i} + \sum_{j = i + 1}^{n}T_{j}x^{j - i}$. Pour $i = 0$, on trouve $P(x)$. C'est l'écriture 
+    $$\boxed{P(x) = T_{0} + x\Big(T_{1} + x\big(T_{2} + \cdots + x(T_{n - 1} + xT_{n})\cdots\big)\Big).}$$
+
+    **3.** `Calc` effectue $n$ multiplications pour les puissances, puis $n + 1$ multiplications et $n + 1$ additions, dont une avec $0$. `Horn` effectue $n$ multiplications et $n$ additions : 
+    $$\boxed{\texttt{Calc} : 2n + 1 \text{ multiplications et } n + 1 \text{ additions} ; \qquad \texttt{Horn} : n \text{ multiplications et } n \text{ additions.}}$$
+     La méthode de Horner divise par deux le nombre de multiplications et n'utilise pas de mémoire auxiliaire. On a démontré qu'elle est optimale : Ostrowski en 1954 pour les additions, Pan en 1966 pour les multiplications, lorsque les coefficients sont quelconques. Elle reste la méthode de référence pour évaluer un polynôme en un point.
+- id: "m1-acf-01-08"
+  feuille: "f-m1-acf-01"
+  numero: 8
+  partie: "Polynômes et récurrences"
+  etoiles: 2
+  types: [Algorithmique, Démonstration]
+  mots_cles: [polynômes et récurrences]
+  noeuds: [pol-principal, ar-asymptotique]
+  notions: []
+  source: "feuille n° 2, exercice 3"
+  page_enonce: 3
+  page_corrige: 6
+  enonce: |
+    On considère la procédure récursive suivante.
+
+    ```python
+    def Fib(n):
+        if n <= 1:
+            return n
+        else:
+            return Fib(n - 1) + Fib(n - 2)
+    ```
+
+    **1.** Que calcule `Fib` ?
+
+    **2.** Montrer que pour tout $n \geqslant 0$, $\texttt{Fib}(n) = \dfrac{1}{\sqrt{5}}\left(\Phi^{n} - \Phi'^{n}\right)$, où $\Phi = \dfrac{1 + \sqrt{5}}{2}$ est le nombre d'or et $\Phi' = \dfrac{1 - \sqrt{5}}{2}$ son conjugué.
+
+    **3.** Soit $c_{n}$ le nombre d'additions effectuées pour calculer $\texttt{Fib}(n)$. Montrer que $c_{n} = \texttt{Fib}(n + 1) - 1$. En déduire que la complexité algébrique de `Fib` est exponentielle.
+
+    **4.** Proposer pour le calcul de $\texttt{Fib}(n)$ un algorithme de complexité algébrique $O(n)$.
+
+    **5.** Montrer que $\texttt{Fib}(n)$ a une taille de l'ordre de $n\log_{2}\Phi$. Quelle est la complexité binaire de l'algorithme de la question précédente ?
+  corrige: |
+    **1.** On a $\texttt{Fib}(0) = 0$, $\texttt{Fib}(1) = 1$ et $\texttt{Fib}(n) = \texttt{Fib}(n - 1) + \texttt{Fib}(n - 2)$ : 
+    $$\boxed{\texttt{Fib}(n) = F_{n}, \text{ le } n\text{-ième terme de la suite de Fibonacci.}}$$
+
+    **2.** Les nombres $\Phi$ et $\Phi'$ sont les racines de $X^{2} - X - 1$, donc les suites $(\Phi^{n})$ et $(\Phi'^{n})$ vérifient la récurrence de Fibonacci, ainsi que toute combinaison linéaire. La suite $u_{n} = \frac{1}{\sqrt{5}}(\Phi^{n} - \Phi'^{n})$ vérifie $u_{0} = 0$ et $u_{1} = \frac{\Phi - \Phi'}{\sqrt{5}} = 1$ ; elle a les mêmes deux premiers termes que $(F_{n})$, donc 
+    $$\boxed{F_{n} = \frac{1}{\sqrt{5}}\left(\Phi^{n} - \Phi'^{n}\right).}$$
+
+    **3.** On a $c_{0} = c_{1} = 0$ et $c_{n} = c_{n - 1} + c_{n - 2} + 1$ pour $n \geqslant 2$. La suite $c_{n} + 1$ vérifie donc la récurrence de Fibonacci, avec $c_{0} + 1 = 1 = F_{1}$ et $c_{1} + 1 = 1 = F_{2}$ : 
+    $$\boxed{c_{n} = F_{n + 1} - 1 \sim \frac{\Phi^{n + 1}}{\sqrt{5}}.}$$
+     Comme $|\Phi'| < 1$, la complexité est exponentielle, de base $\Phi \approx 1{,}618$ : calculer $F_{100}$ ainsi demanderait plus de $5 \times 10^{20}$ additions. La raison est que la procédure recalcule sans cesse les mêmes valeurs : $\texttt{Fib}(n - 2)$ est calculé une fois directement et une fois à l'intérieur de $\texttt{Fib}(n - 1)$.
+
+    **4.** On garde en mémoire les deux derniers termes.
+
+    ```python
+    def Fib2(n):
+        a, b = 0, 1           # (F_0, F_1)
+        for i in range(n):
+            a, b = b, a + b   # (F_{i+1}, F_{i+2})
+        return a
+    ```
+
+    $$\boxed{\texttt{Fib2} \text{ calcule } F_{n} \text{ en } n \text{ additions.}}$$
+
+    **5.** Par la question 2, $F_{n} = \frac{\Phi^{n}}{\sqrt{5}} + o(1)$, donc $\log_{2}F_{n} = n\log_{2}\Phi - \log_{2}\sqrt{5} + o(1)$, avec $\log_{2}\Phi \approx 0{,}694$ ; par exemple $F_{100}$ a $69$ chiffres binaires. Les $n$ additions portent sur des entiers de taille $O(n)$ et coûtent chacune $O(n)$ : 
+    $$\boxed{s(F_{n}) \sim n\log_{2}\Phi, \qquad \text{complexité binaire de } \texttt{Fib2} : O(n^{2}).}$$
+     L'erreur la plus répandue est de qualifier `Fib2` d'algorithme linéaire sans préciser le modèle : il est linéaire en nombre d'opérations, mais quadratique en opérations binaires, parce que les nombres manipulés grandissent.
+- id: "m1-acf-01-09"
+  feuille: "f-m1-acf-01"
+  numero: 9
+  partie: "Combien de multiplications ?"
+  etoiles: 2
+  types: [Conjecture, Démonstration]
+  mots_cles: [exponentiation rapide]
+  noeuds: [z-zn]
+  notions: []
+  page_enonce: 4
+  page_corrige: 7
+  enonce: |
+    Une *chaîne d'additions* pour un entier $n \geqslant 1$ est une suite d'entiers $1 = c_{0} < c_{1} < \cdots < c_{r} = n$ telle que chaque $c_{k}$, pour $k \geqslant 1$, soit la somme de deux termes précédents, égaux ou non : $c_{k} = c_{i} + c_{j}$ avec $i, j < k$. On note $l(n)$ la plus petite longueur $r$ d'une chaîne d'additions pour $n$. Une chaîne de longueur $r$ fournit un calcul de $x^{n}$ en $r$ multiplications, dans tout monoïde.
+
+    **1.** Montrer que $c_{k} \leqslant 2^{k}$ pour tout $k$. En déduire que $l(n) \geqslant \lceil\log_{2}n\rceil$, puis que $l(2^{k}) = k$.
+
+    **2.** Soit $\nu(n)$ le nombre de chiffres égaux à $1$ dans l'écriture binaire de $n$. Montrer que l'exponentiation rapide fournit une chaîne de longueur $\lfloor\log_{2}n\rfloor + \nu(n) - 1$.
+
+    **3.** Montrer que $l(15) = 5$, alors que l'exponentiation rapide utilise $6$ multiplications pour calculer $x^{15}$. Expliciter un calcul de $x^{15}$ en $5$ multiplications.
+
+    **4.** Montrer que $l(n) \leqslant 2\lfloor\log_{2}n\rfloor$ pour tout $n \geqslant 1$, de sorte que $l(n) \sim \log_{2}n$ à un facteur au plus $2$ près.
+
+    **5.** La conjecture de Scholz, énoncée en 1937 et toujours ouverte, affirme que $l(2^{n} - 1) \leqslant n - 1 + l(n)$ pour tout $n \geqslant 1$. La vérifier pour $n \in \{1, 2, 3, 4\}$, en admettant que $l(7) = 4$.
+  corrige: |
+    **1.** Par récurrence : $c_{0} = 1$, et $c_{k} = c_{i} + c_{j} \leqslant 2c_{k - 1} \leqslant 2^{k}$, puisque la suite est croissante. Pour une chaîne de longueur $r$, $n = c_{r} \leqslant 2^{r}$, d'où $r \geqslant \log_{2}n$. Pour $n = 2^{k}$, la chaîne des doublements $1, 2, 4, \ldots, 2^{k}$ est de longueur $k$ : 
+    $$\boxed{l(n) \geqslant \lceil\log_{2}n\rceil, \qquad l(2^{k}) = k.}$$
+
+    **2.** Écrivons $n = (b_{h}b_{h - 1}\ldots b_{0})_{2}$ avec $b_{h} = 1$ et $h = \lfloor\log_{2}n\rfloor$. L'exponentiation rapide part de $1$ et, pour chaque chiffre $b_{i}$, $i = h - 1, \ldots, 0$, double le nombre courant puis lui ajoute $1$ si $b_{i} = 1$. Le doublement est l'addition d'un terme avec lui-même, et l'ajout de $1$ est l'addition de $c_{0} = 1$ : on obtient une chaîne d'additions. Elle contient $h$ doublements et une addition pour chacun des $\nu(n) - 1$ chiffres $1$ autres que $b_{h}$ : 
+    $$\boxed{\text{longueur } \lfloor\log_{2}n\rfloor + \nu(n) - 1.}$$
+
+    **3.** Pour $n = 15 = 1111_{2}$, la méthode binaire donne $3 + 4 - 1 = 6$, avec la chaîne $1, 2, 3, 6, 7, 14, 15$. La chaîne $1, 2, 3, 6, 12, 15$ est plus courte, puisque $15 = 12 + 3$. Montrons qu'aucune chaîne de longueur $4$ n'aboutit à $15$. Par la question 1, $c_{4} \leqslant 2c_{3}$ impose $c_{3} \geqslant 8$, et $c_{3} \leqslant 2c_{2} \leqslant 4c_{1} = 8$ : donc $c_{1} = 2$, $c_{2} = 4$, $c_{3} = 8$, et $c_{4}$ est une somme de deux termes de $\{1, 2, 4, 8\}$ valant au moins $8$, soit $9$, $10$, $12$ ou $16$. Ainsi 
+    $$\boxed{l(15) = 5 : \quad x^{2} = x \cdot x, \ x^{3} = x^{2} \cdot x, \ x^{6} = x^{3} \cdot x^{3}, \ x^{12} = x^{6} \cdot x^{6}, \ x^{15} = x^{12} \cdot x^{3}.}$$
+     La méthode binaire n'est donc pas optimale ; $15$ est le plus petit entier pour lequel elle ne l'est pas, et les suivants sont $23$, $27$, $30$ et $31$.
+
+    **4.** Comme $\nu(n) \leqslant \lfloor\log_{2}n\rfloor + 1$, la question 2 donne 
+    $$\boxed{\lceil\log_{2}n\rceil \leqslant l(n) \leqslant 2\lfloor\log_{2}n\rfloor.}$$
+     On sait d'ailleurs, depuis Brauer en 1939, que $l(n) \sim \log_{2}n$ : des méthodes par fenêtres de chiffres font descendre la constante $2$ jusqu'à $1$. En revanche, on ne connaît aucun algorithme efficace pour calculer $l(n)$ lui-même.
+
+    **5.** Pour $n = 1$ : $l(1) = 0 \leqslant 0 + l(1) = 0$. Pour $n = 2$ : $l(3) = 2$, car $3$ n'est pas une puissance de $2$, et $1 + l(2) = 2$. Pour $n = 3$ : $l(7) = 4 \leqslant 2 + l(3) = 4$. Pour $n = 4$ : $l(15) = 5 \leqslant 3 + l(4) = 5$ par la question 3 : 
+    $$\boxed{\text{la conjecture est vérifiée pour } n \leqslant 4, \text{ avec égalité pour } n \in \{1, 2, 3, 4\}.}$$
+     La forme de l'inégalité s'explique : une chaîne pour $n$ fournit une chaîne pour $2^{n} - 1$, en calculant les $2^{k} - 1$ par $2^{a + b} - 1 = (2^{a} - 1)2^{b} + (2^{b} - 1)$. La conjecture est vérifiée par ordinateur pour de grandes valeurs de $n$, mais n'est pas démontrée.
+- id: "m1-acf-01-10"
+  feuille: "f-m1-acf-01"
+  numero: 10
+  partie: "Combien de multiplications ?"
+  etoiles: 2
+  types: [Démonstration]
+  mots_cles: [exponentiation rapide]
+  noeuds: [z-zn]
+  notions: []
+  page_enonce: 4
+  page_corrige: 8
+  enonce: |
+    On s'intéresse au coût du calcul de $n!$ pour $n \geqslant 2$.
+
+    **1.** En encadrant $\ln n! = \sum_{k = 2}^{n}\ln k$ par des intégrales, montrer que $s(n!) = n\log_{2}n + O(n)$, et en particulier $s(n!) = \Theta(n\log n)$.
+
+    **2.** On calcule $n!$ par la boucle $f \leftarrow 1$, puis $f \leftarrow kf$ pour $k = 2, \ldots, n$, chaque produit étant calculé par la multiplication posée. Montrer que le temps de calcul est en $O\big(n^{2}(\log n)^{2}\big)$.
+
+    **3.** On suppose $n = 2^{h}$ et l'on calcule maintenant $n!$ par un *arbre des produits* : on multiplie les entiers $1, 2, \ldots, n$ deux à deux, puis les $\frac{n}{2}$ produits obtenus deux à deux, et ainsi de suite jusqu'à la racine. Montrer qu'à chaque étage, la somme des tailles des nombres à multiplier est en $O(n\log n)$.
+
+    **4.** On note $\mathsf{M}(s)$ le coût de la multiplication de deux entiers de taille au plus $s$, et l'on suppose $\mathsf{M}(s) = s^{\alpha}$ avec $\alpha \geqslant 1$. Montrer que l'arbre des produits coûte $O\big((n\log n)^{\alpha}\log n\big)$ si $\alpha = 1$, et $O\big((n\log n)^{\alpha}\big)$ si $\alpha > 1$.
+
+    **5.** Comparer les deux méthodes lorsque l'on utilise la multiplication posée ($\alpha = 2$), puis l'algorithme de Karatsuba ($\alpha = \log_{2}3$). Qu'en conclure ?
+  corrige: |
+    **1.** La fonction $\ln$ étant croissante, $\int_{k - 1}^{k}\ln t\,\mathrm{d} t \leqslant \ln k \leqslant \int_{k}^{k + 1}\ln t\,\mathrm{d} t$. En sommant pour $k$ de $2$ à $n$, 
+    $$n\ln n - n + 1 \leqslant \ln n! \leqslant (n + 1)\ln(n + 1) - n - 2\ln 2 + 1.$$
+     Comme $(n + 1)\ln(n + 1) = n\ln n + \ln n + O(1)$, on obtient $\ln n! = n\ln n - n + O(\ln n)$, puis, en divisant par $\ln 2$, 
+    $$\boxed{s(n!) = \log_{2}n! + O(1) = n\log_{2}n + O(n) = \Theta(n\log n).}$$
+
+    **2.** À l'étape $k$, on multiplie $(k - 1)!$, de taille au plus $s(n!) = O(n\log n)$, par $k$, de taille $O(\log n)$ ; la multiplication posée coûte $O(n\log n \cdot \log n)$. Il y a $n - 1$ étapes : 
+    $$\boxed{O\big(n^{2}(\log n)^{2}\big) \text{ opérations binaires.}}$$
+
+    **3.** À chaque étage, le produit de tous les nombres vaut $n!$. Comme $s(xy) \geqslant s(x) + s(y) - 1$, la somme des tailles des nombres d'un étage est au plus $s(n!)$ augmenté du nombre de ces nombres, au plus $n$ : 
+    $$\boxed{\text{somme des tailles d'un étage} \leqslant s(n!) + n = O(n\log n).}$$
+
+    **4.** À l'étage $\ell$, on calcule $\frac{n}{2^{\ell + 1}}$ produits de deux nombres qui sont chacun un produit de $2^{\ell}$ entiers au plus égaux à $n$, donc de taille au plus $2^{\ell}s(n)$. Le coût de l'étage est au plus 
+    $$\frac{n}{2^{\ell + 1}}\,\mathsf{M}\big(2^{\ell}s(n)\big) = \frac{n}{2^{\ell + 1}}\,2^{\alpha\ell}s(n)^{\alpha} = \frac{n\,s(n)^{\alpha}}{2}\,2^{(\alpha - 1)\ell}.$$
+     On somme pour $\ell$ de $0$ à $h - 1$. Si $\alpha = 1$, chaque étage coûte $O(n\log n)$ et il y a $h = \log_{2}n$ étages. Si $\alpha > 1$, la somme géométrique est dominée par son dernier terme, $n\,s(n)^{\alpha}2^{(\alpha - 1)h} = n^{\alpha}s(n)^{\alpha}$ : 
+    $$\boxed{\alpha = 1 : \ O\big(n(\log n)^{2}\big) ; \qquad \alpha > 1 : \ O\big((n\log n)^{\alpha}\big).}$$
+
+    **5.** Avec la multiplication posée, $\alpha = 2$, l'arbre coûte $O\big((n\log n)^{2}\big)$, exactement comme la boucle : il n'apporte rien. Avec l'algorithme de Karatsuba, l'arbre coûte $O\big((n\log n)^{\log_{2}3}\big) = O\big((n\log n)^{1{,}59}\big)$, alors que la boucle ne profite pas de Karatsuba, puisqu'elle multiplie un grand nombre par un petit, et reste en $O(n^{2}(\log n)^{2})$ : 
+    $$\boxed{\text{l'arbre des produits ne gagne qu'avec une multiplication rapide, dont il exploite tout le bénéfice.}}$$
+     La leçon dépasse le cas de $n!$ : une multiplication rapide n'est utile que sur des facteurs de tailles comparables. Les algorithmes « diviser pour régner » du chapitre 2 sont précisément construits pour équilibrer les produits.
+

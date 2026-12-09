@@ -298,8 +298,8 @@ class Conv:
         # formules en ligne en style réduit ; style_affiche rend le style « affiché » là où il change le rendu (25 nov.).
         if genre == 'MI' and EVERYMATH.search(s.pre):
             val = style_affiche(val)
-        # « [[X]] » (séries formelles) serait lu comme un renvoi au lexique par construire.py : « [{[X]}] », même rendu (7 déc.)
-        if genre in ('MI', 'MD') and '[[' in val: val = val.replace('[[', '[{[').replace(']]', ']}]')
+        # « [[X]] » (séries formelles) serait lu comme un renvoi au lexique par construire.py : « [{}[X]] », même rendu (7 déc.)
+        if genre in ('MI', 'MD') and '[[' in val: val = val.replace('[[', '[{}[')  # crochets fermants non appariés possibles (9 déc.)
         s.n += 1; k = f'@@{genre}{s.n}@@'; s.ph[k] = (genre, val); return k
 
     def tableau(s, spec, corps):
@@ -826,7 +826,8 @@ def source_lisible(texte, attrib):
     prof, fin = 0, len(texte)
     for i, ch in enumerate(texte):
         prof += (ch == '(') - (ch == ')')
-        if ch == '.' and prof == 0 and re.match(r'\.\s+[A-ZÉÈÀ«]', texte[i:]) and not re.search(r'(^|[\s(])[A-Z]$', texte[:i]):
+        if ch == '.' and prof == 0 and re.match(r'\.\s+[A-ZÉÈÀ«]', texte[i:]) and not re.search(r'(^|[\s(])[A-Z]$', texte[:i]) \
+                and not re.search(r'\b(chap|ch|ex|vol|éd|cf|p|pp|t)$', texte[:i]):  # « polycopié, chap. II » (9 déc.)
             fin = i; break
     garde = []
     for x in _parties(texte[:fin]):
