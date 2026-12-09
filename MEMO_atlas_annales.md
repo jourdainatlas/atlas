@@ -667,3 +667,18 @@ exp(tH)) ; interne inchangé (exercices en langage des variétés, hors de port�
 l'externe (cocyclicité par le birapport, Wirtinger, fonctions méromorphes, résidu à l'infini, prolongement analytique) ;
 à l'interne, seule la note de SU(E) change (m1-geo-03-04, SU(2) → SO(3), cité mais trop difficile pour être relié).
 Bilan : externe 5 « à venir », 8 sans exercice ; interne 12 et 19.
+
+**Algèbre et calcul formel de M1 (9 déc. 2026).** UE `m1-acf-01` à `08` (cours seuls ; libellés « Calc. formel », « Algèbre
+et calcul formel »). Deux lots, chacun relu. *Algorithmique* (externe « Méthodes numériques », interne « Algorithmique et
+informatique », CAPES) : 1 + 2 points (récursivité, que seul ce cours définit ; exponentiation rapide, Euclide étendu et
+Lamé ; erreur d'interpolation par l'exercice ma-09-40) ; CAPES inchangés. *Algèbre* (externe « Anneaux », interne « Algèbre
+générale », « Algèbre linéaire », « Analyse ») : 4 + 4 points (théorème chinois pour k idéaux, nombre d'irréductibles sur
+𝔽_q, Gröbner) ; la relecture a rétabli ma-13:6, qui démontre Euclide dans K[X], avec une note renvoyant à Lamé. Synonymes
+(relus) : Karatsuba, Lamé, FFT, Rabin-Miller, Korselt, Pépin, Berlekamp, Cantor-Zassenhaus, Buchberger, Dickson… ;
+déplacés : « transformée de Fourier discrète » de `transformee-fourier` vers `racines-unite` (deux des quatre sujets
+concernés y sont déjà ; `transformee-fourier` est la transformée continue), « bases de Gröbner » de `invariants` vers
+`polynomes-plusieurs-variables`, « lemme de Hensel » de `p-adiques` vers `arithmetique-polynomes` (le seul sujet qui le
+nomme l'emploie pour relever une factorisation ; `p-adiques` garde « lemme de Hensel p-adique ») ; « complexité » seul
+remplacé par « complexité d'un algorithme ». `primalite` posé en secondaire sur trois blocs qui programment un test de
+primalité (e3a PSI 2016 ex. 3, e3a PC 2017 ex. 4, CCINP MP 2019 ex. I). Homonymes refusés seuls : « tri », « test »,
+« Fermat », « Hensel », « méthode de Newton » pour les séries.
