@@ -2035,7 +2035,7 @@ corrigés 1 et 8), reçues en une archive, converties par `tex2exos.py` avec `ou
 (PDF `…_apercu` reçus, renommés ; mêmes slugs que les cours). Titres des feuilles = titres des chapitres. Champ `exercices`
 des chapitres, nouveauté du 9 déc., `exercices_cours.py` relancé, 10 images d'aperçu et la page de niveau. Aucun
 avertissement de conversion ; le paragraphe de notations n'est pas repris (§37).
-**Sources** : les exercices « Exercice composé : … » (49) n'en ont pas, comme d'habitude ; retirés : « (adapté) », « (adapté :
+**Sources** : les exercices composés pour la feuille (« Exercice composé : … » ou sans commentaire de source) n'en ont pas, comme d'habitude ; retirés : « (adapté) », « (adapté :
 …) », « (reformulé) », « (reformulé en cohomologie de de Rham) », « , reformulé sans faisceaux », « ; la réciproque de la
 proposition 7 est ajoutée » ; « devoir surveillé de 2016, exercice, question 2 » (numéro d'exercice manquant dans le .tex)
 devient « devoir surveillé de 2016, question 2 ». Gardés : questions (« (a)-(c) »), « (dimension 2) ». 70 sources sur 119
