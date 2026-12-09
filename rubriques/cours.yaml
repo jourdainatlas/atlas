@@ -188,6 +188,17 @@ ues:
     - m1-ac-03
     - l3-gd-02
     - l3-gt-07
+  - id: m1-s8-acf
+    niveau: m1
+    semestre: 8
+    titre: Algèbre et calcul formel
+    resume: 'L''UE étudie les algorithmes du calcul exact sur les entiers, les polynômes et les corps finis, et mesure leur coût. Elle définit la complexité binaire et la complexité algébrique, puis établit les algorithmes rapides : exponentiation rapide, méthode diviser pour régner et algorithme de Karatsuba, tri fusion et borne inférieure des tris, transformée de Fourier rapide et multiplication des polynômes et des entiers en $O(n \log n \log\log n)$. Elle reprend l''algorithme d''Euclide, le théorème chinois et l''interpolation, avec leurs versions rapides, la reconstruction rationnelle et les approximants de Padé. Elle démontre la structure des corps finis et factorise les polynômes sur $\mathbb{F}_{q}$ (Cantor-Zassenhaus, Berlekamp) puis sur $\mathbb{Z}$ (lemme de Hensel, algorithme de Zassenhaus). Elle étudie les tests de primalité (Fermat, Rabin-Miller, Pépin, Lucas-Lehmer) et se termine par les bases de Gröbner, l''algorithme de Buchberger et l''élimination. Une annexe donne la prise en main du logiciel Sage, employé dans tout le cours. Quelques résultats sont admis, et chaque chapitre le signale.'
+    pdf_complet: documents/ue/m1/algebre_calcul_formel_cours_complet.pdf
+    pages: 103
+    prerequis:
+    - ma-12
+    - ma-13
+    - l3-sa-08
 cours:
   - id: s-01
     niveau: seconde
@@ -5949,6 +5960,330 @@ cours:
     - topologie-algebrique
     - reseaux
     exercices: f-m1-geo-10
+    statut: depose
+  - id: m1-acf-01
+    niveau: m1
+    ue: m1-s8-acf
+    chapitre: 1
+    titre: 'Algorithmes, représentations et complexité'
+    resume: 'Le chapitre définit un algorithme, la taille d''une entrée et le temps de calcul, compté en opérations élémentaires, et les notations de Landau. Il établit le coût des algorithmes posés sur les entiers : l''addition est linéaire en la taille, la multiplication et la division euclidienne sont quadratiques. Il fixe la représentation des objets du calcul formel : entiers relatifs, fractions irréductibles, polynômes denses, anneaux quotients $\mathbb{Z}/n\mathbb{Z}$ et $K[x]/(P)$ avec leurs représentants canoniques. Il distingue la complexité algébrique, qui compte les opérations dans l''anneau de base, de la complexité binaire, qui compte les opérations sur les bits, et montre sur le produit dans $\mathbb{Z}[x]$ comment la taille des coefficients grandit. Il se termine par l''exponentiation rapide : $x^{n}$ se calcule en au plus $2\lfloor\log_{2}n\rfloor$ multiplications, soit $O((\log N)^{2}\log n)$ opérations binaires dans $\mathbb{Z}/N\mathbb{Z}$, mais aucun gain dans $\mathbb{Z}$, où la taille du résultat domine.'
+    sommaire:
+    - 'Introduction historique'
+    - 'Algorithmes et temps de calcul'
+    - 'Algorithmes élémentaires sur les entiers'
+    - 'Représentation des objets mathématiques'
+    - 'Complexité binaire et complexité algébrique'
+    - 'Exponentiation rapide'
+    - 'Bilan'
+    sommaire_pages:
+    - 1
+    - 2
+    - 4
+    - 8
+    - 10
+    - 12
+    - 15
+    theories:
+    - z-division
+    - z-zn
+    - pol-principal
+    - ar-asymptotique
+    notions:
+    - pgcd
+    liens:
+    - ma-12
+    - ma-13
+    - py-01
+    pdf: documents/cours/m1/algebre_calcul_formel_chap01_algorithmes_complexite.pdf
+    pages: 15
+    annales_themes:
+    - algorithmique-arithmetique
+    - arithmetique
+    - arithmetique-polynomes
+    statut: depose
+  - id: m1-acf-02
+    niveau: m1
+    ue: m1-s8-acf
+    chapitre: 2
+    titre: 'Diviser pour régner'
+    resume: 'Le chapitre présente la méthode diviser pour régner sur deux exemples. L''algorithme de Karatsuba multiplie deux polynômes de degré $n$ en coupant chacun en deux et en remplaçant quatre produits de moitiés par trois. Le lemme maître résout les récurrences $f(x) \leqslant a f(x/b) + Mx$ : $O(x^{\log_{b}a})$, $O(x\log x)$ ou $O(x)$ selon que $a$ est plus grand que $b$, égal ou plus petit. Il en déduit le coût $O(n^{\log_{2}3})$ de Karatsuba, avec un décompte exact pour $n$ puissance de $2$, alors que quatre produits de moitiés ne gagnent rien. Le chapitre étudie ensuite les tris : le tri par sélection fait $n(n - 1)/2$ comparaisons, le tri fusion au plus $n\log_{2}n - n + 1$, et tout tri par comparaisons en fait au moins $\lceil\log_{2}(n!)\rceil$, par un argument d''arbre de décision.'
+    sommaire:
+    - 'Introduction historique'
+    - 'L''algorithme de Karatsuba'
+    - 'Le lemme maître'
+    - 'Complexité de l''algorithme de Karatsuba'
+    - 'Algorithmes de tri'
+    - 'Bilan'
+    sommaire_pages:
+    - 1
+    - 2
+    - 3
+    - 5
+    - 6
+    - 10
+    theories:
+    - pol-principal
+    - ar-asymptotique
+    liens:
+    - ma-13
+    - py-01
+    - ma-21
+    pdf: documents/cours/m1/algebre_calcul_formel_chap02_diviser_pour_regner.pdf
+    pages: 10
+    annales_themes:
+    - algorithmique-arithmetique
+    - suites-recurrentes
+    statut: depose
+  - id: m1-acf-03
+    niveau: m1
+    ue: m1-s8-acf
+    chapitre: 3
+    titre: 'Transformée de Fourier rapide et multiplication rapide'
+    resume: 'Le chapitre définit les racines primitives de l''unité dans un anneau et les caractérise ; en caractéristique différente de $2$, pour $n = 2^{\alpha}$, $\omega$ est primitive si et seulement si $\omega^{n/2} = -1$. Il définit la transformée de Fourier discrète et l''algorithme FFT, qui la calcule par découpage pair-impair en $\frac{n}{2}\log_{2}n$ produits et $n\log_{2}n$ additions. L''inverse de la transformée est encore une transformée, si bien qu''interpoler coûte autant qu''évaluer. Il en déduit la multiplication de deux polynômes de degré $n$ sur un corps qui a les racines voulues en $O(n\log n)$ opérations. Sur un anneau quelconque, on adjoint des racines de l''unité : la multiplication se fait en $O(n\log n\log\log n)$ (Cantor-Kaltofen), et celle de deux entiers de taille $\ell$ en $O(\ell\log \ell\log\log \ell)$ opérations sur les bits (Schönhage-Strassen). Que le groupe multiplicatif d''un corps fini soit cyclique est admis ici et démontré au chapitre 5.'
+    sommaire:
+    - 'Introduction historique'
+    - 'Racines primitives de l''unité'
+    - 'Transformée de Fourier discrète'
+    - 'L''algorithme FFT'
+    - 'Inversion et interpolation'
+    - 'Multiplication des polynômes'
+    - 'Multiplication sur un anneau quelconque'
+    - 'Bilan'
+    sommaire_pages:
+    - 1
+    - 2
+    - 4
+    - 5
+    - 8
+    - 9
+    - 11
+    - 14
+    theories:
+    - gc-cyclotomiques
+    - gs-corps-finis
+    - pol-principal
+    notions:
+    - racine-unite
+    - racine-primitive
+    liens:
+    - mp-11
+    - l3-sa-08
+    - ma-04
+    pdf: documents/cours/m1/algebre_calcul_formel_chap03_fft_multiplication_rapide.pdf
+    pages: 14
+    annales_themes:
+    - algorithmique-arithmetique
+    - racines-unite
+    - polynomes
+    statut: depose
+  - id: m1-acf-04
+    niveau: m1
+    ue: m1-s8-acf
+    chapitre: 4
+    titre: 'Euclide, restes chinois, interpolation'
+    resume: 'Le chapitre étudie l''algorithme d''Euclide étendu dans $\mathbb{Z}$ et dans $K[x]$, les degrés de ses cofacteurs, le théorème de Lamé, selon lequel le nombre de divisions est au plus $1 + \log_{\varphi}b$ avec les nombres de Fibonacci pour pire cas, et son coût quadratique, ainsi que les inverses modulaires. Il démontre le théorème chinois sous sa forme générale et l''utilise pour le calcul modulaire avec représentant symétrique, puis l''interpolation de Lagrange en $O(n^{2})$ opérations. Il établit les algorithmes rapides : inverse d''une série par l''itération de Newton, division par renversement en $O(\mathsf{M}(n))$, évaluation et interpolation en $n$ points par l''arbre des sous-produits en $O(\mathsf{M}(n)\log n)$. Le pgcd rapide en $O(\mathsf{M}(n)\log n)$ est admis. Le chapitre se termine par la reconstruction rationnelle, obtenue par l''algorithme d''Euclide, et les approximants de Padé, qui existent si et seulement si un cofacteur ne s''annule pas en $0$ ; le cas entier de la reconstruction est admis.'
+    sommaire:
+    - 'Introduction historique'
+    - 'L''algorithme d''Euclide'
+    - 'Le théorème chinois'
+    - 'Interpolation'
+    - 'Algorithmes rapides'
+    - 'Reconstruction rationnelle et approximants de Padé'
+    - 'Bilan'
+    sommaire_pages:
+    - 1
+    - 2
+    - 6
+    - 8
+    - 10
+    - 13
+    - 17
+    theories:
+    - z-bezout
+    - pol-principal
+    - ac-chinois
+    - z-congruences
+    notions:
+    - pgcd
+    - pgcd-polynomes
+    liens:
+    - ma-12
+    - ma-13
+    - m1-mav-03
+    pdf: documents/cours/m1/algebre_calcul_formel_chap04_euclide_restes_chinois_interpolation.pdf
+    pages: 17
+    annales_themes:
+    - arithmetique
+    - arithmetique-polynomes
+    - interpolation
+    - algorithmique-arithmetique
+    - fractions-continues
+    statut: depose
+  - id: m1-acf-05
+    niveau: m1
+    ue: m1-s8-acf
+    chapitre: 5
+    titre: 'Corps finis et factorisation'
+    resume: 'Le chapitre démontre la structure des corps finis : un corps fini a $p^{n}$ éléments, son Frobenius est un automorphisme, son groupe multiplicatif est cyclique avec $\varphi(q - 1)$ générateurs, et $\mathbb{F}_{p^{n}}$ existe, est unique, et a pour sous-corps les $\mathbb{F}_{p^{d}}$ avec $d$ divisant $n$. Le polynôme $x^{q^{n}} - x$ est le produit des irréductibles unitaires de degré divisant $n$, d''où le nombre d''irréductibles par la formule de Möbius et un test d''irréductibilité. La factorisation dans $\mathbb{F}_{q}[x]$ se fait en trois étapes : facteurs carrés, séparation des degrés par des pgcd, puis séparation des facteurs de même degré par l''algorithme probabiliste de Cantor-Zassenhaus, en $O(n\,\mathsf{M}(n)\log(qn))$ opérations en moyenne ; l''algèbre de Berlekamp en donne une autre voie. Le chapitre se termine par la factorisation dans $\mathbb{Z}[x]$ : relèvement d''une racine par Newton, lemme de Hensel, puis algorithme de Zassenhaus, qui factorise modulo $p$, relève et recombine. La borne de Mignotte sur les coefficients des facteurs est admise.'
+    sommaire:
+    - 'Introduction historique'
+    - 'Corps finis'
+    - 'Polynômes irréductibles sur un corps fini'
+    - 'Factorisation dans $\mathbb{F}_{q}[x]$'
+    - 'Lemme de Hensel et factorisation dans $\mathbb{Z}[x]$'
+    - 'Bilan'
+    sommaire_pages:
+    - 1
+    - 2
+    - 4
+    - 6
+    - 9
+    - 13
+    theories:
+    - gs-corps-finis
+    - gc-reduction
+    - pol-irreductibles
+    - ac-factoriels
+    notions:
+    - corps-fini
+    - frobenius
+    - polynome-irreductible
+    liens:
+    - l3-sa-08
+    - m1-tn-01
+    - m1-tg-07
+    pdf: documents/cours/m1/algebre_calcul_formel_chap05_corps_finis_factorisation.pdf
+    pages: 13
+    annales_themes:
+    - corps-finis
+    - arithmetique-polynomes
+    - algorithmique-arithmetique
+    - p-adiques
+    statut: depose
+  - id: m1-acf-06
+    niveau: m1
+    ue: m1-s8-acf
+    chapitre: 6
+    titre: 'Tests de primalité'
+    resume: 'Le chapitre étudie les tests de primalité. Le test de Fermat repose sur le petit théorème de Fermat : un témoin de Fermat en entraîne au moins $\varphi(n)/2$, sauf pour les nombres de Carmichael, caractérisés par le critère de Korselt (sans facteur carré, $p - 1$ divise $n - 1$) ; leur infinitude est admise. Le test de Rabin-Miller ne laisse au plus que $\varphi(n)/2$ menteurs forts, ce qui donne un test probabiliste en $O(k\,\ell(n)^{3})$ opérations ; la borne plus fine $\varphi(n)/4$ et le théorème des nombres premiers, qui sert à fabriquer de grands nombres premiers, sont admis. Le chapitre démontre ensuite deux tests déterministes : le test de Pépin pour les nombres de Fermat et le test de Lucas-Lehmer pour les nombres de Mersenne. Il se termine par la factorisation, beaucoup plus coûteuse que le test de primalité, avec la méthode de Fermat et son nombre d''essais, et explique pourquoi cet écart fonde la sécurité du cryptosystème RSA.'
+    sommaire:
+    - 'Introduction historique'
+    - 'Le test de Fermat'
+    - 'Le test de Rabin-Miller'
+    - 'Certificats de primalité et nombres de Fermat'
+    - 'Nombres de Mersenne'
+    - 'Factoriser'
+    - 'Bilan'
+    sommaire_pages:
+    - 1
+    - 2
+    - 3
+    - 6
+    - 7
+    - 8
+    - 10
+    theories:
+    - rq-fermat
+    - gc-fermat
+    - nb-tnp
+    - z-zn
+    notions:
+    - nombre-fermat-entier
+    liens:
+    - ma-12
+    - m1-mav-02
+    - m1-tn-07
+    pdf: documents/cours/m1/algebre_calcul_formel_chap06_primalite.pdf
+    pages: 10
+    annales_themes:
+    - nombres-premiers
+    - congruences
+    - algorithmique-arithmetique
+    - cryptographie
+    statut: depose
+  - id: m1-acf-07
+    niveau: m1
+    ue: m1-s8-acf
+    chapitre: 7
+    titre: 'Bases de Gröbner'
+    resume: 'Le chapitre étend l''algorithme d''Euclide aux polynômes de plusieurs variables. Il définit les ordres monomiaux (lexicographique, gradués) et l''algorithme de division multivariée, dont le reste n''est pas unique en général. Le lemme de Dickson montre qu''un idéal monomial a un nombre fini de générateurs minimaux. Une base de Gröbner engendre l''idéal, le reste de la division par elle est unique, et l''appartenance à l''idéal se teste par ce reste ; toute base de Gröbner est finie, ce qui redonne le théorème de la base de Hilbert. Le critère de Buchberger, par les S-polynômes, fonde l''algorithme de Buchberger, et la base de Gröbner réduite est unique pour un ordre donné. Le chapitre se termine par les applications : les monômes standards forment une base de $R/I$, ce qui permet de calculer dans le quotient et de décider s''il est de dimension finie, et le théorème d''élimination, pour l''ordre lexicographique, ramène la résolution d''un système polynomial à des polynômes d''une seule variable.'
+    sommaire:
+    - 'Introduction historique'
+    - 'Ordres monomiaux et division multivariée'
+    - 'Idéaux monomiaux et lemme de Dickson'
+    - 'Bases de Gröbner'
+    - 'L''algorithme de Buchberger'
+    - 'Bases de Gröbner réduites'
+    - 'Applications'
+    - 'Bilan'
+    sommaire_pages:
+    - 1
+    - 2
+    - 4
+    - 5
+    - 6
+    - 9
+    - 10
+    - 12
+    theories:
+    - ac-hilbert
+    - ac-noetheriens
+    - z-polynomes
+    notions:
+    - ideal
+    - ideal-type-fini
+    - anneau-noetherien
+    liens:
+    - l3-sa-04
+    - m1-tn-01
+    - ma-15
+    pdf: documents/cours/m1/algebre_calcul_formel_chap07_bases_de_groebner.pdf
+    pages: 12
+    annales_themes:
+    - polynomes-plusieurs-variables
+    - anneaux
+    - systemes-lineaires
+    statut: depose
+  - id: m1-acf-08
+    niveau: m1
+    ue: m1-s8-acf
+    chapitre: 8
+    annexe: true
+    titre: 'Prise en main de Sage'
+    resume: 'L''annexe présente le logiciel de calcul formel Sage, employé dans tout le cours. Elle décrit les sessions et l''aide en ligne, la notion de parent d''un objet et la coercition entre anneaux, l''arithmétique des entiers (factorisation, pgcd, inverses modulaires, puissances modulaires, restes chinois, test de primalité) et les expressions symboliques. Elle montre comment construire les polynômes à une indéterminée sur un anneau donné, changer d''anneau de base, travailler dans les corps finis et les anneaux quotients, puis fait de l''algèbre linéaire. Elle traite les polynômes à plusieurs indéterminées, les ordres monomiaux, les idéaux et les bases de Gröbner, et se termine par l''écriture de fonctions, les boucles et la mesure du temps de calcul, utiles pour comparer les algorithmes des chapitres.'
+    sommaire:
+    - 'Introduction historique'
+    - 'Premiers pas'
+    - 'Parents et coercition'
+    - 'Arithmétique des entiers'
+    - 'Expressions symboliques'
+    - 'Polynômes à une indéterminée'
+    - 'Algèbre linéaire'
+    - 'Polynômes à plusieurs indéterminées'
+    - 'Programmer avec Sage'
+    - 'Bilan'
+    sommaire_pages:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 8
+    - 9
+    - 10
+    - 12
+    theories:
+    - z-polynomes
+    - gs-corps-finis
+    liens:
+    - py-01
+    - ma-13
+    - ma-16
+    pdf: documents/cours/m1/algebre_calcul_formel_annexe_prise_en_main_de_sage.pdf
+    pages: 12
+    annales_themes:
+    - algorithmique-arithmetique
     statut: depose
 formulaires:
   - id: fo-ma-trigonometrie
