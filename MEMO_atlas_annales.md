@@ -659,3 +659,11 @@ refusé pour les courbes algébriques complexes ; `sous-varietes` ne couvre que 
 algèbre 8 + 3 points (anneau principal non euclidien, idéaux maximaux principaux ⇒ principal) ; analyse 2 + 1 (ζ(2) par
 Calabi, $p_n \sim n \ln n$) ; refusés : produit de Dirichlet au point « produit de Cauchy », Tchebychev aux lim inf / lim sup,
 pôles de Γ aux fonctions méromorphes. Bilan : externe 5 « à venir », 8 sans exercice ; interne 12 et 19.
+
+**Exercices de Géométrie de M1 (9 déc. 2026).** Les 119 exercices `f-m1-geo-01` à `10` reliés en deux lots, chacun relu.
+*Topologie, calcul différentiel et intégral, géométrie différentielle* : 2 points de l'externe (définitions équivalentes
+des sous-variétés : forme normale des submersions ; espace tangent de SL_n par le noyau de la différentielle et les arcs
+exp(tH)) ; interne inchangé (exercices en langage des variétés, hors de portée). *Analyse complexe, géométrie* : 5 points de
+l'externe (cocyclicité par le birapport, Wirtinger, fonctions méromorphes, résidu à l'infini, prolongement analytique) ;
+à l'interne, seule la note de SU(E) change (m1-geo-03-04, SU(2) → SO(3), cité mais trop difficile pour être relié).
+Bilan : externe 5 « à venir », 8 sans exercice ; interne 12 et 19.
