@@ -2045,3 +2045,31 @@ dans les .tex). À la prochaine reconversion, refaire ces retouches.
 Contrôles : mots contre les PDF (côté site, seules des coupures et les chemins des figures) ; rendu à 390 px des
 119 exercices, corrigés déroulés : aucune erreur KaTeX, aucun débordement ; 4 figures relues en sombre. `annales` :
 feuilles signalées « à relier ».
+
+### 114. M1, UE Algèbre et calcul formel (S8) (9 déc. 2026)
+
+UE `m1-s8-acf` (« Algèbre et calcul formel », semestre 8, 103 p., sans fiches), chapitres `m1-acf-01` à `07` et l'annexe
+`m1-acf-08` (`chapitre: 8`, `annexe: true`, comme m1-ac-07) : algorithmes, représentations et complexité ; diviser pour
+régner (Karatsuba, lemme maître, tris) ; FFT et multiplication rapide ; Euclide, restes chinois, interpolation (versions
+rapides, reconstruction rationnelle, Padé) ; corps finis et factorisation (Cantor-Zassenhaus, Berlekamp, Hensel,
+Zassenhaus) ; tests de primalité (Fermat, Rabin-Miller, Pépin, Lucas-Lehmer) ; bases de Gröbner ; annexe « Prise en main
+de Sage ». PDF `documents/cours/m1/algebre_calcul_formel_chapNN_<slug>.pdf` et
+`documents/cours/m1/algebre_calcul_formel_annexe_prise_en_main_de_sage.pdf`, cours complet
+`documents/ue/m1/algebre_calcul_formel_cours_complet.pdf` (annexe en dernier). Mêmes conventions qu'aux §110, §112 ; numéros de
+section de l'annexe « A.N ». Admis signalés : cyclicité de 𝔽_q^× au ch. 3 (démontrée au ch. 5), pgcd rapide et cas entier de
+la reconstruction rationnelle (ch. 4), borne de Mignotte (ch. 5), infinitude des nombres de Carmichael, borne φ(n)/4 et
+théorème des nombres premiers (ch. 6). Pas de choix. Pas d'atelier : le code des PDF est du Sage, que Pyodide n'exécute pas.
+Théories : `z-*`, `pol-principal`, `pol-irreductibles`, `ar-asymptotique`, `gc-*`, `gs-corps-finis`, `ac-*`, `rq-fermat`,
+`nb-tnp`, `z-polynomes` (l'édifice n'a pas de nœud d'algorithmique ni de complexité, ni pour la FFT, Hensel ou Gröbner).
+Prérequis de l'UE [ma-12, ma-13, l3-sa-08] ; « À revoir avant » par chapitre (ma, mp, l3). Activité : `euclide` → ch. 4.
+`annales_themes` provisoires (algorithmique-arithmetique, arithmetique, arithmetique-polynomes, interpolation, racines-unite,
+corps-finis, congruences, cryptographie, polynomes-plusieurs-variables…), à relire par la conversation Annales.
+**Termes** : exclusions « reste bornée : vrai dans », « faux dans » (fragments du ch. 1), « racine primitive » (ch. 3, doublon) ;
+rétablis par `+` : « -ième de l'unité » (→ racine primitive m-ième de l'unité), « -ième idéal d'élimination » (→ idéal
+d'élimination), ordre lexicographique, ordre lexicographique gradué ; 23 libellés (algorithme linéaire, quadratique…,
+base de Gröbner minimale/réduite, monôme standard, « (Sage) » pour fonction, méthode, parent, coercition). Le ch. 5 n'a
+aucun terme en rouge. Nouveauté du 9 déc.
+**Symboles validés le 9 déc. (toutes variantes A)** : repris `unite` (ch. 3), `pgcd` (ch. 4), `cyclique` (ch. 5), `crible`
+(ch. 6), `monomial` (ch. 7), `console` (annexe) ; nouveaux `croissances` (ch. 1 : n, n² et 2ⁿ − 1 pour n ∈ [0, 6], même échelle
+18/64, 2ⁿ en tirets) et `recursion` (ch. 2 : segment coupé en deux sur quatre niveaux). Écartés : `papillon` (papillon de la
+FFT), `arbre`, `blocs`, `horloge`, `escalier`, `table`. Générateur : scratchpad `acf/sym/sym.py`. Branche `ue-acf` fusionnée.
