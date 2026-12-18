@@ -2095,3 +2095,28 @@ courte/longue) », les questions. Toutes les sources sont affichées (92), sans 
 « polycopié, chap. N », examens de 2015 à 2017, devoir surveillé d'avril 2014, « notes de cours »).
 Contrôles : mots contre les PDF (côté site, seuls le mot « python » des blocs et des coupures) ; rendu à 390 px des 92
 exercices, corrigés déroulés : aucune erreur KaTeX, aucun débordement. `annales` : feuilles signalées « à relier ».
+
+### 116. Niveau « Méthode » et manuel de bonne rédaction (18 déc. 2026)
+Demande de l'utilisateur, décidée avec la conversation centrale : un niveau transversal, hors des cycles.
+- Niveau `methode` (« Méthode ») dans `rubriques/cours.yaml`, après `python`. Description validée : « Documents de
+  méthode communs à tous les niveaux, à lire du lycée à l'enseignement supérieur. »
+- Document `meth-01`, « Manuel de bonne rédaction en mathématiques », 29 p., sans feuille d'exercices,
+  `theories: []`, `notions: []`, liens ma-01 et ap-01, sommaire de 19 entrées (pages du PDF). Partie II p. 18 du PDF
+  (p. 17 imprimée).
+- PDF dans `documents/methode/` et non `documents/cours/` : `outils/cours_termes.py` ne lit que
+  `documents/cours/*/*.pdf`, ce qui exclut tout le document de l'Index sans liste de termes (même principe que les
+  formulaires, §40). Vérifié : aucune trace de meth-01 dans `outils/cours-termes.json` ni `site/cours-termes.json`.
+  L'outil n'a pas d'option d'exclusion par document ; si un document de méthode devait un jour aller sous
+  `documents/cours/`, il faudrait en ajouter une (domaine apparence).
+- Ordre d'apparition : le contrôle de `construire.py` porte sur l'édifice et le lexique ; pour les cours il ne
+  vérifie que l'existence des théories et notions citées. Listes vides, aucun prérequis : rien n'est déclenché.
+- PDF déposé : celui de l'auteur (décision). Le .tex recompilé (3 passes) ne diffère qu'aux pages 3–4 : la table
+  des matières du PDF fourni a tous ses numéros trop petits d'une unité. Signalé, non corrigé.
+- Épigraphes vérifiées : Boileau exact ; Pascal « N'admettre aucun des termes… » exact ; Pascal « Substituer
+  toujours mentalement les définitions… » tronqué dans le manuel, et les deux règles viennent de « De l'art de
+  persuader » (le manuel dit « De l'esprit géométrique (vers 1658) »). L'utilisateur a décidé de laisser en l'état.
+- Gabarit (autorisé exceptionnellement par l'utilisateur) : `cycleDe` → cycle `methode`, `NOM_CYCLE`, `MONO` « ¶ »,
+  CSS `.niv-cycle[data-cycle="methode"] { --cy: var(--sy-om) }` (orange, seule famille libre), symbole
+  `sym-p-methode` (plume) ajouté à `SYMBOLES`, dessin `redaction` dans `SYM_DESSINS` et `SYM_CHAPITRES["meth-01"]`.
+  Dans `symboleChapitre`, à défaut de théorie, la couleur est `--sy-om` pour le niveau `methode`.
+- Nouveauté du 18 déc. Avertissement Annales « à relier : meth-01 » (hors de mon domaine). Accueil non touché.
