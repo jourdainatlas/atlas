@@ -407,6 +407,77 @@ for (const gid of Object.keys(D.graphes)) {
       parChapitre[c.id] = l.filter(x => x[2]);
     }
   }
+  // Théorèmes nommés de l'Index (21 déc. 2026, MEMO_atlas_apropos.md §106) : « Cayley-Hamilton (théorème de) ».
+  // Deux sources, exactes par construction : le titre d'une fiche de l'édifice (théorème, proposition, lemme ou
+  // corollaire) et l'intitulé d'un énoncé dans un PDF de cours (outils/cours_theoremes.py, avec sa page). Un intitulé
+  // est retenu s'il a la forme « genre + de + nom » : toujours pour les genres forts (théorème, inégalité, formule,
+  // identité, principe, égalité), et pour les autres (lemme, critère, loi, règle…) seulement si le nom contient un
+  // nom propre ; un nom propre seul (« Bolzano-Weierstrass ») en tête d'un bloc Théorème ou Lemme compte aussi.
+  // outils/index-theoremes.txt corrige à la main : « - libellé » écarte, « + libellé » garde.
+  {
+    const FORT = 'Petit théorème|Grand théorème|Théorème|Inégalité|Formule|Identité|Principe|Égalité';
+    const FAIBLE = 'Lemme|Critère|Loi|Règle|Relation|Méthode|Test|Procédé|Algorithme|Décomposition|Paradoxe|Réduction|Point fixe|Interpolation|Multiplicateur|Orthonormalisation|Argument|Équation|Crible';
+    const RX = new RegExp(`^(${FORT}|${FAIBLE})(s?) (de la |de l'|des |du |de |d')(.+)$`, 'iu');
+    const PROPRE = /(^|[\s-])(d')?\p{Lu}\p{Ll}{2,}/u, fort = new RegExp(`^(${FORT})$`, 'iu');
+    const plat = t => String(t).replace(/’/g, "'").normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
+    const garde = new Set(), ecarte = new Set(), libelles = new Map();
+    for (const l of (fs.existsSync('outils/index-theoremes.txt') ? fs.readFileSync('outils/index-theoremes.txt', 'utf8').split('\n') : []).map(l => l.trim()).filter(l => l && !l.startsWith('#'))) {
+      const m = l.match(/^([+-])\s+(.+?)(?:\s+=>\s+(.+))?$/);
+      if (m && !(m[1] === '-' && m[3])) { (m[1] === '+' ? garde : ecarte).add(plat(m[2])); if (m[3]) libelles.set(plat(m[2]), m[3]); } else console.log(`outils/index-theoremes.txt : ligne non comprise : « ${l} »`);
+    }
+    // Un intitulé → zéro, un ou deux résultats nommés { genre, part, nom }.
+    const lire = (titre, bloc) => {
+      let t = String(titre).replace(/’/g, "'").replace(/\s+/g, ' ').trim();
+      if (/[$\\<>=]/.test(t)) return [];
+      t = t.split(' ; ')[0].replace(/\s*\([^)]*\)/g, '').replace(/,.*$/, '').replace(/^(Rappel\.|Un|Une|Le|La)\s+/i, '').trim();
+      const m = t.match(RX);
+      if (libelles.has(plat(t))) return [{ libelle: libelles.get(plat(t)), plein: t[0].toUpperCase() + t.slice(1) }];
+      if (!m) {
+        // nom propre seul en tête d'un bloc Théorème ou Lemme : « Bolzano-Weierstrass », « Stone-Weierstrass réel »
+        const b = t.match(/^(\p{Lu}\p{Ll}+(?:-\p{Lu}\p{Ll}+)+)(?: (?:réel|complexe))?$/u);
+        return b && /^(Théorème|Lemme)$/.test(bloc || '') ? [{ genre: bloc, part: /^[AEIOUYÉÈH]/.test(b[1]) && !/^H[^aeiouy]/.test(b[1]) ? "d'" : 'de ', nom: b[1] }] : [];
+      }
+      const genre = m[1][0].toUpperCase() + m[1].slice(1).toLowerCase() + m[2], part = m[3]; let nom = m[4], r = [];
+      // « … de Hölder et de Minkowski » : deux noms ; « Lemme de Gauss et critère d'Eisenstein » : deux résultats ;
+      // « Théorème de Schwarz et intégrales à paramètre » : la suite n'est pas un nom, on la retire.
+      const et = nom.match(/^(.+?) et (.+)$/);
+      if (et) {
+        const d = et[2].match(/^(de la |de l'|des |du |de |d')(.+)$/);
+        if (d && PROPRE.test(d[2])) { nom = et[1]; r.push({ genre, part: d[1], nom: d[2] }); }
+        else if (RX.test(et[2])) { nom = et[1]; r.push(...lire(et[2], bloc)); }
+        else if (!PROPRE.test(et[2])) nom = et[1];
+      }
+      r.unshift({ genre, part, nom });
+      return r;
+    };
+    const retenu = x => {
+      const plein = plat(`${x.genre} ${x.part}${x.nom}`);
+      if (ecarte.has(plein)) return false;
+      return garde.has(plein) || fort.test(x.genre.replace(/s$/, '')) || PROPRE.test(x.nom);
+    };
+    const entrees = new Map(), rejets = new Set();
+    const ajoute = (x, f) => {
+      if (x.libelle) { const k = '=' + plat(x.libelle); if (!entrees.has(k)) entrees.set(k, { ...x, ed: [], cours: [] }); f(entrees.get(k)); return; }
+      if (!retenu(x)) { rejets.add(`${x.genre} ${x.part}${x.nom}`); return; }
+      // « d'Alembert-Gauss » et « de Rham » se rangent à A et à R : la particule passe dans la parenthèse.
+      const pn = x.nom.match(/^(d'|de )(\p{Lu}.*)$/u), nom = pn ? pn[2] : x.nom, sing = x.genre.replace(/s$/, '');
+      const part = pn || /^Alembert/.test(nom) ? `de ${pn ? pn[1].trim() : "d'"}` : x.part.trim(), k = plat(sing) + '|' + plat(nom);
+      if (!entrees.has(k)) entrees.set(k, { nom, genre: x.genre, part, ed: [], cours: [] });
+      const e = entrees.get(k); if (x.genre === sing) e.genre = sing;
+      f(e);
+    };
+    for (const n of Object.values(Dsite.noeuds || {})) if (['théorème', 'proposition', 'lemme', 'corollaire'].includes(n.nature))
+      for (const x of lire(n.titre, n.nature === 'lemme' ? 'Lemme' : n.nature === 'théorème' ? 'Théorème' : '')) ajoute(x, e => { if (!e.ed.includes(n.id)) e.ed.push(n.id); });
+    const brutT = fs.existsSync('outils/cours-theoremes.json') ? JSON.parse(fs.readFileSync('outils/cours-theoremes.json', 'utf8')) : {};
+    for (const c of Dsite.rubriques?.cours?.cours || []) {
+      const e = c.pdf && c.statut === 'depose' && brutT[c.pdf]; if (!e) continue;
+      for (const [p, bloc, titre] of e.intitules) for (const x of lire(titre, bloc)) ajoute(x, y => { if (!y.cours.some(z => z[0] === c.id)) y.cours.push([c.id, p]); });
+    }
+    const liste = [...entrees.values()].map(e => e.libelle ? [e.libelle, e.plein, e.ed, e.cours] : [`${e.nom} (${e.genre.toLowerCase()} ${e.part})`, `${e.genre} ${e.part}${/'$/.test(e.part) ? '' : ' '}${e.nom}`, e.ed, e.cours]);
+    if (liste.length) parChapitre['#theoremes'] = liste;
+    if (process.env.ATLAS_THEOREMES) fs.writeFileSync(process.env.ATLAS_THEOREMES, JSON.stringify({ liste, rejets: [...rejets].sort() }, null, 1));
+    console.log(`Index : ${liste.length} résultats nommés (${liste.filter(x => x[2].length).length} dans l'édifice, ${liste.filter(x => x[3].length).length} dans les cours)`);
+  }
   if (Object.keys(parChapitre).length) {
     const contenu = JSON.stringify(parChapitre);
     fs.writeFileSync('site/cours-termes.json', contenu);

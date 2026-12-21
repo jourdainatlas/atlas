@@ -209,6 +209,12 @@ body.l-corps { min-height: 100%; margin: 0; display: block; }
     if (/^annales\/sujet\/[^/]+\/$/.test(chemin)) return { learningResourceType: 'Sujet de concours' };
     return null;
   };
+  // « Signaler une erreur » en pied de page (21 déc. 2026, MEMO_atlas_apropos.md §106) : le lien ouvre un message
+  // adressé au contact du site, avec le titre et l'adresse de la page. L'adresse de contact est en deux morceaux
+  // (rubriques/apropos.yaml) et n'est assemblée qu'au clic ; sans script, le lien mène à la section Contact.
+  const COURRIEL = (D.rubriques?.apropos?.sections || []).find(x => x.courriel)?.courriel;
+  const SIGNAL = !COURRIEL ? '' : ` · <a class="l-signal" href="/#a-propos" data-l="${attr(COURRIEL.local)}" data-d="${attr(COURRIEL.domaine)}">Signaler une erreur sur cette page</a>`
+    + `<script>(function(){var a=document.querySelector('a.l-signal');if(!a)return;a.addEventListener('click',function(){var t=document.title.replace(/ – ATLAS$/,''),u=location.origin+location.pathname;a.href='mai'+'lto:'+a.dataset.l+'@'+a.dataset.d+'?subject='+encodeURIComponent(('ATLAS – erreur : '+t).slice(0,140))+'&body='+encodeURIComponent('Page : '+t+'\\nAdresse : '+u+"\\n\\nL'erreur repérée (coquille, calcul faux, démonstration incomplète…) :\\n\\n")})})();</script>`;
   const empreintesPages = {};
   const RUBRIQUES_APPLI = new Set(['edifice', 'cours', 'exercices', 'annales', 'activites', 'nouveautes', 'a-propos', 'index']);   // têtes d'ancre de l'application (RUBRIQUES du gabarit, plus edifice)
   function page({ chemin, titre, description, ancre, corps, fil = [], type = 'article', fichier, indexable = true, ressource, apercu }) {
@@ -269,7 +275,7 @@ ${corps}
 <a class="l-ouvrir l-ouvrir-bas" href="${attr(cible)}">Ouvrir dans l'atlas interactif →</a>
 </main>
 ${String(ancre).startsWith('cours/') ? `<script>(function(){var m=location.search.match(/[?&]page=(\\d+)/);if(!m)return;document.querySelectorAll('a.l-ouvrir').forEach(function(a){a.href=a.getAttribute('href')+'/'+m[1];a.textContent='Ouvrir le cours à la page '+m[1]+' →'})})();</script>` : ''}
-<footer class="l-pied">ATLAS, architecture logique des théories mathématiques — Armand Jourdain, professeur agrégé de mathématiques. Contenu sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">CC BY-NC-SA 4.0</a>. <a href="/#a-propos">À propos – Contact</a></footer>
+<footer class="l-pied">ATLAS, architecture logique des théories mathématiques — Armand Jourdain, professeur agrégé de mathématiques. Contenu sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">CC BY-NC-SA 4.0</a>. <a href="/#a-propos">À propos – Contact</a>${SIGNAL}</footer>
 </body>
 </html>
 `);
