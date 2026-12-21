@@ -18,17 +18,39 @@ const TEX = { pi: 'π', infty: '∞', leqslant: '≤', geqslant: '≥', leq: '�
   times: '×', cdot: '·', to: '→', mapsto: '↦', Rightarrow: '⇒', Leftrightarrow: '⇔', iff: '⇔', forall: '∀', exists: '∃', subset: '⊂',
   cup: '∪', cap: '∩', emptyset: '∅', varnothing: '∅', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', varepsilon: 'ε', epsilon: 'ε',
   lambda: 'λ', mu: 'μ', theta: 'θ', varphi: 'φ', phi: 'φ', omega: 'ω', sigma: 'σ', Delta: 'Δ', Omega: 'Ω', sum: 'Σ', prod: 'Π',
-  int: '∫', sqrt: '√', pm: '±', approx: '≈', sim: '∼', ldots: '…', dots: '…', cdots: '…', circ: '∘', partial: '∂', nabla: '∇' };
+  int: '∫', sqrt: '√', pm: '±', approx: '≈', sim: '∼', ldots: '…', dots: '…', cdots: '…', circ: '∘', partial: '∂', nabla: '∇', ast: '∗', star: '⋆',
+  // alphabet grec complet et variantes (audit du 21 déc. 2026 : « ℤtau », « nu » restaient en lettres)
+  zeta: 'ζ', eta: 'η', vartheta: 'ϑ', iota: 'ι', kappa: 'κ', varkappa: 'ϰ', nu: 'ν', xi: 'ξ', omicron: 'ο', varpi: 'ϖ', rho: 'ρ',
+  varrho: 'ϱ', varsigma: 'ς', tau: 'τ', upsilon: 'υ', chi: 'χ', psi: 'ψ', digamma: 'ϝ',
+  Gamma: 'Γ', Theta: 'Θ', Lambda: 'Λ', Xi: 'Ξ', Pi: 'Π', Sigma: 'Σ', Upsilon: 'Υ', Phi: 'Φ', Psi: 'Ψ',
+  // autres symboles fréquents dans les énoncés (audit du 21 déc. 2026 : « setminus », « langle », « mid » restaient en lettres)
+  mid: '|', nmid: '∤', setminus: '∖', ell: 'ℓ', langle: '⟨', rangle: '⟩', wedge: '∧', vee: '∨', neg: '¬', equiv: '≡', perp: '⊥',
+  parallel: '∥', oplus: '⊕', otimes: '⊗', bigoplus: '⊕', bigotimes: '⊗', bigcup: '∪', bigcap: '∩', simeq: '≃', cong: '≅',
+  propto: '∝', lfloor: '⌊', rfloor: '⌋', lceil: '⌈', rceil: '⌉', subseteq: '⊆', supseteq: '⊇', supset: '⊃', subsetneq: '⊊',
+  longrightarrow: '⟶', Longrightarrow: '⟹', longmapsto: '⟼', hookrightarrow: '↪', twoheadrightarrow: '↠', uparrow: '↑',
+  downarrow: '↓', leftarrow: '←', Leftarrow: '⇐', vdots: '⋮', ddots: '⋱', prec: '≺', succ: '≻', rtimes: '⋊', ltimes: '⋉',
+  triangleleft: '◁', colon: ':', lbrace: '{', rbrace: '}', aleph: 'ℵ', hbar: 'ℏ', Im: 'Im ', Re: 'Re ',
+  varGamma: 'Γ', varDelta: 'Δ', varTheta: 'Θ', varLambda: 'Λ', varXi: 'Ξ', varPi: 'Π', varSigma: 'Σ', varUpsilon: 'Υ', varPhi: 'Φ', varPsi: 'Ψ', varOmega: 'Ω' };
 // relations niées : un seul signe, comme texteTexLisible de rendu.mjs (MEMO_atlas_apropos.md §92)
 const TEX_NON = { subset: '⊄', subseteq: '⊈', equiv: '≢', models: '⊭', sim: '≁', simeq: '≄', to: '↛', leqslant: '≰', geqslant: '≱', leq: '≰', geq: '≱', Rightarrow: '⇏', in: '∉', mid: '∤', '=': '≠', '<': '≮', '>': '≯' };
 function texSimple(t) {
+  // matrices et systèmes : (a b ; c d), { … ; … } ; coefficients binomiaux : (k parmi n)
+  t = t.replace(/\\begin\s*\{([pbvBV]?)matrix\}/g, (m, k) => ({ v: '|', V: '‖', B: '{' })[k] || '(').replace(/\\end\s*\{([pbvBV]?)matrix\}/g, (m, k) => ({ v: '|', V: '‖', B: '}' })[k] || ')')
+    .replace(/\\begin\s*\{cases\}/g, '{ ').replace(/\\end\s*\{cases\}/g, ' ')
+    .replace(/\\(?:begin|end)\s*\{[a-z]+\*?\}(?:\{[^{}]*\})?/g, ' ').replace(/\\\\(?:\[[^\]]*\])?/g, ' ; ').replace(/&/g, ' ')
+    .replace(/\\[dt]?binom\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, '($2 parmi $1)');
+  t = t.replace(/\*/g, '∗');   // dans une formule, * est une étoile et non du Markdown, que texteSource retire ensuite
+  // espacements fins (\mkern -1.5mu de ‖ ‖ écrits à la main) et flèches étiquetées (\xrightarrow{L} → « −L→ »)
+  t = t.replace(/\\[mh]?kern\s*-?[\d.]+\s*(?:mu|em|ex|pt)/g, '').replace(/\\mspace\s*\{[^{}]*\}/g, '')
+    .replace(/\\x(right|left)arrow\s*(?:\[[^\]]*\])?\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g, (m, d, x) => d === 'right' ? ` −${x}→ ` : ` ←${x}− `);
   t = t.replace(/\\not\s*(?:\\([a-zA-Z]+)|([=<>]))/g, (m, a, b) => TEX_NON[a || b] ? ` ${TEX_NON[a || b]} ` : m)
     .replace(/\\mathrel\s*\{([^{}]*)\}/g, ' $1 ').replace(/\\mathrel(?![a-zA-Z])/g, ' ')
     .replace(/\\[lr]?Vert(?![a-zA-Z])/g, '‖').replace(/\\[lr]vert(?![a-zA-Z])/g, '|');   // normes et valeurs absolues
-  const simple = x => /^[\p{L}\p{N}.,′'∞π]+$/u.test(x.trim());
+  // un groupe d'un seul symbole (lettre, chiffre, ∗, ′, +, −…) n'a pas besoin de parenthèses : ℂ^{*} → ℂ^∗
+  const simple = x => /^[\p{L}\p{N}.,′'∞π]+$/u.test(x.trim()) || [...x.trim()].length === 1;
   const groupe = x => simple(x) ? x.trim() : `(${x.trim()})`;
   t = t.replace(/\\mathbb\{([A-Z])\}/g, (m, l) => ({ R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ', U: '𝕌' })[l] || l)
-    .replace(/\\(left|right|big|Big|bigg|Bigg|displaystyle|textstyle|limits|mathrm|mathbf|mathcal|operatorname|text|boxed|fbox|mathop|quad|qquad)(?![A-Za-z])/g, ' ')
+    .replace(/\\(left|right|big|Big|bigg|Bigg|displaystyle|textstyle|limits|mathrm|mathbf|mathcal|mathfrak|mathscr|mathsf|mathit|textbf|textit|textrm|emph|overline|underline|widehat|widetilde|hat|bar|vec|tilde|check|dot|ddot|operatorname|text|boxed|fbox|mathop|quad|qquad)(?![A-Za-z])/g, ' ')
     .replace(/\\(?!d?frac(?![A-Za-z])|tfrac(?![A-Za-z])|sqrt(?![A-Za-z]))([A-Za-z]+)/g, (m, c) => TEX[c] ?? c + ' ');
   // des groupes les plus intérieurs vers l'extérieur : exposants, indices, racines, fractions
   for (let k = 0; k < 6; k++) t = t

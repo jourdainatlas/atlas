@@ -2120,3 +2120,35 @@ Demande de l'utilisateur, décidée avec la conversation centrale : un niveau tr
   `sym-p-methode` (plume) ajouté à `SYMBOLES`, dessin `redaction` dans `SYM_DESSINS` et `SYM_CHAPITRES["meth-01"]`.
   Dans `symboleChapitre`, à défaut de théorie, la couleur est `--sy-om` pour le niveau `methode`.
 - Nouveauté du 18 déc. Avertissement Annales « à relier : meth-01 » (hors de mon domaine). Accueil non touché.
+
+### 117. Audits L3 et M1 des 12 et 21 déc. : ce qui relève du site (21 déc. 2026)
+Prompt « Site : fiches de cours, exercices et descriptions de L3 et de M1 », rapport et `annexe_m1.md`
+(l'annexe L3 n'était pas jointe : pour L3, seuls les exemples du prompt ont été traités).
+- **Descriptions** (`lecture-cours.mjs`, `texSimple`) : `*` d'une formule devient `∗` avant que `texteSource` retire
+  le Markdown (fin de « ℂ^() ») ; un groupe d'un seul symbole n'est plus parenthésé ; table `TEX` complétée par tout
+  l'alphabet grec et ses variantes, et par les symboles courants (mid, setminus, ell, langle, rangle, wedge, equiv,
+  oplus, otimes, lfloor…) ; matrices → « (a b ; c d) », `\binom{n}{k}` → « (k parmi n) », `\xrightarrow{L}` → « −L→ »,
+  `\mkern` retirés ; accents et polices (mathfrak, overline, hat…) laissent leur argument. Contrôle sur les 6 116
+  descriptions : zéro « ^() », zéro nom grec isolé hors texte (restent « Gamma » et « Méthode delta », mots
+  du texte), zéro nom de commande.
+- **cours.yaml** : résumés de l3-in-01 (même masse totale), l3-cd-04 (Schwarz sous différentiabilité seconde en
+  a ; Peano : dérivées partielles secondes insuffisantes), l3-cd-03 (d f lipschitzienne), l3-in-03 (Markov directe,
+  avant la convergence monotone), l3-hf-03 (finie ou dénombrable), l3-gt-04 (Sⁿ compacte, connexe pour n ⩾ 1),
+  l3-gd-01 (cercle osculateur d'un arc birégulier) ; M1 : meq-03, tg-09, adc-02, mav-03, mav-04 (suite de Newton),
+  tg-04 (simplicité de A₅ par dénombrement), tg-07 ([E:k]), tn-06 (corps convexe), tn-08 (premier prolongement),
+  acf-07, acf-04, acf-06 (s(n)), geo-05 (section méromorphe admise). Lien l3-pr-10 → l3-sa-01 retiré ; `ar-corps`
+  retiré de m1-mav-04 ; notion `automorphismes-disque` retirée de m1-ac-03 ; `p-groupe` ajoutée à m1-tg-05 ;
+  annales_themes `fractions-continues` retiré de m1-acf-04. **Non fait, signalé** : m1-tn-01 (« sans l'axiome du
+  choix » : le PDF dit la même chose, la correction relève du .tex).
+- **Métadonnées d'exercices** : les ~20 de L3 du prompt et ~70 de M1 de l'annexe (ac, adc, tg, meq, mav, tn, geo,
+  acf). Parties changées seulement quand l'exercice est à la frontière de deux parties (m1-mav-03-07, m1-tn-01-05),
+  pour ne pas couper une partie en deux ; m1-ac-07-02/03/05, m1-geo-02-04/05, m1-geo-03-05 et l3-hf-06-15 gardent
+  leur partie. Outil : /home/claude/work/audit/meta.py (`poser(id, champ=valeur)`), à garder pour les reconversions.
+- **Conversion** : m1-tg-04-06 (`\mathfrak{S}_{}` → `\mathfrak{S}`, comme le PDF) ; m1-acf-05-10 (appel en code) ;
+  m1-acf-02-04 (questions 5 à 7). Dans `tex2exos`, `resume` reprend la dernière liste de même niveau **et même
+  étiquette** (les étapes (1)…(6) d'un algorithme faussaient le compteur) ; `style_affiche` ne redouble plus
+  `\mathop{\displaystyle …}` (10 occurrences retirées dans 6 feuilles hf) ; l3-in-06-16 (coordonnées sphériques
+  en un bloc `aligned`) ; l3-gd-03-09 (φ_u, φ_v en un bloc `gathered`) ; l3-hf-05-14 (source « L² »).
+- **Figure l3-pr-09-08** (66ac12472de02e00.svg) : les 10 glyphes « Vraie » retirés à la main. Recherche par OCR
+  (tesseract, fra) dans les 1 101 SVG de documents/figures : aucun autre « Vrai/Faux/true/false ».
+- Rendu : feuilles modifiées ouvertes à 390 px en clair et en sombre, tous exercices et corrigés affichés.

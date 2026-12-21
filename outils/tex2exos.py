@@ -264,6 +264,9 @@ def style_affiche(v):
         c = v[i]
         if c == '\\':
             m = re.match(r'\\([A-Za-z]+|.)', v[i:]); nom = m.group(0); j = i + m.end()
+            # déjà traité (formule passée deux fois, audit du 21 déc. 2026) : recopié tel quel, sans redoubler le \mathop
+            if nom == '\\mathop' and v.startswith('{\\displaystyle', j):
+                k = _argument(v, j); out.append(v[i:k]); i = k; continue
             if nom in ('\\frac', '\\binom'):
                 k = _argument(v, _argument(v, j))
                 out.append('\\d' + nom[1:] + v[j:k]); i = k; continue
@@ -563,11 +566,13 @@ class Conv:
                 c = 0
                 ms = re.search(r'start\s*=\s*(\d+)', opts)
                 if ms: c = int(ms.group(1)) - 1
-                if 'resume' in opts: c = dernier.get(niveau, 0)
+                # resume : reprend la dernière liste du même niveau et de même étiquette ; une liste intercalée d'un
+                # autre modèle (les étapes (1)…(6) d'un algorithme, m1-acf-02-04) ne doit pas fausser le compteur
+                if 'resume' in opts: c = dernier.get((niveau, str(style)), 0)
                 pile.append({'type': m.group(1), 'style': style, 'c': c, 'niveau': niveau})
             elif m.group(3):
                 if pile:
-                    p = pile.pop(); dernier[p['niveau']] = p['c']
+                    p = pile.pop(); dernier[(p['niveau'], str(p['style']))] = p['c']
                 out.append('\n\n')
             else:
                 if not pile: continue
