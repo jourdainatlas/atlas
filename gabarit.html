@@ -6650,23 +6650,32 @@ function entreesIndex() {
   const chap = (R.cours?.cours || []).slice().sort((a, b) => ordre.indexOf(a.niveau) - ordre.indexOf(b.niveau) || (a.chapitre || 0) - (b.chapitre || 0));
   // Seuls les termes relevés dans un bloc « Définition » du PDF (ou gardés à la main) ont un renvoi : §105.
   for (const c of chap) for (const [t, p, def] of TERMES_COURS[c.id] || []) if (def) ajoute(t, x => { if (!x.cours.some(y => y.c === c)) x.cours.push({ c, p }); });
+  // Résultats nommés (21 déc. 2026, §106) : « Cayley-Hamilton (théorème de) », avec les fiches de l'édifice qui portent
+  // ce nom et les pages des cours où un énoncé le porte. Entrées à part : elles ne se réunissent pas à un terme défini.
+  const parId = Object.fromEntries(chap.map(c => [c.id, c]));
+  for (const [libelle, plein, ed, cs] of TERMES_COURS['#theoremes'] || []) {
+    const fiches = ed.map(id => D.noeuds[id]).filter(Boolean), cours = cs.filter(([id]) => parId[id]).map(([id, p]) => ({ c: parId[id], p }));
+    cours.sort((a, b) => chap.indexOf(a.c) - chap.indexOf(b.c));
+    if (fiches.length || cours.length) m.set('th:' + libelle, { terme: libelle, plein, lex: null, fiches, cours, th: true });
+  }
   return [...m.values()].sort((a, b) => a.terme.localeCompare(b.terme, 'fr', { sensitivity: 'base' }));
 }
 function pageIndex() {
   const pret = !D.coursTermesACharger;
   if (!pret) chargerTermesCours().then(() => { const z = $('#rubrique'); if (z?.dataset.nom === 'index') z.querySelector('.page').innerHTML = pageIndex(); });
   const E = entreesIndex(), lettres = [...new Set(E.map(x => lettreIndex(x.terme)))];
-  const nl = E.filter(x => x.lex).length, nc = E.filter(x => x.cours.length).length;
-  let h = tete('Index', 'Index des termes', `<p>Les ${E.length.toLocaleString('fr-FR')} termes définis sur le site, de A à Z : ${nl.toLocaleString('fr-FR')} au lexique de l'édifice, ${nc.toLocaleString('fr-FR')} dans les cours${pret ? '' : ' (en cours de chargement)'}. Chaque renvoi mène à la définition : <span class="ix-lex">lexique</span> ouvre la fiche du lexique de l'édifice ; un renvoi de cours, comme <span class="ix-cours">Terminale, ch. 3 p. 2</span>, ouvre le PDF du chapitre 3 de Terminale à la page 2. Les termes des cours sont relevés dans les définitions des PDF, où le terme défini est écrit en rouge.</p>`);
-  h += `<div class="ix-outils"><input type="search" id="ix-q" placeholder="Filtrer : groupe, dérivée, matrice…" value="${esc(etatIndex.q)}" aria-label="Filtrer l'index"><nav class="ix-lettres" aria-label="Lettres">${lettres.map(l => `<a href="#ix-${l === '#' ? 'autres' : l}" data-ix-lettre>${l}</a>`).join('')}</nav></div>`;
+  const nt = E.filter(x => x.th).length, nd = E.length - nt, nl = E.filter(x => x.lex).length, nc = E.filter(x => !x.th && x.cours.length).length;
+  let h = tete('Index', 'Index des termes', `<p>Les ${nd.toLocaleString('fr-FR')} termes définis sur le site, de A à Z : ${nl.toLocaleString('fr-FR')} au lexique de l'édifice, ${nc.toLocaleString('fr-FR')} dans les cours${pret ? '' : ' (en cours de chargement)'}. Chaque renvoi mène à la définition : <span class="ix-lex">lexique</span> ouvre la fiche du lexique de l'édifice ; un renvoi de cours, comme <span class="ix-cours">Terminale, ch. 3 p. 2</span>, ouvre le PDF du chapitre 3 de Terminale à la page 2. Les termes des cours sont relevés dans les définitions des PDF, où le terme défini est écrit en rouge.</p>${nt ? `<p>S'y ajoutent ${nt.toLocaleString('fr-FR')} résultats nommés, rangés au nom qu'ils portent : le théorème de Rolle se trouve à « Rolle (théorème de) », celui des valeurs intermédiaires à « valeurs intermédiaires (théorème des) ». Le renvoi <span class="ix-lex">édifice</span> ouvre la fiche qui énonce et démontre le résultat ; un renvoi de cours ouvre la page où un énoncé porte ce nom.</p>` : ''}`);
+  h += `<div class="ix-outils"><input type="search" id="ix-q" placeholder="Filtrer : groupe, dérivée, Cauchy…" value="${esc(etatIndex.q)}" aria-label="Filtrer l'index"><nav class="ix-lettres" aria-label="Lettres">${lettres.map(l => `<a href="#ix-${l === '#' ? 'autres' : l}" data-ix-lettre>${l}</a>`).join('')}</nav></div>`;
   h += '<div class="ix-corps" id="ix-corps">';
   for (const l of lettres) {
     h += `<section class="ix-lettre" id="ix-${l === '#' ? 'autres' : l}"><h3>${l}</h3><ul>`;
     for (const x of E.filter(y => lettreIndex(y.terme) === l)) {
       const r = [];
       if (x.lex) r.push(`<a class="ix-lex" href="#lexique/${x.lex.id}" title="Lexique de l'édifice">lexique</a>`);
+      for (const n of x.fiches || []) r.push(`<a class="ix-lex ix-fiche" href="#${n.graphe}.${n.id}" title="${esc(`${rgTexte(D.graphes[n.graphe]?.titre || "L'édifice")} — ${rgTexte(n.titre)}`)}">édifice</a>`);
       for (const { c, p } of x.cours) r.push(`<a class="ix-cours" href="#cours/${c.id}" data-cours-page="${p}" title="${esc(rgTexte(c.titre))}, page ${p}">${esc(lieuCoursCourt(c))} p. ${p}</a>`);
-      h += `<li data-t="${esc(normEdifice(x.terme))}"><span class="ix-terme">${esc(x.terme)}</span> ${r.join(' ')}</li>`;
+      h += `<li data-t="${esc(normEdifice(x.th ? `${x.terme} ${x.plein}` : x.terme))}"><span class="ix-terme">${esc(x.terme)}</span> ${r.join(' ')}</li>`;
     }
     h += '</ul></section>';
   }
@@ -7893,11 +7902,14 @@ function aProposCommencer() {
   const iU = ordreNiv.findIndex(estUniv), jU = ordreNiv.length - [...ordreNiv].reverse().findIndex(estUniv);
   const prepa = ordreNiv.slice(ordreNiv.indexOf('approfondies') + 1, iU < 0 ? undefined : iU);
   const univ = iU < 0 ? [] : ordreNiv.slice(iU, jU);
+  // Manuel de bonne rédaction (niveau Méthode, meth-01) : partie I pour le lycée, partie II (page 18 du PDF) pour le supérieur.
+  const manuel = cours.find(c => c.id === 'meth-01');
+  const rediger = pg => manuel ? `<a href="#cours/meth-01"${pg ? ` data-cours-page="${pg}"` : ''}>Bien rédiger&nbsp;→</a>` : '';
   let h = `<section class="acc-section"><h3>Par où commencer ?</h3><div class="acc-profils">`;
   h += profil('p-lycee', 'Au lycée', 'Choisissez votre classe ou votre option : chaque chapitre se lit en ligne ou se télécharge, et sa feuille d\'exercices corrigés permet de s\'entraîner aussitôt.',
-    lycee.map(id => puceNiveau(id)).join(''), `<a href="#cours" data-cours-niveau="tous">Tous les cours&nbsp;→</a><a href="#exercices">Les exercices par niveau&nbsp;→</a>`);
+    lycee.map(id => puceNiveau(id)).join(''), `<a href="#cours" data-cours-niveau="tous">Tous les cours&nbsp;→</a><a href="#exercices">Les exercices par niveau&nbsp;→</a>${rediger()}`);
   h += profil('p-prepa', 'En prépa', 'Les cours suivent les programmes des classes préparatoires, chapitre par chapitre. Le moteur des annales retrouve, par thème, les parties de sujets de concours d\'ingénieurs qui portent sur le chapitre que l\'on vient d\'étudier.',
-    prepa.map(id => puceNiveau(id)).join(''), `<a href="#exercices"${prepa[0] ? ` data-niveau-exos="${prepa[0]}"` : ''}>S'entraîner&nbsp;→</a><a href="#annales" data-vers-moteur>Les annales par thème&nbsp;→</a>`);
+    prepa.map(id => puceNiveau(id)).join(''), `<a href="#exercices"${prepa[0] ? ` data-niveau-exos="${prepa[0]}"` : ''}>S'entraîner&nbsp;→</a><a href="#annales" data-vers-moteur>Les annales par thème&nbsp;→</a>${rediger(18)}`);
   h += profil('p-universite', 'À l\'université', 'Les cours de licence et de master se lisent chapitre par chapitre. Chacun indique les théories de l\'édifice sur lesquelles il repose, reprises dans l\'ordre logique avec leurs démonstrations.',
     univ.map(id => puceNiveau(id)).join(''), `<a href="#${D.racine}">Entrer dans l'édifice&nbsp;→</a><a href="#index">L'index des notions&nbsp;→</a>`);
   h += profil('p-concours', 'Concours et examens', 'Baccalauréat, concours d\'ingénieurs, CAPES et agrégation : les sujets sont rangés par session, et un moteur retrouve, par thème, les parties qui portent sur une notion.',
